@@ -11,7 +11,7 @@
   var CFG = window.YAK_CHATBOT_CONFIG || {};
   var API_URL = 'https://api.groq.com/openai/v1/chat/completions';
   var MODEL = CFG.model || 'llama-3.3-70b-versatile';
-  var KEY_STORAGE = 'yak_groq_api_key';
+  var KEY_STORAGE = 'yak_bot_access_key';
   var MAX_HISTORY = 16;
 
   var SYSTEM_PROMPT = [
