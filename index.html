@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Ait Karroum — Ingénieur IA & Cybersécurité</title>
+<meta name="description" content="Portfolio de Youssef Ait Karroum — profil hybride entre sécurité offensive (pentesting AD, CTF) et ingénierie IA de bout en bout (NLP, RAG, computer vision). ENSA Béni Mellal · IACS.">
+<meta property="og:title" content="Youssef Ait Karroum — Ingénieur IA & Cybersécurité">
+<meta property="og:description" content="Je construis des systèmes IA de bout en bout — et je les attaque pour les rendre plus solides.">
+<meta property="og:type" content="website">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.groq.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<!-- frame-ancestors n'a d'effet que via en-tête HTTP réel (ignoré en balise meta) — à ajouter côté serveur/hébergeur au déploiement. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%20100%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%230E0E22%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%236C63FF%22%20stroke-width%3D%221.4%22%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%2240%22%20height%3D%2240%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%2240%22%20height%3D%2240%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%22%20y%3D%2256%22%20font-family%3D%22monospace%22%20font-size%3D%2216%22%20fill%3D%22%235BE3A9%22%20text-anchor%3D%22middle%22%3EYK%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:#0E0E22; }
+  ::selection{ background:#6C63FF; color:#0E0E22; }
+  @keyframes yakblink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+  @keyframes yakscan { 0%{ transform:translateY(-100%);} 100%{ transform:translateY(1400%);} }
+  @keyframes yakreveal { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:none; } }
+  html{ scroll-behavior:smooth; }
+  a{ text-decoration:none; color:inherit; }
+  @media (prefers-reduced-motion: reduce){
+    [data-yak-reveal]{ animation:none !important; opacity:1 !important; transform:none !important; }
+    [data-yak-scan]{ animation:none !important; opacity:0 !important; }
+    [data-yak-cursor]{ animation:none !important; }
+  }
+</style>
+<style>
+  .hov0:hover{ color:#E7E7F2 !important; background:rgba(108,99,255,0.12) !important; }
+  .hov1:hover{ transform:translateY(-2px) !important; box-shadow:0 14px 32px -12px rgba(108,99,255,0.7) !important; }
+  .hov2:hover{ border-color:rgba(108,99,255,0.7) !important; background:rgba(108,99,255,0.1) !important; transform:translateY(-2px) !important; }
+  .hov3:hover{ transform:translateY(-5px) !important; border-color:rgba(108,99,255,0.55) !important; box-shadow:0 24px 50px -24px rgba(108,99,255,0.6) !important; }
+  .hov4:hover{ transform:translateY(-5px) !important; border-color:rgba(91,227,169,0.55) !important; box-shadow:0 24px 50px -24px rgba(91,227,169,0.55) !important; }
+  .hov5:hover{ transform:translateY(-5px) !important; border-color:rgba(108,99,255,0.5) !important; box-shadow:0 20px 44px -22px rgba(108,99,255,0.55) !important; }
+  .hov6:hover{ transform:translateY(-5px) !important; border-color:rgba(91,227,169,0.5) !important; box-shadow:0 20px 44px -22px rgba(91,227,169,0.5) !important; }
+  .hov7:hover{ transform:translateY(-5px) !important; border-color:rgba(232,196,138,0.55) !important; box-shadow:0 24px 50px -24px rgba(232,196,138,0.55) !important; }
+  .hov8:hover{ transform:translateY(-4px) !important; border-color:rgba(91,227,169,0.4) !important; }
+  .hov9:hover{ transform:translateY(-4px) !important; border-color:rgba(108,99,255,0.4) !important; }
+  .hov10:hover{ transform:translateY(-4px) !important; border-color:rgba(232,196,138,0.4) !important; }
+  .hov11:hover{ border-color:rgba(108,99,255,0.65) !important; background:rgba(108,99,255,0.1) !important; transform:translateY(-2px) !important; }
+
+  /* responsive: collapse two-column grids on narrow screens */
+  @media (max-width: 920px){
+    #top > header{ grid-template-columns: 1fr !important; }
+    article[style*="1.5fr 1fr"]{ grid-template-columns: 1fr !important; }
+    div[data-yak-reveal][style*="1.4fr 1fr"]{ grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 640px){
+    nav{ flex-wrap: wrap; }
+    nav > div{ flex-wrap: wrap; }
+    div[style*="120px 1fr auto"]{ grid-template-columns: 86px 1fr auto !important; }
+  }
+</style>
+</head>
+<body>
+<div style="font-family:'Inter',system-ui,sans-serif; background:#0E0E22; color:#C9C9E0; position:relative; overflow-x:hidden; min-height:100vh; background-image: radial-gradient(1100px 600px at 78% -6%, rgba(108,99,255,0.16), transparent 60%), radial-gradient(900px 500px at 8% 12%, rgba(91,227,169,0.05), transparent 55%);">
+
+  <!-- NAV -->
+  <nav style="position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px clamp(20px,5vw,64px); backdrop-filter:blur(14px); background:rgba(14,14,34,0.72); border-bottom:1px solid rgba(108,99,255,0.14);">
+    <a href="#top" style="display:flex; align-items:center; gap:12px;">
+      <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid rgba(108,99,255,0.4); border-radius:9px; font-family:'JetBrains Mono',monospace; font-weight:600; font-size:13px; color:#8B84FF; letter-spacing:0.5px;">YK</span>
+      <span style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; color:#E7E7F2; letter-spacing:0.2px;">Youssef Ait Karroum</span>
+    </a>
+    <div style="display:flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:12.5px;">
+      <a href="#projets" style="padding:8px 12px; color:#9A9AB8; border-radius:8px; transition:color .2s ease, background .2s ease;" class="hov0">projets</a>
+      <a href="#ctf" style="padding:8px 12px; color:#9A9AB8; border-radius:8px; transition:color .2s ease, background .2s ease;" class="hov0">ctf</a>
+      <a href="#parcours" style="padding:8px 12px; color:#9A9AB8; border-radius:8px; transition:color .2s ease, background .2s ease;" class="hov0">parcours</a>
+      <a href="#competences" style="padding:8px 12px; color:#9A9AB8; border-radius:8px; transition:color .2s ease, background .2s ease;" class="hov0">skills</a>
+      <a href="#contact" style="margin-left:8px; padding:9px 16px; border-radius:9px; background:#6C63FF; color:#0E0E22; font-weight:600;">contact</a>
+    </div>
+  </nav><div id="top" style="max-width:1160px; margin:0 auto; padding:0 clamp(20px,5vw,64px);">
+
+    <!-- HERO -->
+    <header style="position:relative; display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(28px,4vw,56px); align-items:center; padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,72px);">
+      
+        <svg width="640" height="640" viewBox="0 0 100 100" style="position:absolute; top:-120px; right:-160px; opacity:0.07; pointer-events:none; z-index:0;" aria-hidden="true">
+          <g fill="none" stroke="#6C63FF" stroke-width="0.5">
+            <rect x="26" y="26" width="48" height="48"></rect>
+            <rect x="26" y="26" width="48" height="48" transform="rotate(45 50 50)"></rect>
+            <rect x="34" y="34" width="32" height="32"></rect>
+            <rect x="34" y="34" width="32" height="32" transform="rotate(45 50 50)"></rect>
+            <circle cx="50" cy="50" r="34"></circle>
+          </g>
+        </svg>
+      
+
+      <div style="position:relative; z-index:1;">
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:22px;">
+          <div style="width:64px; height:64px; border-radius:50%; padding:2px; background:linear-gradient(135deg,#6C63FF,#5BE3A9); flex:none;">
+            <img src="assets/youssef.jpg" alt="Youssef Ait Karroum" width="192" height="192" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; border:2px solid #0E0E22; filter:grayscale(0.35) contrast(1.08) saturate(1.05);">
+          </div>
+          <div style="display:inline-flex; align-items:center; gap:9px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#5BE3A9;">
+            <span style="width:8px; height:8px; border-radius:50%; background:#5BE3A9; box-shadow:0 0 12px #5BE3A9;"></span>
+            <span>// AI × Cybersecurity Engineering student ·&nbsp;</span>
+          </div>
+        </div>
+        <h1 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(40px,6.4vw,78px); line-height:1.02; letter-spacing:-0.02em; color:#F1F1FA; margin:0 0 18px;">Youssef<br>Ait Karroum</h1>
+        <p style="font-size:clamp(17px,1.7vw,20px); line-height:1.55; color:#B7B7D2; margin:0 0 26px; max-width:36ch;">Profil hybride entre <span style="color:#8B84FF; font-weight:500;">sécurité offensive</span> et <span style="color:#E8C48A; font-weight:500;">ingénierie IA de bout en bout</span>.</p>
+
+        <blockquote style="position:relative; margin:0 0 30px; padding:16px 20px; border-left:2px solid #6C63FF; background:rgba(108,99,255,0.06); border-radius:0 12px 12px 0;">
+          <p style="font-family:'Space Grotesk',sans-serif; font-size:clamp(16px,1.6vw,18px); line-height:1.5; color:#E7E7F2; margin:0; font-weight:500;">« Je construis des systèmes IA de bout en bout — et je les attaque pour les rendre plus solides. »</p>
+        </blockquote>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:26px;">
+          <a href="#projets" style="display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:11px; background:#6C63FF; color:#0E0E22; font-weight:600; font-size:14.5px; font-family:'Space Grotesk',sans-serif; transition:transform .2s ease, box-shadow .2s ease;" class="hov1">Voir les projets →</a>
+          <a href="#contact" style="display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:11px; border:1px solid rgba(108,99,255,0.35); color:#E7E7F2; font-weight:500; font-size:14.5px; font-family:'JetBrains Mono',monospace; transition:border-color .2s ease, background .2s ease, transform .2s ease;" class="hov2">./contact.sh</a>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:18px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#8686A6;">
+          <span style="display:inline-flex; align-items:center; gap:7px;"><span style="color:#E8C48A;">◆</span> Casablanca, MA · remote</span>
+          <span style="display:inline-flex; align-items:center; gap:7px;"><span style="color:#E8C48A;">◆</span> ENSA Béni Mellal · IACS</span>
+          
+        </div>
+      </div>
+
+      <!-- TERMINAL -->
+      <div style="position:relative; z-index:1; border-radius:14px; background:linear-gradient(180deg,#141430,#0F0F26); border:1px solid rgba(108,99,255,0.24); box-shadow:0 30px 80px -30px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.02) inset; overflow:hidden;">
+        <div style="display:flex; align-items:center; gap:10px; padding:12px 15px; border-bottom:1px solid rgba(108,99,255,0.16); background:rgba(255,255,255,0.015);">
+          <span style="display:flex; gap:7px;">
+            <span style="width:11px; height:11px; border-radius:50%; background:#E8C48A;"></span>
+            <span style="width:11px; height:11px; border-radius:50%; background:#6C63FF;"></span>
+            <span style="width:11px; height:11px; border-radius:50%; background:#5BE3A9;"></span>
+          </span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8AB0; margin-left:4px;">recon@atlas — youssef.aitkarroum</span>
+        </div>
+        <div style="position:relative; padding:18px 18px 20px; min-height:406px; font-family:'JetBrains Mono',monospace; font-size:12.6px; line-height:1.72; overflow:hidden;">
+          <div data-yak-scan="" style="position:absolute; left:0; right:0; top:0; height:38px; background:linear-gradient(180deg, rgba(108,99,255,0.08), transparent); pointer-events:none; animation:yakscan 4.5s linear infinite; z-index:2;"></div>
+          <div id="term-lines"></div>
+          <div id="term-partial" style="white-space:pre-wrap; margin:0;"><span id="term-partial-text"></span><span data-yak-cursor="" style="display:inline-block; width:8px; margin-left:1px; color:#5BE3A9; animation:yakblink 1s step-end infinite;">▌</span></div>
+        </div>
+      </div>
+    </header>
+
+      <div aria-hidden="true" style="display:flex; align-items:center; gap:20px; padding:2px 0;">
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(232,196,138,0.22));"></span>
+        <svg width="22" height="22" viewBox="0 0 100 100" style="flex:none; opacity:0.65;"><g fill="none" stroke="#E8C48A" stroke-width="2.5"><rect x="27" y="27" width="46" height="46"></rect><rect x="27" y="27" width="46" height="46" transform="rotate(45 50 50)"></rect></g></svg>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(232,196,138,0.22), transparent);"></span>
+      </div>
+
+    <!-- À PROPOS -->
+    <section id="apropos" style="padding:clamp(56px,7vw,90px) 0;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:34px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#5BE3A9;">01</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(26px,3.6vw,38px); color:#F1F1FA; margin:0; letter-spacing:-0.01em;">À propos</h2>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(108,99,255,0.3), transparent);"></span>
+      </div>
+      <div data-yak-reveal="" style="display:grid; grid-template-columns:1.4fr 1fr; gap:clamp(28px,4vw,56px); align-items:start; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 28%;">
+        <div>
+          <p style="font-size:clamp(16px,1.5vw,18px); line-height:1.75; color:#B7B7D2; margin:0 0 18px;">Profil hybride entre <span style="color:#8B84FF;">sécurité offensive</span> (pentesting Active Directory, CTF, exploitation web) et <span style="color:#8B84FF;">ingénierie IA</span> (NLP &amp; transformers, pipelines RAG, computer vision), soudé par du développement full-stack et des systèmes bas niveau.</p>
+          <p style="font-size:clamp(16px,1.5vw,18px); line-height:1.75; color:#9A9AB8; margin:0 0 18px;">Cette double compétence est un choix : les systèmes IA les plus intéressants à construire sont aussi les plus intéressants à attaquer — <span style="color:#E8C48A;">prompt injection, sécurité MCP, IA offensive</span>.</p>
+          
+        </div>
+        <div style="border:1px solid rgba(108,99,255,0.18); border-radius:14px; padding:22px; background:rgba(255,255,255,0.015);">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8A8AB0; margin-bottom:16px; letter-spacing:0.5px;">~/focus --list</div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; align-items:flex-start; gap:12px;">
+              <span style="color:#8B84FF; font-family:'JetBrains Mono',monospace; font-size:13px;">[AI]</span>
+              <div><div style="color:#E7E7F2; font-size:14.5px; font-weight:500;">Ingénierie IA</div><div style="color:#8686A6; font-size:13px;">NLP · RAG · Transformers · Computer Vision</div></div>
+            </div>
+            <div style="display:flex; align-items:flex-start; gap:12px;">
+              <span style="color:#5BE3A9; font-family:'JetBrains Mono',monospace; font-size:13px;">[SEC]</span>
+              <div><div style="color:#E7E7F2; font-size:14.5px; font-weight:500;">Sécurité offensive</div><div style="color:#8686A6; font-size:13px;">Active Directory · Web · IA offensive · DFIR</div></div>
+            </div>
+            <div style="display:flex; align-items:flex-start; gap:12px;">
+              <span style="color:#E8C48A; font-family:'JetBrains Mono',monospace; font-size:13px;">[SYS]</span>
+              <div><div style="color:#E7E7F2; font-size:14.5px; font-weight:500;">Systèmes &amp; full-stack</div><div style="color:#8686A6; font-size:13px;">MERN · OR-Tools · Linux · DevOps</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div data-yak-reveal="" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-top:34px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 26%;">
+        
+        
+        
+        
+      </div>
+    </section>
+
+      <div aria-hidden="true" style="display:flex; align-items:center; gap:20px; padding:2px 0;">
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(232,196,138,0.22));"></span>
+        <svg width="22" height="22" viewBox="0 0 100 100" style="flex:none; opacity:0.65;"><g fill="none" stroke="#E8C48A" stroke-width="2.5"><rect x="27" y="27" width="46" height="46"></rect><rect x="27" y="27" width="46" height="46" transform="rotate(45 50 50)"></rect></g></svg>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(232,196,138,0.22), transparent);"></span>
+      </div>
+
+    <!-- PROJETS -->
+    <section id="projets" style="padding:clamp(56px,7vw,90px) 0;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#5BE3A9;">02</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(26px,3.6vw,38px); color:#F1F1FA; margin:0; letter-spacing:-0.01em;">Projets</h2>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(108,99,255,0.3), transparent);"></span>
+      </div>
+      <p style="font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#8A8AB0; margin:0 0 42px;">grep -r "build | break" ~/projects/</p>
+
+      <!-- Cat IA/ML -->
+      <div data-yak-reveal="" style="display:flex; align-items:baseline; gap:12px; margin-bottom:20px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 24%;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8B84FF; border:1px solid rgba(108,99,255,0.35); padding:4px 10px; border-radius:20px;">IA &amp; Machine Learning</span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8A8AB0;">05 projets</span>
+      </div>
+
+      <!-- Featured: PicLearn -->
+      <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(108,99,255,0.28); border-radius:14px; padding:26px 24px 24px; margin-bottom:18px; background:linear-gradient(135deg, rgba(108,99,255,0.1), rgba(91,227,169,0.03) 60%, rgba(255,255,255,0.01)); display:grid; grid-template-columns:1.5fr 1fr; gap:24px; align-items:center; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov3">
+        <span style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#6C63FF,#5BE3A9);"></span>
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#0E0E22; background:#E8C48A; padding:3px 9px; border-radius:5px; font-weight:600; letter-spacing:0.5px;">PROJET PHARE</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8686A6;">PFA · soutenu mai 2026</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:23px; color:#F1F1FA; margin:0 0 10px; font-weight:600;">PicLearn — Assistant académique IA</h3>
+          <p style="font-size:14.5px; line-height:1.65; color:#B7B7D2; margin:0 0 16px;">Application mobile qui transforme des photos de cours en résumés, quiz et flashcards intelligentes. Pipeline complet : OCR (PaddleOCR), RAG avec ChromaDB, LLM et révision espacée via l'algorithme SM-2. Architecture sécurisée par JWT.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.12); color:#A9A3FF;">React Native</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.12); color:#A9A3FF;">FastAPI</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.12); color:#A9A3FF;">MongoDB</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.12); color:#A9A3FF;">ChromaDB</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.12); color:#A9A3FF;">RAG</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.12); color:#A9A3FF;">PaddleOCR</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.12); color:#A9A3FF;">SM-2</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-family:'JetBrains Mono',monospace; font-size:12px;">
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> Photo → résumé structuré</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> Quiz &amp; flashcards auto</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> Révision espacée SM-2</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> Auth JWT sécurisée</div>
+        </div>
+      </article>
+
+      <!-- Featured: PhotoEvent-AI -->
+      <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(91,227,169,0.28); border-radius:14px; padding:26px 24px 24px; margin-bottom:18px; background:linear-gradient(135deg, rgba(91,227,169,0.09), rgba(108,99,255,0.04) 60%, rgba(255,255,255,0.01)); display:grid; grid-template-columns:1.5fr 1fr; gap:24px; align-items:center; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov4">
+        <span style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#5BE3A9,#6C63FF);"></span>
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#0E0E22; background:#E8C48A; padding:3px 9px; border-radius:5px; font-weight:600; letter-spacing:0.5px;">PROJET PHARE</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8686A6;">Computer Vision · en production — Stage BEYONDCOM (juil–août 2025)</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:23px; color:#F1F1FA; margin:0 0 10px; font-weight:600;">PhotoEvent-AI — Gestion photo événementielle intelligente</h3>
+          <p style="font-size:14.5px; line-height:1.65; color:#B7B7D2; margin:0 0 16px;">Plateforme de reconnaissance faciale pour la gestion photo événementielle, développée pour BEYONDCOM (événements MICE). Architecture full-stack MERN + microservice Python. Double stack IA : Node.js (face-api.js, SSD MobileNet v1, embeddings 128D) pour la vitesse, Python (YOLOv8, ArcFace R100, embeddings 512D) pour la précision maximale. Interfaces organisateur, participant et admin. Sécurité : chiffrement AES-256 des données biométriques, consentement RGPD avec droit à l'oubli, stockage Cloudinary.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.12); color:#7FE9C0;">YOLOv8</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.12); color:#7FE9C0;">ArcFace R100</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.12); color:#7FE9C0;">MERN</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.12); color:#7FE9C0;">face-api.js</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.12); color:#7FE9C0;">AES-256</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.12); color:#7FE9C0;">RGPD</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.12); color:#7FE9C0;">Cloudinary</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-family:'JetBrains Mono',monospace; font-size:12px;">
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#E8C48A;">▸</span> 93,2% précision moyenne (97,5% optimal)</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#E8C48A;">▸</span> &lt; 3s / photo traitée</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#E8C48A;">▸</span> SUS 84/100</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#E8C48A;">▸</span> Double stack : vitesse + précision</div>
+        </div>
+      </article>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:18px; margin-bottom:48px;">
+        <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(108,99,255,0.16); border-radius:13px; padding:24px 22px 22px; background:linear-gradient(180deg, rgba(108,99,255,0.05), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:12px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov5">
+          <span style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#6C63FF,#8B84FF);"></span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8B84FF;">//ia-ml</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8AB0;">NLP · Transformers</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:18px; color:#F1F1FA; margin:0; font-weight:600;">Classification BERT — RACE</h3>
+          <p style="font-size:13.5px; line-height:1.6; color:#9A9AB8; margin:0; flex:1;">Fine-tuning de BERT pour la compréhension de lecture (QCM) sur le corpus RACE — 27k passages, 100k questions. Pipeline PyTorch + Hugging Face de la tokenisation à l'analyse d'erreurs.</p>
+          <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#A9A3FF; padding:4px 10px; border-radius:6px; border:1px dashed rgba(108,99,255,0.4); background:rgba(108,99,255,0.05);">▸ 71,2% accuracy · hasard 25%</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">BERT</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">PyTorch</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">Hugging Face</span>
+          </div>
+        </article>
+        <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(108,99,255,0.16); border-radius:13px; padding:24px 22px 22px; background:linear-gradient(180deg, rgba(108,99,255,0.05), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:12px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov5">
+          <span style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#6C63FF,#8B84FF);"></span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8B84FF;">//ia-ml</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8AB0;">Assistant campus · Edge AI</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:18px; color:#F1F1FA; margin:0; font-weight:600;">ELMA — Assistant IA de campus</h3>
+          <p style="font-size:13.5px; line-height:1.6; color:#9A9AB8; margin:0; flex:1;">Assistant IA génératif exécuté en local (edge-first) pour un campus intelligent : résumés de cours, réponses aux étudiants, mode dégradé hors-ligne. Architecture Edge/Fog/Cloud.</p>
+          <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#A9A3FF; padding:4px 10px; border-radius:6px; border:1px dashed rgba(108,99,255,0.4); background:rgba(108,99,255,0.05);">▸ latence &lt; 200 ms</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">Gemma/Ollama</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">FastAPI</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">Keycloak</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">Edge AI</span>
+          </div>
+        </article>
+        <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(108,99,255,0.16); border-radius:13px; padding:24px 22px 22px; background:linear-gradient(180deg, rgba(108,99,255,0.05), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:12px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov5">
+          <span style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#6C63FF,#8B84FF);"></span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8B84FF;">//ia-ml</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8AB0;">Deep Learning · impact social</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:18px; color:#F1F1FA; margin:0; font-weight:600;">Langue des signes → Audio</h3>
+          <p style="font-size:13.5px; line-height:1.6; color:#9A9AB8; margin:0; flex:1;">Traduction temps réel de la langue des signes en voix : landmarks MediaPipe, architectures CNN / CNN-LSTM / Transformers, synthèse vocale gTTS, déploiement Streamlit + TensorFlow Lite.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">MediaPipe</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">CNN/Transformers</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">gTTS</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(108,99,255,0.1); color:#A9A3FF;">TF Lite</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Cat Cyber -->
+      <div data-yak-reveal="" style="display:flex; align-items:baseline; gap:12px; margin-bottom:20px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 24%;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#5BE3A9; border:1px solid rgba(91,227,169,0.35); padding:4px 10px; border-radius:20px;">Cybersécurité · Conformité · IA responsable</span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8A8AB0;">06 projets</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:18px; margin-bottom:48px;">
+        <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(91,227,169,0.16); border-radius:13px; padding:24px 22px 22px; background:linear-gradient(180deg, rgba(91,227,169,0.045), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:12px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov6">
+          <span style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#5BE3A9,#6C63FF);"></span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5BE3A9;">//cyber</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8AB0;">Sécurité défensive · réseau</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:18px; color:#F1F1FA; margin:0; font-weight:600;">Honeypot de détection d'intrusions</h3>
+          <p style="font-size:13.5px; line-height:1.6; color:#9A9AB8; margin:0; flex:1;">Système de honeypot simulant des services vulnérables dockerisés (Telnet, FTP, HTTP) pour attirer, détecter et analyser les attaques automatisées sur un réseau. Capture d'attaques réelles en temps réel avec logging complet et exports compatibles SIEM.</p>
+          <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#7FE9C0; padding:4px 10px; border-radius:6px; border:1px dashed rgba(91,227,169,0.4); background:rgba(91,227,169,0.05);">▸ &lt; 200ms capture · 100% sessions loggées</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Python</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Socket / Flask</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Docker</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Wireshark</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">SIEM</span>
+          </div>
+        </article>
+        <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(91,227,169,0.16); border-radius:13px; padding:24px 22px 22px; background:linear-gradient(180deg, rgba(91,227,169,0.045), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:12px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov6">
+          <span style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#5BE3A9,#6C63FF);"></span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5BE3A9;">//cyber</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8AB0;">Automatisation · LLM · OCR</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:18px; color:#F1F1FA; margin:0; font-weight:600;">Extracteur intelligent de factures</h3>
+          <p style="font-size:13.5px; line-height:1.6; color:#9A9AB8; margin:0; flex:1;">Pipeline no-code d'extraction automatique de données depuis des factures (PDF, images). Orchestration n8n avec GPT-4o pour l'analyse, OCR pour la lecture, structuration dans Google Sheets et notifications Telegram en temps réel.</p>
+          <span style="align-self:flex-start; display:inline-flex; align-items:center; gap:7px; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#7FE9C0; padding:4px 10px; border-radius:6px; border:1px dashed rgba(91,227,169,0.4); background:rgba(91,227,169,0.05);">▸ zéro saisie manuelle · structuration &lt; 30s</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">n8n</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">GPT-4o</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">OCR</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Google Sheets</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Telegram</span>
+          </div>
+        </article>
+        <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(91,227,169,0.16); border-radius:13px; padding:24px 22px 22px; background:linear-gradient(180deg, rgba(91,227,169,0.045), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:12px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov6">
+          <span style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#5BE3A9,#6C63FF);"></span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5BE3A9;">//cyber</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8AB0;">Forensics · DFIR</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:18px; color:#F1F1FA; margin:0; font-weight:600;">Détection de compromission Linux</h3>
+          <p style="font-size:13.5px; line-height:1.6; color:#9A9AB8; margin:0; flex:1;">Simulation complète attaque → réponse à incident sur serveur Linux : hardening, journalisation auditd, bruteforce SSH (Hydra), analyse d'IOC, reconstitution de chronologie et éradication de la persistance.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Linux Hardening</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">auditd</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Hydra</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">DFIR</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">IOC</span>
+          </div>
+        </article>
+        <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(91,227,169,0.16); border-radius:13px; padding:24px 22px 22px; background:linear-gradient(180deg, rgba(91,227,169,0.045), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:12px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov6">
+          <span style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#5BE3A9,#6C63FF);"></span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5BE3A9;">//cyber</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8AB0;">Éthique &amp; droit du numérique</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:18px; color:#F1F1FA; margin:0; font-weight:600;">Système IA conforme RGPD / AI Act</h3>
+          <p style="font-size:13.5px; line-height:1.6; color:#9A9AB8; margin:0; flex:1;">Cadre juridique et technique de bout en bout pour un assistant IA universitaire : analyse RGPD, base légale, AIPD, classification AI Act (UE 2024/1689), matrice RACI, audit de fairness et prototype Flask. Ancré dans le droit marocain (loi 09-08, CNDP).</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">RGPD</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">EU AI Act</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Loi 09-08</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">AIPD</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Flask</span>
+          </div>
+        </article>
+        <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(91,227,169,0.16); border-radius:13px; padding:24px 22px 22px; background:linear-gradient(180deg, rgba(91,227,169,0.045), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:12px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov6">
+          <span style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#5BE3A9,#6C63FF);"></span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5BE3A9;">//cyber</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8AB0;">LLM · no-code</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:18px; color:#F1F1FA; margin:0; font-weight:600;">LEXI — Assistant juridique Telegram</h3>
+          <p style="font-size:13.5px; line-height:1.6; color:#9A9AB8; margin:0; flex:1;">Chatbot qui rend le Code du Travail marocain (Loi 65-99) accessible à tous. Orchestration n8n + Llama 3.3 70B via Groq, 30+ articles encodés, réponses structurées avec sanctions et conseils. Multilingue FR / AR / darija.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">n8n</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Groq</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Llama 3.3 70B</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Telegram</span>
+          </div>
+        </article>
+        <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(91,227,169,0.16); border-radius:13px; padding:24px 22px 22px; background:linear-gradient(180deg, rgba(91,227,169,0.045), rgba(255,255,255,0.01)); display:flex; flex-direction:column; gap:12px; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov6">
+          <span style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#5BE3A9,#6C63FF);"></span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#5BE3A9;">//cyber</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8A8AB0;">Réseau · tunneling</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:18px; color:#F1F1FA; margin:0; font-weight:600;">NAS mobile sur Android</h3>
+          <p style="font-size:13.5px; line-height:1.6; color:#9A9AB8; margin:0; flex:1;">Transformation d'un smartphone Android en serveur de stockage réseau (NAS) : serveur Flask sous Termux, interface web Tailwind, accès Internet sécurisé via tunnel Ngrok (Pyngrok) — sans root.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Flask</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Termux</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Ngrok</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(91,227,169,0.1); color:#7FE9C0;">Android</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Cat Systèmes -->
+      <div data-yak-reveal="" style="display:flex; align-items:baseline; gap:12px; margin-bottom:20px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 24%;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#E8C48A; border:1px solid rgba(232,196,138,0.35); padding:4px 10px; border-radius:20px;">Systèmes · Optimisation · Full-Stack</span>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8A8AB0;">02 projets</span>
+      </div>
+
+      <!-- Featured: NAJDA -->
+      <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(232,196,138,0.3); border-radius:14px; padding:26px 24px 24px; margin-bottom:18px; background:linear-gradient(135deg, rgba(232,196,138,0.1), rgba(108,99,255,0.04) 60%, rgba(255,255,255,0.01)); display:grid; grid-template-columns:1.5fr 1fr; gap:24px; align-items:center; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov7">
+        <span style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#E8C48A,#6C63FF);"></span>
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#0E0E22; background:#E8C48A; padding:3px 9px; border-radius:5px; font-weight:600; letter-spacing:0.5px;">PROJET PHARE</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8686A6;">Optimisation · humanitaire · sécurité IAM</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:23px; color:#F1F1FA; margin:0 0 10px; font-weight:600;">NAJDA — Plateforme sécurisée de gestion de crise</h3>
+          <p style="font-size:14.5px; line-height:1.65; color:#B7B7D2; margin:0 0 16px;">Plateforme d'optimisation logistique humanitaire ET système IAM complet. Volet sécurité : SSO Keycloak, RBAC strict, JWT inter-services, chiffrement TLS + AES-256 au repos, conformité et non-répudiation de 100% des actions. Volet IA : moteur d'optimisation AHP → TOPSIS → VRP couvrant 35 douars de la région Béni Mellal-Khénifra.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">OR-Tools</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">AHP/TOPSIS</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">VRP</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">Keycloak</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">JWT</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">AES-256</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">RBAC</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">MERN</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-family:'JetBrains Mono',monospace; font-size:12px;">
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> +62% vs. baseline aléatoire</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> 35 douars couverts</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> 100% actions non-répudiées</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> SSO Keycloak + RBAC strict</div>
+        </div>
+      </article>
+
+      <!-- Featured: CV Maker -->
+      <article data-yak-reveal="" style="position:relative; overflow:hidden; border:1px solid rgba(232,196,138,0.3); border-radius:14px; padding:26px 24px 24px; background:linear-gradient(135deg, rgba(232,196,138,0.1), rgba(91,227,169,0.03) 60%, rgba(255,255,255,0.01)); display:grid; grid-template-columns:1.5fr 1fr; gap:24px; align-items:center; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov7">
+        <span style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#E8C48A,#5BE3A9);"></span>
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#0E0E22; background:#E8C48A; padding:3px 9px; border-radius:5px; font-weight:600; letter-spacing:0.5px;">PROJET PHARE</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#8686A6;">SaaS · en production</span>
+          </div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:23px; color:#F1F1FA; margin:0 0 10px; font-weight:600;">CV Maker</h3>
+          <p style="font-size:14.5px; line-height:1.65; color:#B7B7D2; margin:0 0 16px;">Application web de création de CV avec persistance Supabase, suite de 8 fonctionnalités IA (backend Express + SDK Anthropic), paiement par virement bancaire marocain et dashboard admin.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px;">
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">React 18</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">Vite</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">Supabase</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">Express</span>
+            <span style="padding:3px 9px; border-radius:6px; background:rgba(232,196,138,0.12); color:#EBD3A6;">Claude API</span>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; font-family:'JetBrains Mono',monospace; font-size:12px;">
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> 8 fonctionnalités IA (Claude API)</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> Paiement virement bancaire marocain</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> Dashboard admin complet</div>
+          <div style="display:flex; align-items:center; gap:10px; color:#9A9AB8;"><span style="color:#5BE3A9;">▸</span> Persistance Supabase</div>
+        </div>
+      </article>
+    </section>
+
+      <div aria-hidden="true" style="display:flex; align-items:center; gap:20px; padding:2px 0;">
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(232,196,138,0.22));"></span>
+        <svg width="22" height="22" viewBox="0 0 100 100" style="flex:none; opacity:0.65;"><g fill="none" stroke="#E8C48A" stroke-width="2.5"><rect x="27" y="27" width="46" height="46"></rect><rect x="27" y="27" width="46" height="46" transform="rotate(45 50 50)"></rect></g></svg>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(232,196,138,0.22), transparent);"></span>
+      </div>
+
+    <!-- CTF -->
+    <section id="ctf" style="padding:clamp(56px,7vw,90px) 0;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:34px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#5BE3A9;">03</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(26px,3.6vw,38px); color:#F1F1FA; margin:0; letter-spacing:-0.01em;">Palmarès CTF &amp; compétitions</h2>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(108,99,255,0.3), transparent);"></span>
+      </div>
+      <div data-yak-reveal="" style="border:1px solid rgba(108,99,255,0.2); border-radius:14px; overflow:hidden; background:linear-gradient(180deg,#131330,#0F0F26); animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 28%;">
+        <div style="padding:14px 20px; border-bottom:1px solid rgba(108,99,255,0.14); font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8AB0; display:flex; justify-content:space-between; align-items:center;">
+          <span><span style="color:#5BE3A9;">$</span> cat ~/.local/share/ctf/flags.txt</span>
+          <span style="color:#5BE3A9;">7 flags captured</span>
+        </div>
+        <div style="display:grid; grid-template-columns:120px 1fr auto; gap:14px; padding:10px 20px; border-bottom:1px solid rgba(108,99,255,0.1); font-family:'JetBrains Mono',monospace; font-size:10px; color:#5C5C7E; letter-spacing:1.5px; text-transform:uppercase;">
+          <span>rank</span><span>event</span><span style="text-align:right;">year</span>
+        </div>
+        <div style="display:flex; flex-direction:column;">
+          <div style="display:grid; grid-template-columns:120px 1fr auto; gap:14px; padding:16px 20px; border-bottom:1px solid rgba(108,99,255,0.07); align-items:center;">
+            <span style="display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#E8C48A;"><span style="width:9px; height:9px; border-radius:50%; background:#E8C48A; box-shadow:0 0 8px rgba(232,196,138,0.7);"></span>1ère</span>
+            <span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; color:#F1F1FA; font-size:15px;">CSIA CTF'26</span><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9A9AB8;"> · classement individuel, 12 450 pts · équipe L3ALAMIYA : 2ème ex-aequo</span></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8AB0; text-align:right;">2026</span>
+          </div>
+          <div style="display:grid; grid-template-columns:120px 1fr auto; gap:14px; padding:16px 20px; border-bottom:1px solid rgba(108,99,255,0.07); align-items:center;">
+            <span style="display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#8B84FF;"><span style="width:9px; height:9px; border-radius:50%; background:#6C63FF; box-shadow:0 0 8px rgba(108,99,255,0.7);"></span>Qualifié</span>
+            <span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; color:#F1F1FA; font-size:15px;">MACC 2026</span><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9A9AB8;"> · DGSSI — AD multi-forêt, IA offensive, DFIR/Splunk</span></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8AB0; text-align:right;">2026</span>
+          </div>
+          <div style="display:grid; grid-template-columns:120px 1fr auto; gap:14px; padding:16px 20px; border-bottom:1px solid rgba(108,99,255,0.07); align-items:center;">
+            <span style="display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:13px; color:#C08457;"><span style="width:9px; height:9px; border-radius:50%; background:#C08457; box-shadow:0 0 8px rgba(192,132,87,0.6);"></span>🥉 3e</span>
+            <span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; color:#F1F1FA; font-size:15px;">Moroccan TSP Competition</span><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9A9AB8;"> · catégorie Communes, 1 503 communes (LKH-3, OR-Tools)</span></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8AB0; text-align:right;">2026</span>
+          </div>
+          <div style="display:grid; grid-template-columns:120px 1fr auto; gap:14px; padding:16px 20px; border-bottom:1px solid rgba(108,99,255,0.07); align-items:center;">
+            <span style="display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#5BE3A9;"><span style="width:9px; height:9px; border-radius:50%; background:#5BE3A9; box-shadow:0 0 8px rgba(91,227,169,0.6);"></span>Top 8.5%</span>
+            <span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; color:#F1F1FA; font-size:15px;">HeroCTF</span><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9A9AB8;"> · 89e/1052 équipes (Legends) — Web/Pwn/Rev/Crypto/Forensics</span></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8AB0; text-align:right;">2025</span>
+          </div>
+          <div style="display:grid; grid-template-columns:120px 1fr auto; gap:14px; padding:16px 20px; align-items:center;">
+            <span style="display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#9A9AB8;"><span style="width:9px; height:9px; border-radius:50%; background:#7C7C9E;"></span>74e/384</span>
+            <span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; color:#F1F1FA; font-size:15px;">Jeanne d'Hack CTF</span><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9A9AB8;"> · 49e division étudiante — Web/OSINT/Pwn/Rev/Crypto</span></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8AB0; text-align:right;">2025</span>
+          </div>
+          <div style="display:grid; grid-template-columns:120px 1fr auto; gap:14px; padding:16px 20px; border-bottom:1px solid rgba(108,99,255,0.07); align-items:center;">
+            <span style="display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#9A9AB8;"><span style="width:9px; height:9px; border-radius:50%; background:#7C7C9E;"></span>1337/42</span>
+            <span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; color:#F1F1FA; font-size:15px;">AKASEC CTF</span></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8AB0; text-align:right;">2025</span>
+          </div>
+          <div style="display:grid; grid-template-columns:120px 1fr auto; gap:14px; padding:16px 20px; align-items:center;">
+            <span style="display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#9A9AB8;"><span style="width:9px; height:9px; border-radius:50%; background:#7C7C9E;"></span>7e</span>
+            <span><span style="font-family:'Space Grotesk',sans-serif; font-weight:600; color:#F1F1FA; font-size:15px;">CTF Faculté des Sciences Tétouan</span><span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#9A9AB8;"> · 1ère édition, labs SecDojo — équipe L3ALAMIYA</span></span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8A8AB0; text-align:right;">2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+      <div aria-hidden="true" style="display:flex; align-items:center; gap:20px; padding:2px 0;">
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(232,196,138,0.22));"></span>
+        <svg width="22" height="22" viewBox="0 0 100 100" style="flex:none; opacity:0.65;"><g fill="none" stroke="#E8C48A" stroke-width="2.5"><rect x="27" y="27" width="46" height="46"></rect><rect x="27" y="27" width="46" height="46" transform="rotate(45 50 50)"></rect></g></svg>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(232,196,138,0.22), transparent);"></span>
+      </div>
+
+    <!-- PARCOURS -->
+    <section id="parcours" style="padding:clamp(56px,7vw,90px) 0;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:40px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#5BE3A9;">04</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(26px,3.6vw,38px); color:#F1F1FA; margin:0; letter-spacing:-0.01em;">Parcours</h2>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(108,99,255,0.3), transparent);"></span>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#5BE3A9; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:18px; margin-left:6px;">// Expériences professionnelles</div>
+      <div style="display:flex; flex-direction:column; gap:0; border-left:1px solid rgba(108,99,255,0.22); padding-left:28px; margin-left:6px;">
+        <div data-yak-reveal="" style="position:relative; padding-bottom:30px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#6C63FF; box-shadow:0 0 0 4px rgba(108,99,255,0.15);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#5BE3A9; margin-bottom:5px;">Juil–Sept 2026</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; color:#F1F1FA; font-weight:600;">Stagiaire Cybersécurité&nbsp; — CMRPI</div>
+          <div style="font-size:14px; color:#9A9AB8; margin-top:3px;">Centre Marocain de Recherches Polytechniques et d'Innovation (remote). Stage de fin d'année cybersécurité .</div>
+        </div>
+        <div data-yak-reveal="" style="position:relative; padding-bottom:30px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#6C63FF;"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8686A6; margin-bottom:5px;">Juil–Août 2025</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; color:#F1F1FA; font-weight:600;">Stagiaire IA &amp; Développement Web — BEYONDCOM</div>
+          <div style="font-size:14px; color:#9A9AB8; margin-top:3px;">Casablanca. Développement de PhotoEvent-AI : plateforme de reconnaissance faciale événementielle en production (YOLOv8, ArcFace, MERN).&nbsp;</div>
+        </div>
+        <div data-yak-reveal="" style="position:relative; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-33px; top:4px; width:9px; height:9px; border-radius:50%; background:#6C63FF; opacity:0.7;"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8686A6; margin-bottom:5px;">Août 2024</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:15.5px; color:#F1F1FA; font-weight:600;">Stagiaire — Barid Bank</div>
+          <div style="font-size:13.5px; color:#9A9AB8; margin-top:3px;">Casablanca. Observation des activités d'agence bancaire, initiation aux procédures et service client.</div>
+        </div>
+      </div>
+
+      <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#5BE3A9; letter-spacing:1.5px; text-transform:uppercase; margin:38px 0 18px 6px;">// Activités &amp; engagement</div>
+      <div style="display:flex; flex-direction:column; gap:0; border-left:1px solid rgba(91,227,169,0.25); padding-left:28px; margin-left:6px;">
+        <div data-yak-reveal="" style="position:relative; padding-bottom:30px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#5BE3A9; box-shadow:0 0 0 4px rgba(91,227,169,0.15);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8686A6; margin-bottom:5px;">2025 – présent</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; color:#F1F1FA; font-weight:600;">Président — Club QUARK (fondé en 2020)</div>
+          <div style="font-size:14px; color:#9A9AB8; margin-top:3px;">ENSA Béni Mellal. Club de référence en astronomie, sciences et événementiel. 50+ membres, bureau de 8 pôles. Organisation de Beyond The Horizon (observation astronomique à Oukaïmden), Microsoft Tech Day (5 éditions, avec Morocco Microsoft Community), Open Air Cinema, formations CTF. Lancement du Quark Astro-Fest — premier festival d'astronomie de la région.</div>
+        </div>
+        <div data-yak-reveal="" style="position:relative; padding-bottom:30px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#5BE3A9;"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8686A6; margin-bottom:5px;">2024 – présent</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:17px; color:#F1F1FA; font-weight:600;">Co-fondateur — No Internet</div>
+          <div style="font-size:14px; color:#9A9AB8; margin-top:3px;">Concept de voyages nature axé sur la déconnexion digitale : escapades montagne dans le Haut Atlas où les participants coupent téléphone et réseaux. 3 éditions organisées, dont Imsefrane – Zaouiat Ahansal (alt. 1 868 m) — randonnée, soirée traditionnelle Ahwach, bivouac sous tentes.</div>
+        </div>
+        <div data-yak-reveal="" style="position:relative; padding-bottom:26px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-33px; top:4px; width:9px; height:9px; border-radius:50%; background:#5BE3A9; opacity:0.7;"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8686A6; margin-bottom:5px;">Août 2024 – présent</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:15.5px; color:#F1F1FA; font-weight:600;">Fondateur — l'FunGame</div>
+          <div style="font-size:13.5px; color:#9A9AB8; margin-top:3px;">50+ étudiants &amp; professionnels par mois. Networking actif &amp; croissant.</div>
+        </div>
+        <div data-yak-reveal="" style="position:relative; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-33px; top:4px; width:9px; height:9px; border-radius:50%; background:#5BE3A9; opacity:0.7;"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8686A6; margin-bottom:5px;">Juil 2024</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:15.5px; color:#F1F1FA; font-weight:600;">Volontaire — Hôpital public (Programme Motatawi3)</div>
+          <div style="font-size:13.5px; color:#9A9AB8; margin-top:3px;">Casablanca. Accueil et orientation des patients, assistance administrative aux équipes médicales.</div>
+        </div>
+      </div>
+
+      <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#E8C48A; letter-spacing:1.5px; text-transform:uppercase; margin:38px 0 18px 6px;">// Formation</div>
+      <div style="display:flex; flex-direction:column; gap:0; border-left:1px solid rgba(232,196,138,0.25); padding-left:28px; margin-left:6px;">
+        <div data-yak-reveal="" style="position:relative; padding-bottom:20px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-35px; top:3px; width:12px; height:12px; border-radius:50%; background:#E8C48A; box-shadow:0 0 0 4px rgba(232,196,138,0.15);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8686A6; margin-bottom:5px;">Sept 2025 – Présent</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:16.5px; color:#F1F1FA; font-weight:600;">2ème Année Cycle Ingénieur — Cybersécurité &amp; IA (IACS)</div>
+          <div style="font-size:13.5px; color:#9A9AB8; margin-top:3px;">ENSA Béni Mellal, Université Sultan Moulay Slimane</div>
+        </div>
+        <div data-yak-reveal="" style="position:relative; padding-bottom:16px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-32px; top:4px; width:8px; height:8px; border-radius:50%; background:#E8C48A; opacity:0.65;"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8686A6; margin-bottom:5px;">Sept 2024 – Juin 2025</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:15px; color:#D5D5E6; font-weight:600;">1ère Année Cycle Ingénieur — IACS</div>
+        </div>
+        <div data-yak-reveal="" style="position:relative; padding-bottom:16px; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-32px; top:4px; width:8px; height:8px; border-radius:50%; background:#E8C48A; opacity:0.5;"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8686A6; margin-bottom:5px;">Sept 2022 – Juin 2024</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:15px; color:#C5C5DA; font-weight:600;">Cycle Préparatoire Intégré — ENSA Béni Mellal</div>
+        </div>
+        <div data-yak-reveal="" style="position:relative; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 42%;">
+          <span style="position:absolute; left:-32px; top:4px; width:8px; height:8px; border-radius:50%; background:#E8C48A; opacity:0.4;"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#8686A6; margin-bottom:5px;">Sept 2021 – Juin 2022</div>
+          <div style="font-family:'Space Grotesk',sans-serif; font-size:15px; color:#B7B7CC; font-weight:600;">Baccalauréat Scientifique BIOF — Lycée Chawki, Casablanca</div>
+        </div>
+      </div>
+    </section>
+
+      <div aria-hidden="true" style="display:flex; align-items:center; gap:20px; padding:2px 0;">
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(232,196,138,0.22));"></span>
+        <svg width="22" height="22" viewBox="0 0 100 100" style="flex:none; opacity:0.65;"><g fill="none" stroke="#E8C48A" stroke-width="2.5"><rect x="27" y="27" width="46" height="46"></rect><rect x="27" y="27" width="46" height="46" transform="rotate(45 50 50)"></rect></g></svg>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(232,196,138,0.22), transparent);"></span>
+      </div>
+
+    <!-- COMPÉTENCES -->
+    <section id="competences" style="padding:clamp(56px,7vw,90px) 0;">
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:36px;">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#5BE3A9;">05</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(26px,3.6vw,38px); color:#F1F1FA; margin:0; letter-spacing:-0.01em;">Compétences</h2>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(108,99,255,0.3), transparent);"></span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px;">
+        <div data-yak-reveal="" style="border:1px solid rgba(91,227,169,0.16); border-radius:14px; padding:24px; transition:transform .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov8">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#5BE3A9; margin-bottom:18px;">[ Offensive Security ]</div>
+          <div style="display:flex; flex-direction:column; gap:11px; font-size:13.5px; color:#B7B7D2;">
+            <div style="display:flex; gap:10px;"><span style="color:#5BE3A9;">▸</span> Pentesting Active Directory (RBCD, S4U2Proxy, trusts)</div>
+            <div style="display:flex; gap:10px;"><span style="color:#5BE3A9;">▸</span> Web exploitation &amp; Burp Suite</div>
+            <div style="display:flex; gap:10px;"><span style="color:#5BE3A9;">▸</span> Nmap, Wireshark, forensics &amp; DFIR (Splunk)</div>
+            <div style="display:flex; gap:10px;"><span style="color:#5BE3A9;">▸</span> Sécurité IA : prompt injection, MCP security</div>
+            <div style="display:flex; gap:10px;"><span style="color:#5BE3A9;">▸</span> Hardening Linux, IAM (Keycloak, JWT, RBAC)</div>
+            <div style="display:flex; gap:10px;"><span style="color:#5BE3A9;">▸</span> Honeypot · SIEM</div>
+          </div>
+        </div>
+        <div data-yak-reveal="" style="border:1px solid rgba(108,99,255,0.16); border-radius:14px; padding:24px; transition:transform .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov9">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#8B84FF; margin-bottom:18px;">[ IA &amp; Data ]</div>
+          <div style="display:flex; flex-direction:column; gap:11px; font-size:13.5px; color:#B7B7D2;">
+            <div style="display:flex; gap:10px;"><span style="color:#8B84FF;">▸</span> NLP &amp; transformers (BERT, fine-tuning, Hugging Face)</div>
+            <div style="display:flex; gap:10px;"><span style="color:#8B84FF;">▸</span> Pipelines RAG (ChromaDB), LLM : Claude, GPT-4o, Gemma/Ollama</div>
+            <div style="display:flex; gap:10px;"><span style="color:#8B84FF;">▸</span> Computer vision : YOLOv8, ArcFace, OpenCV, OCR</div>
+            <div style="display:flex; gap:10px;"><span style="color:#8B84FF;">▸</span> Optimisation : OR-Tools, LKH-3, AHP/TOPSIS, VRP</div>
+            <div style="display:flex; gap:10px;"><span style="color:#8B84FF;">▸</span> PyTorch, TensorFlow, R / Tidymodels</div>
+          </div>
+        </div>
+        <div data-yak-reveal="" style="border:1px solid rgba(232,196,138,0.16); border-radius:14px; padding:24px; transition:transform .25s ease, border-color .25s ease; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;" class="hov10">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#E8C48A; margin-bottom:18px;">[ Full-Stack &amp; Systèmes ]</div>
+          <div style="display:flex; flex-direction:column; gap:11px; font-size:13.5px; color:#B7B7D2;">
+            <div style="display:flex; gap:10px;"><span style="color:#E8C48A;">▸</span> React / React Native, MERN, Vite</div>
+            <div style="display:flex; gap:10px;"><span style="color:#E8C48A;">▸</span> FastAPI, Flask, Express, Node.js</div>
+            <div style="display:flex; gap:10px;"><span style="color:#E8C48A;">▸</span> MongoDB, Supabase, ChromaDB</div>
+            <div style="display:flex; gap:10px;"><span style="color:#E8C48A;">▸</span> Linux, Termux, Ngrok, n8n, Docker, CI/CD</div>
+            <div style="display:flex; gap:10px;"><span style="color:#E8C48A;">▸</span> Redis, Cloudinary</div>
+            <div style="display:flex; gap:10px;"><span style="color:#E8C48A;">▸</span> LaTeX, rédaction technique &amp; juridique FR/EN</div>
+          </div>
+        </div>
+      </div>
+      <div data-yak-reveal="" style="margin-top:22px; display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:#8686A6; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;">
+        <span style="color:#E8C48A;">◆</span> Langues : Arabe (natif) · Français (courant) · Anglais (technique)
+      </div>
+    </section>
+
+      <div aria-hidden="true" style="display:flex; align-items:center; gap:20px; padding:2px 0;">
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(232,196,138,0.22));"></span>
+        <svg width="22" height="22" viewBox="0 0 100 100" style="flex:none; opacity:0.65;"><g fill="none" stroke="#E8C48A" stroke-width="2.5"><rect x="27" y="27" width="46" height="46"></rect><rect x="27" y="27" width="46" height="46" transform="rotate(45 50 50)"></rect></g></svg>
+        <span style="flex:1; height:1px; background:linear-gradient(90deg, rgba(232,196,138,0.22), transparent);"></span>
+      </div>
+
+    <!-- CONTACT -->
+    <section id="contact" style="padding:clamp(60px,8vw,110px) 0 clamp(50px,6vw,80px); position:relative;">
+      
+        <svg width="420" height="420" viewBox="0 0 100 100" style="position:absolute; bottom:-40px; left:50%; transform:translateX(-50%); opacity:0.05; pointer-events:none;" aria-hidden="true">
+          <g fill="none" stroke="#E8C48A" stroke-width="0.5">
+            <rect x="28" y="28" width="44" height="44"></rect>
+            <rect x="28" y="28" width="44" height="44" transform="rotate(45 50 50)"></rect>
+          </g>
+        </svg>
+      
+      <div data-yak-reveal="" style="position:relative; text-align:center; max-width:660px; margin:0 auto; animation:yakreveal 1s linear both; animation-timeline:view(); animation-range:entry 0% cover 30%;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#5BE3A9; margin-bottom:18px;">$ ./contact.sh --open</div>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(30px,5vw,52px); color:#F1F1FA; margin:0 0 18px; letter-spacing:-0.02em; line-height:1.05;">Construisons quelque chose de solide.</h2>
+        <p style="font-size:17px; line-height:1.65; color:#9A9AB8; margin:0 0 34px;">Ouvert aux opportunités en IA, cybersécurité et ingénierie logicielle — stages, projets, collaborations. Basé à Casablanca, disponible en remote.</p>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+          <a href="mailto:youssefaitkarroum.pro@gmail.com" style="display:inline-flex; align-items:center; gap:9px; padding:14px 24px; border-radius:11px; background:#6C63FF; color:#0E0E22; font-weight:600; font-size:14.5px; font-family:'Space Grotesk',sans-serif; transition:transform .2s ease, box-shadow .2s ease;" class="hov1">youssefaitkarroum.pro@gmail.com</a>
+          <a href="https://github.com/YOUSSEFKARROUM" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px; padding:14px 24px; border-radius:11px; border:1px solid rgba(108,99,255,0.3); color:#E7E7F2; font-size:14.5px; font-family:'JetBrains Mono',monospace; transition:border-color .2s ease, background .2s ease, transform .2s ease;" class="hov11">GitHub</a>
+          <a href="https://ma.linkedin.com/in/youssef-ait-karroum-579304268" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:9px; padding:14px 24px; border-radius:11px; border:1px solid rgba(108,99,255,0.3); color:#E7E7F2; font-size:14.5px; font-family:'JetBrains Mono',monospace; transition:border-color .2s ease, background .2s ease, transform .2s ease;" class="hov11">LinkedIn</a>
+        </div>
+        <div style="margin-top:56px; padding-top:22px; border-top:1px solid rgba(108,99,255,0.1); font-family:'JetBrains Mono',monospace; font-size:11.5px; color:#5C5C7E; display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:center;">
+          <span>© 2026 Youssef Ait Karroum</span>
+          
+          
+          
+          
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  
+</div>
+<script src="assets/terminal-anim.js" defer></script>
+<!-- YAK-bot : chatbot terminal (Groq). Copier assets/chatbot-config.example.js → assets/chatbot-config.js et y coller ta clé Groq. -->
+<script src="assets/chatbot-config.js"></script>
+<script src="assets/chatbot.js" defer></script>
+</body>
+</html>

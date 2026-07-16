@@ -1,0 +1,5 @@
+# clé API Groq du chatbot — ne jamais commiter
+assets/chatbot-config.js
+
+# outillage local
+.claude/
