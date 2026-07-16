@@ -8,7 +8,7 @@
 <meta property="og:title" content="Youssef Ait Karroum — Ingénieur IA & Cybersécurité">
 <meta property="og:description" content="Je construis des systèmes IA de bout en bout — et je les attaque pour les rendre plus solides.">
 <meta property="og:type" content="website">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.groq.com; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://yak-bot-proxy.yak-bot-yk.workers.dev; img-src 'self' data:; object-src 'none'; base-uri 'self';">
 <!-- frame-ancestors n'a d'effet que via en-tête HTTP réel (ignoré en balise meta) — à ajouter côté serveur/hébergeur au déploiement. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%20100%20100%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2218%22%20fill%3D%22%230E0E22%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%236C63FF%22%20stroke-width%3D%221.4%22%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%2240%22%20height%3D%2240%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%2230%22%20width%3D%2240%22%20height%3D%2240%22%20transform%3D%22rotate(45%2050%2050)%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2250%22%20y%3D%2256%22%20font-family%3D%22monospace%22%20font-size%3D%2216%22%20fill%3D%22%235BE3A9%22%20text-anchor%3D%22middle%22%3EYK%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -716,8 +716,8 @@
   
 </div>
 <script src="assets/terminal-anim.js" defer></script>
-<!-- YAK-bot : assistant du portfolio. Voir assets/chatbot-config.example.js pour la configuration. -->
-<script src="assets/chatbot-config.js"></script>
+<!-- YAK-bot : assistant du portfolio. Config publique (proxy uniquement, jamais de clé) versionnée dans le repo. -->
+<script src="assets/chatbot-config.public.js"></script>
 <script src="assets/chatbot.js" defer></script>
 </body>
 </html>
