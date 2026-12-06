@@ -3,6 +3,7 @@ import { APPS, DESKTOP_ORDER, ICONS } from './apps'
 import Spotlight from './spotlight'
 import { sfx, sound } from './sound'
 import { SESSION_JWT } from './breach'
+import { MatrixRain, Panic, useKonami } from './eggs'
 import { ctf, profile, projects } from '../data/content'
 import { storage, uiStore, useUI } from '../store'
 
@@ -125,6 +126,28 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
     window.addEventListener('yk-open', onOpen)
     return () => window.removeEventListener('yk-open', onOpen)
   }, [open])
+
+  // Easter eggs : code Konami (pluie Matrix) et `rm -rf /` (faux kernel panic).
+  const [matrix, setMatrix] = useState(false)
+  const [panic, setPanic] = useState(false)
+  const onKonami = useCallback(() => setMatrix(true), [])
+  const endMatrix = useCallback(() => setMatrix(false), [])
+  useKonami(onKonami, booted && (interactive || full))
+  useEffect(() => {
+    const on = () => setPanic(true)
+    const mx = () => setMatrix(true)
+    window.addEventListener('yk-panic', on)
+    window.addEventListener('yk-matrix', mx)
+    return () => {
+      window.removeEventListener('yk-panic', on)
+      window.removeEventListener('yk-matrix', mx)
+    }
+  }, [])
+  const endPanic = useCallback(() => {
+    setPanic(false)
+    setWins([])
+    setBoot(0)
+  }, [])
 
   // Recherche Spotlight : Ctrl/⌘+K (ou « / » hors champ de saisie).
   const [spot, setSpot] = useState(false)
@@ -290,6 +313,8 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
             {spot && <Spotlight open={open} onClose={() => setSpot(false)} />}
           </>
         )}
+        {matrix && <MatrixRain onDone={endMatrix} />}
+        {panic && <Panic onDone={endPanic} />}
         {flash > 0 && <div key={flash} className="crt-flash" aria-hidden="true" />}
         {!interactive && <button className="os-catcher" aria-label="Entrer dans l'écran" onClick={onEnter} />}
       </div>

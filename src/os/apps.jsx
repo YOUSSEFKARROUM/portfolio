@@ -166,7 +166,9 @@ function Terminal({ run: runReq, n: runN }) {
       yakbot: () => (openChat() ? [{ t: 'Connexion à YAK-bot…', c: 'green' }] : [{ t: 'YAK-bot est hors ligne ici. Ouverture de contact.sh…', c: 'gold' }]),
       open: (arg = '') => (open(arg === 'parcours' ? 'path' : arg) ? [{ t: `Ouverture de ${arg}…`, c: 'green' }] : [{ t: `open: ${arg}: application inconnue`, c: 'red' }]),
       sudo: (arg) =>
-        /hire|recrute|embauche/i.test(arg || '')
+        /^rm\s/.test(arg || '')
+          ? (setTimeout(() => window.dispatchEvent(new Event('yk-panic')), 600), [{ t: '[sudo] mot de passe accepté. Mauvaise idée…', c: 'red' }])
+          : /hire|recrute|embauche/i.test(arg || '')
           ? (open('contact'), [{ t: '[sudo] accès accordé. Excellente décision. 🚀', c: 'green' }])
           : [{ t: "youssef n'est pas dans le fichier sudoers. Cet incident sera signalé. 😉", c: 'red' }],
       coffee: () => [
@@ -215,8 +217,15 @@ function Terminal({ run: runReq, n: runN }) {
         )
         return [{ t: 'Vérification du flag…', c: 'mute' }]
       },
+      matrix: () => (window.dispatchEvent(new Event('yk-matrix')), [{ t: 'Suivez le lapin blanc…', c: 'green' }]),
       hack: () => (open('breach'), [{ t: '[*] Lancement de breach… 3 flags cachés. Bonne chasse.', c: 'green' }]),
-      'rm': () => [{ t: 'rm: opération refusée — système durci.', c: 'red' }],
+      rm: (arg = '') => {
+        if (/-\w*r\w*f?\w*\s+\/(\*|\s|$)/.test(arg + ' ')) {
+          setTimeout(() => window.dispatchEvent(new Event('yk-panic')), 600)
+          return [{ t: 'rm: êtes-vous sûr ? … trop tard.', c: 'red' }]
+        }
+        return [{ t: 'rm: opération refusée — système durci.', c: 'red' }]
+      },
       exit: () => [{ t: 'Il n\'y a pas de sortie. Seulement plus de projets.', c: 'violet' }],
     }),
     [open],

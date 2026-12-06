@@ -1,3 +1,4 @@
+import { CityWindow } from './Living'
 import { ContactShadows, Html, MeshReflectorMaterial, RoundedBox, Sparkles, Text } from '@react-three/drei'
 import { RoundedBoxGeometry } from 'three-stdlib'
 import { useFrame } from '@react-three/fiber'
@@ -252,6 +253,7 @@ function Room({ high }) {
         {'// build | break'}
         <meshBasicMaterial color="#5BE3A9" toneMapped={false} />
       </Text>
+      <CityWindow />
       {/* étagère néon */}
       <mesh position={[2.45, 2.32, -2.6]}>
         <boxGeometry args={[1.4, 0.01, 0.01]} />
