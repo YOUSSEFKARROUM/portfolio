@@ -21,6 +21,7 @@ function About() {
             {profile.first} <span className="grad">{profile.last}</span>
           </h1>
           <div className="mono small">◆ {profile.location} &nbsp; ◆ {profile.school}</div>
+          {profile.availability && <div className="avail-pill mono small"><span className="led" /> {profile.availability}</div>}
         </div>
       </div>
       <blockquote>« {profile.signature} »</blockquote>
@@ -51,9 +52,9 @@ function Contact() {
       <div className="mono g">$ ./contact.sh --open</div>
       <h2>Construisons quelque chose de solide.</h2>
       <p>
-        Ouvert aux opportunités en IA, cybersécurité et ingénierie logicielle — stages, projets, collaborations. Basé à Casablanca,
-        disponible en remote.
+        Ouvert aux opportunités en IA, cybersécurité et ingénierie logicielle : stages, projets, collaborations.
       </p>
+      {profile.availability && <div className="avail-pill mono"><span className="led" /> {profile.availability}</div>}
       <a className="btn primary big" href={`mailto:${profile.email}`}>{profile.email}</a>
       <div className="row">
         <a className="btn" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -138,7 +139,7 @@ function Terminal({ run: runReq, n: runN }) {
         open('projects', { select: p.id })
         return [{ t: `Ouverture de ${p.title}…`, c: 'green' }]
       },
-      ctf: () => (open('ctf'), [{ t: `${ctf.length} flags captured. Ouverture du scoreboard…`, c: 'green' }]),
+      ctf: () => (open('ctf'), [{ t: `${ctf.length} distinctions. Ouverture du scoreboard…`, c: 'green' }]),
       skills: () => (open('skills'), [{ t: 'Ouverture des compétences…', c: 'green' }]),
       parcours: () => (open('path'), [{ t: 'Ouverture du parcours…', c: 'green' }]),
       contact: () => (open('contact'), [{ t: profile.email, c: 'gold' }]),

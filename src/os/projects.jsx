@@ -11,7 +11,7 @@ import { useOS } from './OS'
 // Deux formats : paysage (écran 3D, desktop) et portrait (mobile).
 const LAYOUTS = {
   wide: { W: 900, H: 560, anchors: { ai: [250, 230], cyber: [650, 230], sys: [450, 450] } },
-  tall: { W: 420, H: 720, anchors: { ai: [210, 170], cyber: [210, 420], sys: [210, 620] } },
+  tall: { W: 420, H: 1040, anchors: { ai: [210, 210], cyber: [210, 560], sys: [210, 880] } },
 }
 
 function buildGraph(format) {
@@ -269,6 +269,8 @@ function Decrypt({ text, speed = 1 }) {
   return <span aria-label={text}>{out}</span>
 }
 
+const LINK_LABELS = { github: 'Code GitHub', video: 'Vidéo démo', demo: 'Démo en ligne' }
+
 function Dossier({ id, onOpen, onBack }) {
   const p = projects.find((x) => x.id === id)
   const scroller = useRef(null)
@@ -276,6 +278,7 @@ function Dossier({ id, onOpen, onBack }) {
   if (!p) return null
   const color = wings[p.wing].color
   const prod = /production/i.test(p.meta)
+  const links = Object.entries(p.links || {}).filter(([, u]) => /^https:\/\//.test(u || ''))
   const related = projects
     .filter((o) => o.id !== p.id)
     .map((o) => ({ o, shared: o.tags.filter((t) => p.tags.includes(t)) }))
@@ -296,11 +299,17 @@ function Dossier({ id, onOpen, onBack }) {
           </div>
           <div className="stamps">
             {p.flagship && <span className="stamp gold">PROJET PHARE</span>}
-            <span className={`stamp ${prod ? 'green' : ''}`}>{prod ? 'EN PRODUCTION' : 'MISSION ACCOMPLIE'}</span>
+            {p.status === 'en cours' ? (
+              <span className="stamp gold live">OPÉRATION EN COURS</span>
+            ) : (
+              <span className={`stamp ${prod ? 'green' : ''}`}>{prod ? 'EN PRODUCTION' : 'MISSION ACCOMPLIE'}</span>
+            )}
           </div>
         </header>
         <dl className="d-fields">
           <div><dt>Pôle</dt><dd style={{ color }}>{wings[p.wing].label}</dd></div>
+          {p.year && <div><dt>Période</dt><dd className="mono">{p.year}</dd></div>}
+          {p.team && <div><dt>Équipe</dt><dd>{p.team}</dd></div>}
           <div><dt>Concepts</dt><dd>{p.tags.join(' · ')}</dd></div>
           <div><dt>Arsenal</dt><dd className="chips">{p.stack.map((s) => <span key={s} className="chip">{s}</span>)}</dd></div>
         </dl>
@@ -308,6 +317,18 @@ function Dossier({ id, onOpen, onBack }) {
           <h3 className="mono">// RAPPORT</h3>
           <p className="d-report"><Decrypt text={p.desc} /></p>
         </section>
+        {links.length > 0 && (
+          <section>
+            <h3 className="mono">// PIÈCES À CONVICTION</h3>
+            <div className="row">
+              {links.map(([k, url]) => (
+                <a key={k} className="btn" href={url} target="_blank" rel="noopener noreferrer">
+                  {LINK_LABELS[k] || k} ↗
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
         {p.points.length > 0 && (
           <section>
             <h3 className="mono">// RÉSULTATS DE MISSION</h3>

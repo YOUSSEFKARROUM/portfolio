@@ -37,7 +37,7 @@ export function Scoreboard() {
         </div>
         <div className="flag-count">
           <span className="big mono">{n}</span>
-          <span className="small mute">/ {ctf.length} flags capturés</span>
+          <span className="small mute">distinctions &amp; classements</span>
         </div>
       </header>
 
@@ -216,6 +216,7 @@ const CHAPTERS = [
   { match: /exp/i, label: 'Quêtes principales', icon: '⚔' },
   { match: /activ|engag/i, label: 'Quêtes secondaires', icon: '✦' },
   { match: /form/i, label: 'Entraînement', icon: '◈' },
+  { match: /certif/i, label: 'Certifications', icon: '◇' },
 ]
 const ALL_WORDS = skills.flatMap((g) => (g.words || []).map((w) => ({ w, c: g.color })))
 
@@ -276,7 +277,7 @@ export function QuestLog() {
             <span className={`q-status mono small ${q.active ? 'live' : ''}`}>{q.active ? '● QUÊTE EN COURS' : '✓ QUÊTE TERMINÉE'}</span>
             <h3 className="q-title">{who}</h3>
             {org && <div className="q-org">{org}</div>}
-            <div className="mono small q-date">⏱ {q.date}</div>
+            {q.date && <div className="mono small q-date">{q.chapter.label === 'Certifications' ? '◇' : '⏱'} {q.date}</div>}
             {q.text && <p>{q.text}</p>}
             <div className="q-rewards">
               <span className="mono small mute">RÉCOMPENSES</span>

@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { APPS, DESKTOP_ORDER, ICONS } from './apps'
 import Spotlight from './spotlight'
 import { sfx, sound } from './sound'
-import { ctf, profile } from '../data/content'
+import { ctf, profile, projects } from '../data/content'
 import { storage, uiStore, useUI } from '../store'
 
 const OSContext = createContext(null)
@@ -11,7 +11,7 @@ export const useOS = () => useContext(OSContext)
 const BOOT = [
   'ATLAS BIOS v2.6 — YK Systems',
   'CPU : hybrid core [AI × SEC] ......... OK',
-  'Mémoire : 13 projets, 7 flags ........ OK',
+  `Mémoire : ${projects.length} projets, ${ctf.length} distinctions .. OK`,
   'Montage /home/youssef ................ OK',
   'Démarrage d\'AtlasOS…',
 ]
@@ -334,7 +334,7 @@ function Widgets({ clock, open }) {
         <span>
           <strong>{profile.name}</strong>
           <span className="small mute">IA × Cybersécurité · ENSA Béni Mellal</span>
-          <span className="avail"><span className="led" /> Ouvert aux opportunités</span>
+          <span className="avail"><span className="led" /> {profile.availability ? profile.availability.split(' · ')[0] : 'Ouvert aux opportunités'}</span>
         </span>
       </button>
       <div className="widget clock">
@@ -342,14 +342,14 @@ function Widgets({ clock, open }) {
         <span className="small mute">{profile.location}</span>
       </div>
       <button className="widget flags" onClick={() => open('ctf')}>
-        <span className="w-title mono">⚑ flags.txt</span>
+        <span className="w-title mono">⚑ palmares.txt</span>
         {ctf.slice(0, 3).map((c) => (
           <span key={c.event} className="flag-row">
             <span className="rank mono">{c.rank}</span>
             <span className="ev">{c.event}</span>
           </span>
         ))}
-        <span className="small mute">{ctf.length} flags capturés →</span>
+        <span className="small mute">{ctf.length} distinctions →</span>
       </button>
     </aside>
   )
