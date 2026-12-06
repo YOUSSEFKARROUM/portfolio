@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { live, uiStore } from '../store'
 import { SCREEN } from './Desk'
+import { HOLO } from './Galaxy'
 
 // Caméra : vue d'ensemble du bureau (parallaxe souris) ou zoom plein écran sur la dalle.
 export default function Rig() {
@@ -49,6 +50,9 @@ export default function Rig() {
       const d = Math.max(dH, dW) * 1.04
       v.pos.set(c.x, c.y, c.z + d)
       v.look.copy(c)
+    } else if (view === 'galaxy') {
+      v.pos.set(HOLO.x - 0.35 + mouse.x * 0.3, HOLO.y + 0.55 + mouse.y * 0.15, HOLO.z + 3.5)
+      v.look.set(HOLO.x - 0.1, HOLO.y + 0.05, HOLO.z)
     } else {
       // Arrivée en travelling depuis le fond, puis parallaxe.
       const e = 1 - Math.pow(1 - v.intro, 3)

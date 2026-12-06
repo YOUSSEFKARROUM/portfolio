@@ -1,4 +1,5 @@
 import { CityWindow } from './Living'
+import Galaxy from './Galaxy'
 import { ContactShadows, Html, MeshReflectorMaterial, RoundedBox, Sparkles, Text } from '@react-three/drei'
 import { RoundedBoxGeometry } from 'three-stdlib'
 import { useFrame } from '@react-three/fiber'
@@ -34,7 +35,7 @@ function Clickable({ label, onClick, tipY = 0.4, position, children }) {
   useFrame(() => {
     if (!g.current) return
     const k = hover ? 1.07 : 1
-    g.current.scale.lerp(new THREE.Vector3(k, k, k), 0.2)
+    g.current.scale.setScalar(THREE.MathUtils.lerp(g.current.scale.x, k, 0.2))
   })
   return (
     <group
@@ -317,9 +318,10 @@ export default function Desk({ high = true }) {
       <Clickable label="CSIA CTF'26 · voir le palmarès" onClick={() => launch('ctf')} position={[-1.2, 0.79, -0.25]} tipY={0.4}>
         <Trophy />
       </Clickable>
-      <Clickable label="Le noyau Atlas · à propos" onClick={() => launch('about')} position={[1.75, 0, -0.05]} tipY={1.75}>
+      <Clickable label="Le noyau Atlas · projets en hologrammes" onClick={() => uiStore.set({ view: uiStore.get().view === 'galaxy' ? 'desk' : 'galaxy' })} position={[1.75, 0, -0.05]} tipY={1.75}>
         <Hologram />
       </Clickable>
+      <Galaxy />
       <Lamp />
     </group>
   )

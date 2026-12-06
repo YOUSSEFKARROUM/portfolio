@@ -37,7 +37,7 @@ export default function App() {
     }
     const onKey = (e) => {
       if (e.key === 'Escape' && uiStore.get().cine) uiStore.set({ cine: false })
-      else if (e.key === 'Escape' && uiStore.get().view === 'screen') uiStore.set({ view: 'desk' })
+      else if (e.key === 'Escape' && uiStore.get().view !== 'desk') uiStore.set({ view: 'desk' })
       if (e.key === 'Enter' && uiStore.get().view === 'desk' && !uiStore.get().lite && document.activeElement === document.body)
         uiStore.set({ view: 'screen' })
     }
@@ -94,9 +94,14 @@ export default function App() {
         </button>
         </span>
       </header>
-      <div className={`chrome hint ${view === 'screen' || !ready || cine ? 'hide' : ''}`}>
+      <div className={`chrome hint ${view !== 'desk' || !ready || cine ? 'hide' : ''}`}>
         <button className="enter mono" onClick={() => uiStore.set({ view: 'screen' })}>
           <span className="pulse" /> Clique sur l'écran pour entrer <kbd>↵</kbd>
+        </button>
+      </div>
+      <div className={`chrome hint ${view === 'galaxy' ? '' : 'hide'}`}>
+        <button className="enter mono" onClick={() => uiStore.set({ view: 'desk' })}>
+          ← Revenir au bureau <kbd>Échap</kbd>
         </button>
       </div>
     </>
