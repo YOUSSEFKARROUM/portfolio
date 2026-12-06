@@ -3,3 +3,6 @@ assets/chatbot-config.js
 
 # outillage local
 .claude/
+
+node_modules/
+dist/
