@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { about, ctf, languages, profile, projects, recon, skills, timeline, wings } from '../data/content'
 import { useOS } from './OS'
 import Projects from './projects'
+import { QuestLog, Scoreboard, SkillTree } from './showcase'
 
 const asset = (p) => `${import.meta.env.BASE_URL}${p}`
 const openChat = () => document.getElementById('yak-fab')?.click()
@@ -38,76 +39,6 @@ function About() {
         <button className="btn primary" onClick={() => open('projects')}>Voir les projets →</button>
         <button className="btn" onClick={() => open('contact')}>./contact.sh</button>
       </div>
-    </div>
-  )
-}
-
-/* ---------------- CTF ---------------- */
-function CTF() {
-  return (
-    <div className="app ctf">
-      <div className="mono"><span className="g">$</span> cat ~/.local/share/ctf/flags.txt</div>
-      <div className="mono small mute">{ctf.length} flags captured</div>
-      <table>
-        <thead>
-          <tr><th>rank</th><th>event</th><th>year</th></tr>
-        </thead>
-        <tbody>
-          {ctf.map((c) => (
-            <tr key={c.event}>
-              <td className="rank">⚑ {c.rank}</td>
-              <td>
-                <strong>{c.event}</strong>
-                {c.detail && <div className="small mute">{c.detail}</div>}
-              </td>
-              <td className="mono mute">{c.year}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
-/* ---------------- Parcours ---------------- */
-function Path() {
-  return (
-    <div className="app path">
-      {timeline.map((g) => (
-        <section key={g.group}>
-          <h3 className="mono">// {g.group}</h3>
-          <ol>
-            {g.items.map((it) => (
-              <li key={it.title}>
-                <span className="date mono small">{it.date}</span>
-                <strong>{it.title}</strong>
-                {it.text && <p className="small">{it.text}</p>}
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
-    </div>
-  )
-}
-
-/* ---------------- Compétences ---------------- */
-function Skills() {
-  return (
-    <div className="app skills">
-      <div className="cols">
-        {skills.map((g) => (
-          <section key={g.group} style={{ '--c': g.color }}>
-            <h3 className="mono">[ {g.group} ]</h3>
-            <ul>
-              {g.items.map((s) => (
-                <li key={s}>▸ {s}</li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
-      <p className="mono small">◆ Langues : {languages}</p>
     </div>
   )
 }
@@ -206,7 +137,7 @@ function Terminal({ run: runReq, n: runN }) {
         open('projects', { select: p.id })
         return [{ t: `Ouverture de ${p.title}…`, c: 'green' }]
       },
-      ctf: () => (open('ctf'), [{ t: `${ctf.length} flags captured. Ouverture de flags.txt…`, c: 'green' }]),
+      ctf: () => (open('ctf'), [{ t: `${ctf.length} flags captured. Ouverture du scoreboard…`, c: 'green' }]),
       skills: () => (open('skills'), [{ t: 'Ouverture des compétences…', c: 'green' }]),
       parcours: () => (open('path'), [{ t: 'Ouverture du parcours…', c: 'green' }]),
       contact: () => (open('contact'), [{ t: profile.email, c: 'gold' }]),
@@ -316,9 +247,9 @@ export const ICONS = {
 export const APPS = {
   about: { label: 'À propos', title: '~/about — Youssef Ait Karroum', glyph: '◆', color: '#8B84FF', Comp: About, x: 40, y: 52, w: 600, h: 560 },
   projects: { label: 'Projets', title: '~/projects — graphe de connaissances', glyph: '▦', color: '#6C63FF', Comp: Projects, x: 40, y: 46, w: 920, h: 650 },
-  ctf: { label: 'CTF', title: 'flags.txt — Palmarès CTF', glyph: '⚑', color: '#5BE3A9', Comp: CTF, x: 120, y: 70, w: 660, h: 560 },
-  path: { label: 'Parcours', title: '~/parcours', glyph: '↝', color: '#E8C48A', Comp: Path, x: 100, y: 56, w: 680, h: 616 },
-  skills: { label: 'Compétences', title: '~/skills', glyph: '✦', color: '#8B84FF', Comp: Skills, x: 40, y: 80, w: 900, h: 540 },
+  ctf: { label: 'CTF', title: 'scoreboard — Palmarès CTF', glyph: '⚑', color: '#5BE3A9', Comp: Scoreboard, x: 110, y: 50, w: 720, h: 640 },
+  path: { label: 'Parcours', title: '~/parcours — journal de quêtes', glyph: '↝', color: '#E8C48A', Comp: QuestLog, x: 90, y: 56, w: 880, h: 620 },
+  skills: { label: 'Compétences', title: '~/skills — arbre de talents', glyph: '✦', color: '#8B84FF', Comp: SkillTree, x: 30, y: 46, w: 1100, h: 660 },
   contact: { label: 'Contact', title: './contact.sh', glyph: '@', color: '#5BE3A9', Comp: Contact, x: 200, y: 120, w: 580, h: 440 },
   terminal: { label: 'Terminal', title: 'recon@atlas — youssef.aitkarroum', glyph: '>_', color: '#5BE3A9', Comp: Terminal, x: 420, y: 300, w: 530, h: 380 },
   yakbot: { label: 'YAK-bot', glyph: '◎', color: '#E8C48A', action: openChat },
