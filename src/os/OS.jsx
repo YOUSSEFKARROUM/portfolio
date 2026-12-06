@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { APPS, DESKTOP_ORDER, ICONS } from './apps'
+import Spotlight from './spotlight'
 import { ctf, profile } from '../data/content'
 import { storage, uiStore, useUI } from '../store'
 
@@ -108,6 +109,34 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
     if (interactive && !full) setFlash((f) => f + 1)
   }, [interactive, full])
 
+  // Recherche Spotlight : Ctrl/⌘+K (ou « / » hors champ de saisie).
+  const [spot, setSpot] = useState(false)
+  useEffect(() => {
+    if (!booted || !(interactive || full)) return
+    const onKey = (e) => {
+      const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')
+      if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing)) {
+        e.preventDefault()
+        setSpot((v) => !v)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [booted, interactive, full])
+  useEffect(() => {
+    if (!interactive && !full) setSpot(false)
+  }, [interactive, full])
+
+  // Notification de YAK-bot quelques secondes après le démarrage.
+  const [toast, setToast] = useState(false)
+  useEffect(() => {
+    if (!booted || !(interactive || full) || storage.get('yk-toast')) return
+    const a = setTimeout(() => setToast(true), 3500)
+    const b = setTimeout(() => setToast(false), 15000)
+    return () => (clearTimeout(a), clearTimeout(b))
+  }, [booted, interactive, full])
+  const dismissToast = () => (setToast(false), storage.set('yk-toast', '1'))
+
   const ctx = useMemo(() => ({ open, close, focus, rootRef, full }), [open, full])
 
   return (
@@ -139,6 +168,10 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
               </button>
               <span className="active-app">{topId ? APPS[wins.find((w) => w.id === topId).app].label : 'Bureau'}</span>
               <span className="spacer" />
+              <button className="status spot-btn" onClick={() => setSpot(true)} title="Rechercher (Ctrl K)" aria-label="Rechercher">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+                {!narrow && <kbd>Ctrl K</kbd>}
+              </button>
               <span className="status" title="Systèmes durcis">
                 <span className="led" /> SEC
               </span>
@@ -170,6 +203,21 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
                 )
               })}
             </nav>
+            {toast && (
+              <div className="toast" role="status">
+                <span className="toast-ic">{ICONS.yakbot}</span>
+                <div className="toast-body">
+                  <strong>YAK-bot</strong>
+                  <span className="small">Salut ! Je suis l'assistant IA de Youssef. Une question sur ses projets ou sa dispo ?</span>
+                  <div className="toast-act">
+                    <button className="btn" onClick={() => (dismissToast(), open('yakbot'))}>Discuter</button>
+                    <button className="btn ghost" onClick={() => (dismissToast(), setSpot(true))}>{narrow ? 'Rechercher' : 'Explorer (Ctrl K)'}</button>
+                  </div>
+                </div>
+                <button className="toast-x" aria-label="Fermer" onClick={dismissToast}>×</button>
+              </div>
+            )}
+            {spot && <Spotlight open={open} onClose={() => setSpot(false)} />}
           </>
         )}
         {flash > 0 && <div key={flash} className="crt-flash" aria-hidden="true" />}

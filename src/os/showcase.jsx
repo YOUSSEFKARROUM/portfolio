@@ -82,7 +82,7 @@ function matchProjects(word) {
   return projects.filter((p) => [...(p.stack || []), ...(p.tags || []), p.desc || ''].some((s) => s.toLowerCase().includes(w)))
 }
 
-export function SkillTree() {
+export function SkillTree({ focus, n }) {
   const { open, rootRef } = useOS()
   const narrow = rootRef.current?.classList.contains('os-narrow')
   const [sel, setSel] = useState(null) // { kind: 'g'|'w', gi, word }
@@ -103,6 +103,12 @@ export function SkillTree() {
       }),
     }
   }, [])
+
+  useEffect(() => {
+    if (!focus) return
+    const gi = skills.findIndex((g) => (g.words || []).includes(focus))
+    if (gi >= 0) setSel({ kind: 'w', gi, word: focus })
+  }, [focus, n])
 
   const curGroup = sel ? tree.groups[sel.gi] : null
   const related = sel?.kind === 'w' ? matchProjects(sel.word) : []
