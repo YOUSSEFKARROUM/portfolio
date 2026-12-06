@@ -3,6 +3,7 @@ import { about, ctf, languages, profile, projects, recon, skills, timeline, wing
 import { useOS } from './OS'
 import Projects from './projects'
 import { QuestLog, Scoreboard, SkillTree } from './showcase'
+import { sfx } from './sound'
 
 const asset = (p) => `${import.meta.env.BASE_URL}${p}`
 const openChat = () => document.getElementById('yak-fab')?.click()
@@ -179,6 +180,7 @@ function Terminal({ run: runReq, n: runN }) {
   }
 
   const onKey = (e) => {
+    if (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Enter') sfx('key')
     if (e.key === 'Enter') {
       run(input)
       setInput('')

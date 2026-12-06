@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { APPS, DESKTOP_ORDER, ICONS } from './apps'
 import Spotlight from './spotlight'
+import { sfx, sound } from './sound'
 import { ctf, profile } from '../data/content'
 import { storage, uiStore, useUI } from '../store'
 
@@ -16,6 +17,12 @@ const BOOT = [
 ]
 
 let zTop = 10
+
+export const THEMES = [
+  { id: 'atlas', label: 'Violet Atlas', sw: ['#6c63ff', '#5be3a9'] },
+  { id: 'matrix', label: 'Matrix', sw: ['#1fbf5f', '#a6ff4d'] },
+  { id: 'amber', label: 'Ambre rétro', sw: ['#ffb347', '#d98a1f'] },
+]
 
 // AtlasOS : le « vrai OS » affiché dans l'écran 3D (mode embedded)
 // ou en plein écran (mode full : mobile, vue simple).
@@ -35,6 +42,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
       return () => clearTimeout(id)
     }
     if (!uiStore.get().booted) uiStore.set({ booted: true })
+    sfx('boot')
   }, [boot])
   const booted = boot >= BOOT.length
 
@@ -54,6 +62,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
         app.action()
         return true
       }
+      sfx('open')
       setWins((ws) => {
         const existing = ws.find((w) => w.app === appId)
         zTop += 1
@@ -89,7 +98,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
     }
   }, [booted, narrow, open])
 
-  const close = (id) => setWins((ws) => ws.filter((w) => w.id !== id))
+  const close = (id) => (sfx('close'), setWins((ws) => ws.filter((w) => w.id !== id)))
   const focus = (id) => {
     zTop += 1
     setWins((ws) => ws.map((w) => (w.id === id ? { ...w, z: zTop, min: false } : w)))
@@ -135,13 +144,30 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
     const b = setTimeout(() => setToast(false), 15000)
     return () => (clearTimeout(a), clearTimeout(b))
   }, [booted, interactive, full])
+  useEffect(() => {
+    if (toast) sfx('ping')
+  }, [toast])
+  useEffect(() => {
+    if (spot) sfx('spot')
+  }, [spot])
+
+  // Thème et sons.
+  const [theme, setTheme] = useState(() => {
+    const t = storage.get('yk-theme')
+    return THEMES.some((x) => x.id === t) ? t : 'atlas'
+  })
+  const [themeMenu, setThemeMenu] = useState(false)
+  const pickTheme = (id) => (setTheme(id), storage.set('yk-theme', id), setThemeMenu(false), sfx('open'))
+  const [soundOn, setSoundOn] = useState(sound.get())
+  useEffect(() => sound.sub(setSoundOn), [])
+
   const dismissToast = () => (setToast(false), storage.set('yk-toast', '1'))
 
   const ctx = useMemo(() => ({ open, close, focus, rootRef, full }), [open, full])
 
   return (
     <OSContext.Provider value={ctx}>
-      <div ref={rootRef} className={`os ${full ? 'os-full' : 'os-embedded'} ${narrow ? 'os-narrow' : ''}`}>
+      <div ref={rootRef} className={`os theme-${theme} ${full ? 'os-full' : 'os-embedded'} ${narrow ? 'os-narrow' : ''}`}>
         {!booted ? (
           <div className="os-boot" aria-hidden="true">
             {BOOT.slice(0, boot + 1).map((l, i) => (
@@ -168,6 +194,28 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
               </button>
               <span className="active-app">{topId ? APPS[wins.find((w) => w.id === topId).app].label : 'Bureau'}</span>
               <span className="spacer" />
+              <div className="theme-wrap">
+                <button className="status spot-btn" onClick={() => setThemeMenu((v) => !v)} title="Thème" aria-label="Changer de thème" aria-expanded={themeMenu}>
+                  <span className="swatch" />
+                </button>
+                {themeMenu && (
+                  <div className="theme-pop" role="menu">
+                    <span className="mono small mute">THÈME</span>
+                    {THEMES.map((t) => (
+                      <button key={t.id} role="menuitemradio" aria-checked={theme === t.id} className={theme === t.id ? 'on' : ''} onClick={() => pickTheme(t.id)}>
+                        <span className="sw" style={{ background: `linear-gradient(135deg, ${t.sw[0]} 50%, ${t.sw[1]} 50%)` }} />
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <button className="status spot-btn" onClick={() => sound.set(!soundOn)} title={soundOn ? 'Couper les sons' : 'Activer les sons'} aria-label={soundOn ? 'Couper les sons' : 'Activer les sons'} aria-pressed={soundOn}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+                  {soundOn ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="m16 9.5 5 5M21 9.5l-5 5" />}
+                </svg>
+              </button>
               <button className="status spot-btn" onClick={() => setSpot(true)} title="Rechercher (Ctrl K)" aria-label="Rechercher">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
                 {!narrow && <kbd>Ctrl K</kbd>}
