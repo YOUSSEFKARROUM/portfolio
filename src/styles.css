@@ -637,3 +637,32 @@ button.widget:hover { transform: translateY(-2px); border-color: color-mix(in sr
 .egg-panic .r { color: #ff6b8b; }
 .egg-panic .g { color: var(--green); }
 .os-narrow .egg-panic { padding: 40px 20px; font-size: 12.5px; }
+
+/* ================= Intro cinéma ================= */
+.cinema { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.cinema .bar { position: absolute; left: 0; right: 0; height: 11vh; background: #000; animation: barsIn 0.9s cubic-bezier(0.6, 0, 0.2, 1) both; }
+.cinema .bar.top { top: 0; transform-origin: top; }
+.cinema .bar.bottom { bottom: 0; transform-origin: bottom; }
+@keyframes barsIn { from { transform: scaleY(0); } }
+.cine-line { position: absolute; left: 0; right: 0; bottom: 16vh; text-align: center; font-family: var(--mono); font-size: clamp(15px, 1.6vw, 22px); color: #e6e6f5; letter-spacing: 0.04em;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9); animation: cineLine 1.6s ease-in-out both; }
+.cine-line.title { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4.4vw, 64px); letter-spacing: 0.18em; bottom: 40vh;
+  background: linear-gradient(90deg, #8b84ff, #5be3a9); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 0 24px rgba(108, 99, 255, 0.6)); animation-duration: 3s; }
+@keyframes cineLine { 0% { opacity: 0; transform: translateY(8px); filter: blur(6px); } 20%, 80% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; } }
+.cine-skip { position: absolute; right: 24px; bottom: calc(11vh + 14px); pointer-events: auto; background: rgba(0, 0, 0, 0.5); color: #c7c7e0; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 12px; }
+.chrome-actions { display: flex; gap: 10px; }
+
+/* ================= Visite recruteur ================= */
+.tour { position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); z-index: 945; padding: 12px 16px 10px; border-radius: 14px;
+  background: rgba(14, 14, 36, 0.92); backdrop-filter: blur(16px); border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px color-mix(in srgb, var(--gold) 15%, transparent); animation: spotIn 0.3s ease-out; }
+.tour-top { display: flex; justify-content: space-between; align-items: center; color: var(--gold); letter-spacing: 0.08em; }
+.tour-ctl { display: flex; gap: 4px; }
+.tour-ctl button { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--soft); border-radius: 6px; width: 26px; height: 24px; cursor: pointer; }
+.tour-ctl button:hover { border-color: var(--gold); color: var(--gold); }
+.tour p { margin: 8px 0 10px; font-size: 15.5px; line-height: 1.5; color: var(--text); animation: fadeIn 0.4s ease-out; }
+.tour-bar { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.tour-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--green)); animation: tourBar linear forwards; }
+@keyframes tourBar { from { width: 0; } to { width: 100%; } }
+.os-menubar .tour-mb { color: var(--gold); gap: 6px; }
+.os-narrow .tour { bottom: 76px; }
+.os-narrow .tour p { font-size: 14px; }

@@ -9,16 +9,37 @@ export default function Rig() {
   const camera = useThree((s) => s.camera)
   const size = useThree((s) => s.size)
   const v = useMemo(
-    () => ({ pos: new THREE.Vector3(), look: new THREE.Vector3(), curLook: new THREE.Vector3(0, 1.4, -0.4), intro: 0 }),
+    () => ({ pos: new THREE.Vector3(), look: new THREE.Vector3(), curLook: new THREE.Vector3(0, 1.4, -0.4), intro: 0, cine: 0 }),
     [],
   )
 
   useFrame((state, dt) => {
-    const { view } = uiStore.get()
+    const { view, cine, ready } = uiStore.get()
     const { mouse } = live
     dt = Math.min(dt, 0.05)
     v.intro = Math.min(1, v.intro + dt * 0.35)
     const c = SCREEN.center
+    // Intro cinéma : plan-séquence depuis le ciel jusqu'au bureau.
+    if (cine) {
+      if (!ready) return
+      if (view === 'screen') {
+        uiStore.set({ cine: false })
+        return
+      }
+      v.cine = Math.min(1, v.cine + dt / 8)
+      const t = v.cine
+      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+      const a = (1 - e) * Math.PI * 1.1
+      const r = 3.8 + (1 - e) * 3.2
+      v.pos.set(Math.sin(a) * r + 0.5 * e, 2.05 + (1 - e) * 2.6, Math.cos(a) * r - 0.4 * (1 - e))
+      v.look.set(0, 1.3 + (1 - e) * 0.4, -0.4)
+      camera.position.lerp(v.pos, 1 - Math.exp(-dt * 6))
+      v.curLook.lerp(v.look, 1 - Math.exp(-dt * 6))
+      camera.lookAt(v.curLook)
+      if (t >= 1) uiStore.set({ cine: false })
+      v.intro = 1
+      return
+    }
     if (view === 'screen') {
       const fov = THREE.MathUtils.degToRad(camera.fov)
       const aspect = size.width / size.height

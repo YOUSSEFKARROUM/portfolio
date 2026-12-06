@@ -4,6 +4,7 @@ import Spotlight from './spotlight'
 import { sfx, sound } from './sound'
 import { SESSION_JWT } from './breach'
 import { MatrixRain, Panic, useKonami } from './eggs'
+import { Tour } from './tour'
 import { ctf, profile, projects } from '../data/content'
 import { storage, uiStore, useUI } from '../store'
 
@@ -149,6 +150,21 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
     setBoot(0)
   }, [])
 
+  // Visite recruteur (bouton du bureau 3D, de la barre de menu ou de la notification).
+  const [tour, setTour] = useState(false)
+  const endTour = useCallback(() => setTour(false), [])
+  useEffect(() => {
+    const on = () => {
+      if (!full) uiStore.set({ view: 'screen' })
+      setTour(true)
+    }
+    window.addEventListener('yk-tour', on)
+    return () => window.removeEventListener('yk-tour', on)
+  }, [full])
+  useEffect(() => {
+    if (!interactive && !full) setTour(false)
+  }, [interactive, full])
+
   // Recherche Spotlight : Ctrl/⌘+K (ou « / » hors champ de saisie).
   const [spot, setSpot] = useState(false)
   useEffect(() => {
@@ -226,6 +242,9 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
               </button>
               <span className="active-app">{topId ? APPS[wins.find((w) => w.id === topId).app].label : 'Bureau'}</span>
               <span className="spacer" />
+              <button className="status spot-btn tour-mb" onClick={() => setTour(true)} title="Visite recruteur 30 s">
+                ⚡{!narrow && <span>Visite 30 s</span>}
+              </button>
               <div className="theme-wrap">
                 <button className="status spot-btn" onClick={() => setThemeMenu((v) => !v)} title="Thème" aria-label="Changer de thème" aria-expanded={themeMenu}>
                   <span className="swatch" />
@@ -301,10 +320,10 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
                 <span className="toast-ic">{ICONS.yakbot}</span>
                 <div className="toast-body">
                   <strong>YAK-bot</strong>
-                  <span className="small">Salut ! Je suis l'assistant IA de Youssef. Une question sur ses projets ou sa dispo ?</span>
+                  <span className="small">Salut ! Je suis l'assistant IA de Youssef. Pressé ? Lance la visite guidée de 30 s, ou pose-moi une question.</span>
                   <div className="toast-act">
-                    <button className="btn" onClick={() => (dismissToast(), open('yakbot'))}>Discuter</button>
-                    <button className="btn ghost" onClick={() => (dismissToast(), setSpot(true))}>{narrow ? 'Rechercher' : 'Explorer (Ctrl K)'}</button>
+                    <button className="btn" onClick={() => (dismissToast(), setTour(true))}>⚡ Visite 30 s</button>
+                    <button className="btn ghost" onClick={() => (dismissToast(), open('yakbot'))}>Discuter</button>
                   </div>
                 </div>
                 <button className="toast-x" aria-label="Fermer" onClick={dismissToast}>×</button>
@@ -313,6 +332,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
             {spot && <Spotlight open={open} onClose={() => setSpot(false)} />}
           </>
         )}
+        {tour && booted && <Tour open={open} onEnd={endTour} />}
         {matrix && <MatrixRain onDone={endMatrix} />}
         {panic && <Panic onDone={endPanic} />}
         {flash > 0 && <div key={flash} className="crt-flash" aria-hidden="true" />}

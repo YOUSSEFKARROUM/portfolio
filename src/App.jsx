@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import ErrorBoundary from './ErrorBoundary'
 import OS from './os/OS'
+import Cinema from './Cinema'
 import { profile } from './data/content'
 import { live, storage, uiStore, useUI } from './store'
 
@@ -20,11 +21,14 @@ const forcedLite =
   !hasWebGL() || window.innerWidth < 760 || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const high = !window.matchMedia('(pointer: coarse)').matches && (navigator.hardwareConcurrency || 4) >= 4
 uiStore.set({ lite: forcedLite || storage.get('yk-lite') === '1', forcedLite })
+// Première visite en 3D : intro cinéma (rejouable avec ?intro).
+if (!uiStore.get().lite && (!storage.get('yk-intro') || /[?&]intro\b/.test(location.search))) uiStore.set({ cine: true })
 
 export default function App() {
   const lite = useUI((s) => s.lite)
   const view = useUI((s) => s.view)
   const ready = useUI((s) => s.ready)
+  const cine = useUI((s) => s.cine)
 
   useEffect(() => {
     const onMove = (e) => {
@@ -32,7 +36,8 @@ export default function App() {
       live.mouse.y = -((e.clientY / window.innerHeight) * 2 - 1)
     }
     const onKey = (e) => {
-      if (e.key === 'Escape' && uiStore.get().view === 'screen') uiStore.set({ view: 'desk' })
+      if (e.key === 'Escape' && uiStore.get().cine) uiStore.set({ cine: false })
+      else if (e.key === 'Escape' && uiStore.get().view === 'screen') uiStore.set({ view: 'desk' })
       if (e.key === 'Enter' && uiStore.get().view === 'desk' && !uiStore.get().lite && document.activeElement === document.body)
         uiStore.set({ view: 'screen' })
     }
@@ -65,7 +70,8 @@ export default function App() {
           <div className="bar"><span /></div>
         </div>
       </div>
-      <header className={`chrome top ${view === 'screen' ? 'hide' : ''}`}>
+      <Cinema />
+      <header className={`chrome top ${view === 'screen' || cine ? 'hide' : ''}`}>
         <div className="brand">
           <span className="yk">YK</span>
           <span>
@@ -73,6 +79,10 @@ export default function App() {
             <span className="mono small">Ingénieur IA &amp; Cybersécurité</span>
           </span>
         </div>
+        <span className="chrome-actions">
+        <button className="ghost mono tour-btn" onClick={() => window.dispatchEvent(new Event('yk-tour'))}>
+          ⚡ Visite recruteur 30 s
+        </button>
         <button
           className="ghost mono"
           onClick={() => {
@@ -82,8 +92,9 @@ export default function App() {
         >
           ☰ vue simple
         </button>
+        </span>
       </header>
-      <div className={`chrome hint ${view === 'screen' || !ready ? 'hide' : ''}`}>
+      <div className={`chrome hint ${view === 'screen' || !ready || cine ? 'hide' : ''}`}>
         <button className="enter mono" onClick={() => uiStore.set({ view: 'screen' })}>
           <span className="pulse" /> Clique sur l'écran pour entrer <kbd>↵</kbd>
         </button>
