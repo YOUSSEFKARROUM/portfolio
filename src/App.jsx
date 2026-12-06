@@ -88,9 +88,6 @@ export default function App() {
           <span className="pulse" /> Clique sur l'écran pour entrer <kbd>↵</kbd>
         </button>
       </div>
-      <button className={`chrome back mono ${view === 'screen' ? '' : 'hide'}`} onClick={() => uiStore.set({ view: 'desk' })}>
-        ⤺ <kbd>Échap</kbd>
-      </button>
     </>
   )
 }

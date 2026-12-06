@@ -347,14 +347,32 @@ function Terminal() {
   )
 }
 
+
+// Icônes au trait (24×24), dessinées pour l'OS.
+const I = (d) => (
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d}
+  </svg>
+)
+export const ICONS = {
+  about: I(<><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" /></>),
+  projects: I(<><path d="M3 7.5V18a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5H12l-2-2.5H4.5A1.5 1.5 0 0 0 3 6.5z" /><path d="M3 10.5h18" /></>),
+  ctf: I(<><path d="M5 21V4" /><path d="M5 4.5c4-2 7 2 11 0 1-.5 2-.6 3-.5v9c-1-.1-2 0-3 .5-4 2-7-2-11 0" /></>),
+  path: I(<><circle cx="6" cy="18" r="2.2" /><circle cx="18" cy="6" r="2.2" /><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8" /></>),
+  skills: I(<><rect x="6" y="6" width="12" height="12" rx="2" /><rect x="9.5" y="9.5" width="5" height="5" rx="1" /><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" /></>),
+  contact: I(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></>),
+  terminal: I(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M12.5 15H17" /></>),
+  yakbot: I(<><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5" /><circle cx="12" cy="3.5" r="1" /></>),
+}
+
 export const APPS = {
-  about: { label: 'À propos', title: '~/about — Youssef Ait Karroum', glyph: '◆', color: '#8B84FF', Comp: About, x: 170, y: 36, w: 620, h: 560 },
-  projects: { label: 'Projets', title: '~/projects', glyph: '▦', color: '#6C63FF', Comp: Projects, x: 230, y: 60, w: 860, h: 600 },
-  ctf: { label: 'CTF', title: 'flags.txt — Palmarès CTF', glyph: '⚑', color: '#5BE3A9', Comp: CTF, x: 300, y: 80, w: 680, h: 520 },
-  path: { label: 'Parcours', title: '~/parcours', glyph: '↝', color: '#E8C48A', Comp: Path, x: 260, y: 50, w: 700, h: 600 },
-  skills: { label: 'Compétences', title: '~/skills', glyph: '✦', color: '#8B84FF', Comp: Skills, x: 210, y: 70, w: 900, h: 520 },
-  contact: { label: 'Contact', title: './contact.sh', glyph: '@', color: '#5BE3A9', Comp: Contact, x: 360, y: 120, w: 600, h: 420 },
-  terminal: { label: 'Terminal', title: 'recon@atlas — youssef.aitkarroum', glyph: '>_', color: '#5BE3A9', Comp: Terminal, x: 640, y: 250, w: 600, h: 440 },
+  about: { label: 'À propos', title: '~/about — Youssef Ait Karroum', glyph: '◆', color: '#8B84FF', Comp: About, x: 40, y: 52, w: 600, h: 560 },
+  projects: { label: 'Projets', title: '~/projects', glyph: '▦', color: '#6C63FF', Comp: Projects, x: 56, y: 50, w: 884, h: 624 },
+  ctf: { label: 'CTF', title: 'flags.txt — Palmarès CTF', glyph: '⚑', color: '#5BE3A9', Comp: CTF, x: 120, y: 70, w: 660, h: 560 },
+  path: { label: 'Parcours', title: '~/parcours', glyph: '↝', color: '#E8C48A', Comp: Path, x: 100, y: 56, w: 680, h: 616 },
+  skills: { label: 'Compétences', title: '~/skills', glyph: '✦', color: '#8B84FF', Comp: Skills, x: 40, y: 80, w: 900, h: 540 },
+  contact: { label: 'Contact', title: './contact.sh', glyph: '@', color: '#5BE3A9', Comp: Contact, x: 200, y: 120, w: 580, h: 440 },
+  terminal: { label: 'Terminal', title: 'recon@atlas — youssef.aitkarroum', glyph: '>_', color: '#5BE3A9', Comp: Terminal, x: 420, y: 300, w: 530, h: 380 },
   yakbot: { label: 'YAK-bot', glyph: '◎', color: '#E8C48A', action: openChat },
 }
 

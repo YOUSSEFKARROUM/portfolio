@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { APPS, DESKTOP_ORDER } from './apps'
+import { APPS, DESKTOP_ORDER, ICONS } from './apps'
+import { ctf, profile } from '../data/content'
 import { storage, uiStore, useUI } from '../store'
 
 const OSContext = createContext(null)
@@ -23,6 +24,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
   const [boot, setBoot] = useState(0)
   const [wins, setWins] = useState([])
   const [clock, setClock] = useState('')
+  const today = new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })
   const narrow = full && typeof window !== 'undefined' && window.innerWidth < 760
 
   // Séquence de démarrage, puis ouverture des fenêtres d'accueil.
@@ -109,35 +111,27 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
         ) : (
           <>
             <div className="os-wallpaper" aria-hidden="true">
+              <span className="aurora a1" />
+              <span className="aurora a2" />
+              <span className="aurora a3" />
               <svg viewBox="0 0 100 100" className="os-logo">
-                <g fill="none" stroke="#6C63FF" strokeWidth="0.6">
-                  <rect x="30" y="30" width="40" height="40" />
-                  <rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)" />
+                <g fill="none" strokeWidth="0.5">
+                  <rect x="30" y="30" width="40" height="40" stroke="#8B84FF" />
+                  <rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)" stroke="#5BE3A9" />
                 </g>
               </svg>
-              <div className="os-wall-text">youssef@atlas:~$ <span>build | break</span></div>
             </div>
-            <nav className="os-icons" aria-label="Applications">
-              {DESKTOP_ORDER.map((id) => (
-                <button key={id} className="os-icon" onClick={() => open(id)} onDoubleClick={() => open(id)}>
-                  <span className="glyph" style={{ '--c': APPS[id].color }}>{APPS[id].glyph}</span>
-                  <span className="label">{APPS[id].label}</span>
-                </button>
-              ))}
-            </nav>
-            {wins.map((w) => (
-              <Window key={w.id} w={w} active={w.id === topId} onClose={() => close(w.id)} onFocus={() => focus(w.id)} onPatch={(p) => patch(w.id, p)} />
-            ))}
-            <footer className="os-taskbar">
-              <button className="start" onClick={() => setWins((ws) => ws.map((w) => ({ ...w, min: true })))} title="Afficher le bureau">◆ atlas</button>
-              <div className="tasks">
-                {wins.map((w) => (
-                  <button key={w.id} className={`task ${w.id === topId ? 'on' : ''}`} onClick={() => (w.id === topId ? patch(w.id, { min: true }) : focus(w.id))}>
-                    {APPS[w.app].glyph} {APPS[w.app].label}
-                  </button>
-                ))}
-              </div>
-              <span className="clock">{clock}</span>
+            <header className="os-menubar">
+              <button className="brand" onClick={() => setWins((ws) => ws.map((w) => ({ ...w, min: true })))} title="Afficher le bureau">
+                <span className="mark">◆</span> AtlasOS
+              </button>
+              <span className="active-app">{topId ? APPS[wins.find((w) => w.id === topId).app].label : 'Bureau'}</span>
+              <span className="spacer" />
+              <span className="status" title="Systèmes durcis">
+                <span className="led" /> SEC
+              </span>
+              <span className="status">{today}</span>
+              <span className="status strong">{clock}</span>
               {!full && (
                 <button className="exit" onClick={() => uiStore.set({ view: 'desk' })} title="Revenir au bureau 3D (Échap)">
                   ⤺ bureau 3D
@@ -148,7 +142,22 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
                   ◇ vue 3D
                 </button>
               )}
-            </footer>
+            </header>
+            {!narrow && <Widgets clock={clock} open={open} />}
+            {wins.map((w) => (
+              <Window key={w.id} w={w} active={w.id === topId} onClose={() => close(w.id)} onFocus={() => focus(w.id)} onPatch={(p) => patch(w.id, p)} />
+            ))}
+            <nav className="os-dock" aria-label="Applications">
+              {DESKTOP_ORDER.map((id) => {
+                const running = wins.some((w) => w.app === id)
+                return (
+                  <button key={id} className={`dock-item ${running ? 'running' : ''}`} onClick={() => open(id)} aria-label={APPS[id].label}>
+                    <span className="glyph" style={{ '--c': APPS[id].color }}>{ICONS[id]}</span>
+                    <span className="tip">{APPS[id].label}</span>
+                  </button>
+                )
+              })}
+            </nav>
           </>
         )}
         {!interactive && <button className="os-catcher" aria-label="Entrer dans l'écran" onClick={onEnter} />}
@@ -188,14 +197,14 @@ function Window({ w, active, onClose, onFocus, onPatch }) {
   if (w.min) return null
   const style = w.max ? { zIndex: w.z } : { left: w.x, top: w.y, width: w.w, height: w.h, zIndex: w.z }
   return (
-    <section className={`win ${active ? 'active' : ''} ${w.max ? 'max' : ''}`} style={style} onPointerDown={onFocus} aria-label={app.title}>
+    <section className={`win win-in ${active ? 'active' : ''} ${w.max ? 'max' : ''}`} style={style} onPointerDown={onFocus} aria-label={app.title}>
       <header className="win-bar" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onDoubleClick={() => !narrow && onPatch({ max: !w.max })}>
         <span className="dots">
           <button className="d" style={{ background: '#E8C48A' }} onClick={onClose} aria-label="Fermer" />
           <button className="d" style={{ background: '#6C63FF' }} onClick={() => onPatch({ min: true })} aria-label="Réduire" />
           {!narrow && <button className="d" style={{ background: '#5BE3A9' }} onClick={() => onPatch({ max: !w.max })} aria-label="Agrandir" />}
         </span>
-        <span className="win-title">{app.title}</span>
+        <span className="win-title"><span className="win-ico" style={{ color: app.color }}>{ICONS[w.app]}</span>{app.title}</span>
         {narrow && (
           <button className="win-x" onClick={onClose} aria-label="Fermer">×</button>
         )}
@@ -204,5 +213,35 @@ function Window({ w, active, onClose, onFocus, onPatch }) {
         <Comp {...(w.props || {})} full={full} />
       </div>
     </section>
+  )
+}
+
+// Widgets du bureau : carte de profil, horloge, derniers flags.
+function Widgets({ clock, open }) {
+  return (
+    <aside className="os-widgets">
+      <button className="widget profile" onClick={() => open('about')}>
+        <img src={`${import.meta.env.BASE_URL}${profile.photo}`} alt="" width="64" height="64" />
+        <span>
+          <strong>{profile.name}</strong>
+          <span className="small mute">IA × Cybersécurité · ENSA Béni Mellal</span>
+          <span className="avail"><span className="led" /> Ouvert aux opportunités</span>
+        </span>
+      </button>
+      <div className="widget clock">
+        <span className="big">{clock}</span>
+        <span className="small mute">{profile.location}</span>
+      </div>
+      <button className="widget flags" onClick={() => open('ctf')}>
+        <span className="w-title mono">⚑ flags.txt</span>
+        {ctf.slice(0, 3).map((c) => (
+          <span key={c.event} className="flag-row">
+            <span className="rank mono">{c.rank}</span>
+            <span className="ev">{c.event}</span>
+          </span>
+        ))}
+        <span className="small mute">{ctf.length} flags capturés →</span>
+      </button>
+    </aside>
   )
 }

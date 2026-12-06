@@ -1,4 +1,5 @@
-import { Html, Text } from '@react-three/drei'
+import { ContactShadows, Html, MeshReflectorMaterial, RoundedBox, Sparkles, Text } from '@react-three/drei'
+import { RoundedBoxGeometry } from 'three-stdlib'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
@@ -14,9 +15,12 @@ const OS_PX = 1280
 // drei <Html transform> : 1 unité = 40 px par défaut → échelle pour remplir l'écran.
 const OS_SCALE = SCREEN.w / (OS_PX / 40)
 
-const dark = new THREE.MeshStandardMaterial({ color: '#15142b', roughness: 0.55, metalness: 0.5 })
-const darker = new THREE.MeshStandardMaterial({ color: '#0c0b1d', roughness: 0.4, metalness: 0.7 })
-const deskMat = new THREE.MeshStandardMaterial({ color: '#1b1936', roughness: 0.7, metalness: 0.15 })
+// Matériaux : aluminium anodisé sombre, plateau mat, or des trophées.
+const dark = new THREE.MeshStandardMaterial({ color: '#1a1934', roughness: 0.38, metalness: 0.85 })
+const darker = new THREE.MeshStandardMaterial({ color: '#0d0c1f', roughness: 0.3, metalness: 0.9 })
+const deskMat = new THREE.MeshPhysicalMaterial({ color: '#16142e', roughness: 0.55, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.35 })
+const gold = new THREE.MeshStandardMaterial({ color: '#E8C48A', roughness: 0.28, metalness: 1, emissive: '#7a5520', emissiveIntensity: 0.55 })
+const keyGeo = new RoundedBoxGeometry(0.078, 0.03, 0.078, 2, 0.012)
 
 function Keyboard() {
   const ref = useRef()
@@ -38,12 +42,10 @@ function Keyboard() {
   }
   return (
     <group position={[0, 0.8, 0.55]}>
-      <mesh material={darker}>
-        <boxGeometry args={[1.42, 0.035, 0.5]} />
-      </mesh>
+      <RoundedBox args={[1.44, 0.035, 0.52]} radius={0.015} smoothness={3} material={darker} />
       <instancedMesh ref={onRef} args={[undefined, undefined, keys.length]}>
-        <boxGeometry args={[0.075, 0.025, 0.075]} />
-        <meshStandardMaterial color="#1d1b3a" roughness={0.6} />
+        <primitive object={keyGeo} attach="geometry" />
+        <meshStandardMaterial color="#201e40" roughness={0.45} metalness={0.3} />
       </instancedMesh>
       {/* rétroéclairage */}
       <mesh position={[0, 0.019, 0]} rotation-x={-Math.PI / 2}>
@@ -64,16 +66,10 @@ function Monitor() {
   return (
     <group>
       {/* pied */}
-      <mesh material={dark} position={[0, 0.8, -0.5]}>
-        <boxGeometry args={[0.6, 0.03, 0.32]} />
-      </mesh>
-      <mesh material={dark} position={[0, 1.02, -0.56]}>
-        <boxGeometry args={[0.1, 0.44, 0.06]} />
-      </mesh>
+      <RoundedBox args={[0.62, 0.025, 0.34]} radius={0.012} smoothness={3} material={dark} position={[0, 0.8, -0.5]} />
+      <RoundedBox args={[0.12, 0.5, 0.04]} radius={0.015} smoothness={3} material={dark} position={[0, 1.04, -0.58]} rotation-x={-0.08} />
       {/* coque */}
-      <mesh material={darker} position={[center.x, center.y, center.z - 0.045]}>
-        <boxGeometry args={[w + 0.1, h + 0.1, 0.07]} />
-      </mesh>
+      <RoundedBox args={[w + 0.08, h + 0.08, 0.06]} radius={0.025} smoothness={4} material={darker} position={[center.x, center.y, center.z - 0.04]} />
       {/* liseré néon */}
       <mesh position={[center.x, center.y - h / 2 - 0.052, center.z - 0.005]}>
         <boxGeometry args={[w * 0.4, 0.006, 0.006]} />
@@ -152,15 +148,33 @@ function Hologram() {
   )
 }
 
-function Room() {
+function Room({ high }) {
   return (
     <group>
-      {/* sol */}
-      <mesh rotation-x={-Math.PI / 2} position={[0, 0, 0]} receiveShadow>
+      {/* sol : reflets des néons sur desktop, mat ailleurs */}
+      <mesh rotation-x={-Math.PI / 2}>
         <planeGeometry args={[40, 40]} />
-        <meshStandardMaterial color="#0b0a1a" roughness={0.9} />
+        {high ? (
+          <MeshReflectorMaterial resolution={512} blur={[400, 120]} mixBlur={1} mixStrength={18} roughness={0.85} depthScale={1} minDepthThreshold={0.4} maxDepthThreshold={1.3} color="#0a0918" metalness={0.6} mirror={0} />
+        ) : (
+          <meshStandardMaterial color="#0b0a1a" roughness={0.9} />
+        )}
       </mesh>
-      <gridHelper args={[40, 80, '#2a2560', '#16143a']} position={[0, 0.002, 0]} />
+      <gridHelper args={[40, 80, '#2a2560', '#141238']} position={[0, 0.003, 0]} />
+      {/* barres lumineuses verticales derrière le bureau */}
+      {[
+        [-3.4, '#6C63FF'],
+        [3.4, '#5BE3A9'],
+      ].map(([x, c]) => (
+        <group key={x} position={[x, 1.6, -2.4]}>
+          <mesh>
+            <boxGeometry args={[0.04, 3.2, 0.04]} />
+            <meshBasicMaterial color={c} toneMapped={false} />
+          </mesh>
+          <pointLight color={c} intensity={6} distance={5} position={[0, 0, 0.4]} />
+        </group>
+      ))}
+      <Sparkles count={high ? 70 : 30} scale={[8, 3.5, 5]} position={[0, 1.9, -0.5]} size={1.6} speed={0.25} opacity={0.5} color="#b9b4ff" />
       <Text font={DISPLAY} fontSize={0.16} color="#6C63FF" position={[-2.45, 2.05, -2.6]} anchorX="right" letterSpacing={0.02}>
         youssef@atlas
         <meshBasicMaterial color="#8B84FF" toneMapped={false} />
@@ -182,14 +196,36 @@ function Room() {
   )
 }
 
-export default function Desk() {
+function Trophy() {
+  // Coupe du CSIA CTF'26 (1ère place), en or poli.
+  const pts = useMemo(
+    () => [[0, 0], [0.07, 0], [0.07, 0.015], [0.025, 0.03], [0.018, 0.09], [0.03, 0.1], [0.075, 0.14], [0.085, 0.22], [0.08, 0.225]].map(([x, y]) => new THREE.Vector2(x, y)),
+    [],
+  )
+  const ref = useRef()
+  useFrame((s) => ref.current && (ref.current.rotation.y = s.clock.elapsedTime * 0.4))
+  return (
+    <group position={[-1.2, 0.79, -0.25]}>
+      <mesh ref={ref} material={gold}>
+        <latheGeometry args={[pts, 40]} />
+      </mesh>
+      <pointLight color="#E8C48A" intensity={0.8} distance={0.9} position={[0.15, 0.35, 0.25]} />
+      <Text font={MONO} fontSize={0.03} color="#E8C48A" position={[0, 0.28, 0]} anchorX="center">
+        {"CSIA CTF'26"}
+        <meshBasicMaterial color="#E8C48A" toneMapped={false} />
+      </Text>
+    </group>
+  )
+}
+
+export default function Desk({ high = true }) {
   return (
     <group>
-      <Room />
+      <Room high={high} />
       {/* bureau */}
-      <mesh material={deskMat} position={[0, 0.76, 0]}>
-        <boxGeometry args={[4.6, 0.06, 1.8]} />
-      </mesh>
+      <RoundedBox args={[4.6, 0.06, 1.8]} radius={0.02} smoothness={3} material={deskMat} position={[0, 0.76, 0]} />
+      <ContactShadows position={[0, 0.792, 0]} scale={[4.6, 1.8]} far={0.8} blur={2.2} opacity={0.75} resolution={512} color="#000000" frames={high ? Infinity : 1} />
+      <ContactShadows position={[0, 0.004, 0]} scale={9} far={1.2} blur={3} opacity={0.6} resolution={256} frames={1} />
       <mesh position={[0, 0.733, 0.9]}>
         <boxGeometry args={[4.6, 0.006, 0.006]} />
         <meshBasicMaterial color="#6C63FF" toneMapped={false} />
@@ -205,6 +241,7 @@ export default function Desk() {
         <capsuleGeometry args={[0.04, 0.06, 4, 12]} />
       </mesh>
       <Mug />
+      <Trophy />
       <Hologram />
     </group>
   )
