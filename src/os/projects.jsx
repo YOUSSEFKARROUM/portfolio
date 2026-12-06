@@ -274,7 +274,9 @@ const LINK_LABELS = { github: 'Code GitHub', video: 'Vidéo démo', demo: 'Démo
 function Dossier({ id, onOpen, onBack }) {
   const p = projects.find((x) => x.id === id)
   const scroller = useRef(null)
-  useEffect(() => scroller.current?.scrollTo?.(0, 0), [id])
+  useEffect(() => {
+    scroller.current?.scrollTo?.(0, 0)
+  }, [id])
   if (!p) return null
   const color = wings[p.wing].color
   const prod = /production/i.test(p.meta)

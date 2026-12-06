@@ -239,7 +239,9 @@ button.widget:hover { transform: translateY(-2px); border-color: color-mix(in sr
 .os-narrow .os-menubar .status:not(.strong) { display: none; }
 .os-narrow .win.max { top: 32px !important; height: calc(100% - 32px - 84px) !important; }
 .os-narrow .os-dock { max-width: calc(100% - 16px); overflow-x: auto; bottom: 8px; gap: 2px; padding: 6px; }
-.os-narrow .dock-item .glyph { width: 44px; height: 44px; }
+.os-narrow .dock-item { padding: 0 1px 7px; }
+.os-narrow .dock-item .glyph { width: 39px; height: 39px; border-radius: 12px; }
+.os-narrow .dock-item .glyph svg { width: 20px; height: 20px; }
 .os-narrow .dock-item .tip { display: none; }
 .os-narrow .projects { flex-direction: column; }
 .os-narrow .projects .side { width: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding: 8px; }
@@ -290,15 +292,16 @@ button.widget:hover { transform: translateY(-2px); border-color: color-mix(in sr
 .graph .pnode:hover .core, .graph .pnode:focus-visible .core, .graph .pnode.on .core { fill: var(--c); }
 .graph .pnode:hover .glow, .graph .pnode.on .glow { opacity: 0.45; }
 
-.graph-hud { position: absolute; right: 14px; top: 12px; max-width: 320px; pointer-events: none; }
+.graph-hud { position: absolute; right: 14px; bottom: 12px; max-width: 320px; pointer-events: none; }
 .hud-card { display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; border-radius: 12px; pointer-events: auto;
   background: rgba(10, 10, 28, 0.82); backdrop-filter: blur(14px); border: 1px solid color-mix(in srgb, var(--c, #e8c48a) 45%, transparent); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); animation: winIn 0.2s ease-out; }
 .hud-card .mono { color: var(--c, #e8c48a); }
 .hud-card strong { font-family: var(--display); font-size: 16px; }
 .hud-link { background: none; border: 0; text-align: left; padding: 3px 0; cursor: pointer; color: var(--text); font-size: 13.5px; }
 .hud-link:hover { color: var(--c); }
-.hud-hint { color: var(--mute); padding: 6px 10px; border-radius: 8px; background: rgba(10, 10, 28, 0.6); }
-.plist { padding: 16px; overflow: auto; margin: 0; }
+.hud-hint { color: var(--mute); padding: 6px 10px; border-radius: 8px; background: rgba(10, 10, 28, 0.6); animation: hintOut 0.6s ease-in 7s forwards; }
+@keyframes hintOut { to { opacity: 0; visibility: hidden; } }
+.plist { padding: 16px; overflow: auto; margin: 0; flex: 1; min-height: 0; align-content: start; grid-auto-rows: max-content; }
 
 .dossier-wrap { flex: 1; overflow: auto; }
 .dossier { position: relative; padding: 22px 30px 30px; font-size: 14.5px; animation: winIn 0.3s ease-out;
@@ -450,7 +453,9 @@ button.widget:hover { transform: translateY(-2px); border-color: color-mix(in sr
 .q-rewards { margin-top: 18px; padding-top: 14px; border-top: 1px dashed color-mix(in srgb, var(--gold) 30%, transparent); }
 .xpchip { --c: #e8c48a; color: var(--gold); font-weight: 600; }
 .os-narrow .q-body { grid-template-columns: 1fr; }
-.os-narrow .q-list { max-height: 220px; }
+.os-narrow .quests { height: auto; }
+.os-narrow .q-list { max-height: none; overflow: visible; }
+.os-narrow .q-detail { overflow: visible; scroll-margin-top: 8px; }
 .os-narrow .score-head, .os-narrow .q-head { flex-direction: column; align-items: flex-start; }
 .tree-mobile { padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
 .tm-root { color: var(--violet2); font-size: 12px; letter-spacing: 0.06em; }

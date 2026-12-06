@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ctf, languages, projects, skills, timeline, wings } from '../data/content'
 import { useOS } from './OS'
 
@@ -260,6 +260,17 @@ export function QuestLog() {
     [],
   )
   const [sel, setSel] = useState(quests[0]?.id)
+  const detailRef = useRef(null)
+  const { rootRef } = useOS()
+  const pick = (id) => {
+    setSel(id)
+    // Sur mobile, le détail est sous la liste : on le fait défiler à l'écran.
+    if (rootRef.current?.classList.contains('os-narrow')) {
+      setTimeout(() => {
+        detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }, 50)
+    }
+  }
   const q = quests.find((x) => x.id === sel) || quests[0]
   const done = quests.filter((x) => !x.active).length
   const xp = useCount(done * 250 + (quests.length - done) * 120, 1100)
@@ -287,7 +298,7 @@ export function QuestLog() {
               <section key={ch.label || 'autres'}>
                 <h3 className="mono">{ch.icon || '◆'} {ch.label || 'Autres'}</h3>
                 {list.map((x) => (
-                  <button key={x.id} className={`q-item ${x.id === q.id ? 'on' : ''}`} onClick={() => setSel(x.id)}>
+                  <button key={x.id} className={`q-item ${x.id === q.id ? 'on' : ''}`} onClick={() => pick(x.id)}>
                     <span className={`st ${x.active ? 'live' : ''}`}>{x.active ? '●' : '✓'}</span>
                     <span className="t">{x.title.split(' — ')[0]}</span>
                   </button>
@@ -297,7 +308,7 @@ export function QuestLog() {
           })}
         </nav>
         {q && (
-          <article key={q.id} className="q-detail">
+          <article key={q.id} ref={detailRef} className="q-detail">
             <span className={`q-status mono small ${q.active ? 'live' : ''}`}>{q.active ? '● QUÊTE EN COURS' : '✓ QUÊTE TERMINÉE'}</span>
             <h3 className="q-title">{who}</h3>
             {org && <div className="q-org">{org}</div>}

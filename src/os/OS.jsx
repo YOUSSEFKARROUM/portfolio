@@ -290,7 +290,8 @@ function Window({ w, active, onClose, onFocus, onPatch }) {
   const narrow = rootRef.current?.classList.contains('os-narrow')
 
   const onDown = (e) => {
-    if (w.max || e.button !== 0) return
+    // Pas de capture sur les boutons (fermer, réduire, agrandir) : sinon leur clic est perdu.
+    if (w.max || e.button !== 0 || e.target.closest('button')) return
     onFocus()
     const root = rootRef.current
     const scale = root.getBoundingClientRect().width / root.offsetWidth || 1
