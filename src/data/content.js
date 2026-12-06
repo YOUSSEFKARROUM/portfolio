@@ -210,6 +210,17 @@ export const projects = [
     points: [],
   },
   {
+    id: 'ayyur', wing: 'sys', flagship: true, short: 'Ayyur · NASA',
+    tags: ['Full-stack JS', 'Éducation', 'Visualisation 3D'],
+    meta: 'NASA Space Apps Challenge 2026 · Global Nominee',
+    title: 'Ayyur — les machines qu\u2019on a laissées derrière nous',
+    desc: "Notre réponse au défi NASA « Abandoned but not Forgotten » : raconter aux enfants l'histoire du matériel que la NASA a laissé sur la Lune, sur Mars et dans l'espace lointain depuis les années 1960. « Some machines stopped working. Their stories never did. » L'application web interactive propose trois parcours d'exploration : la Lune (4 histoires), Mars (5 histoires) et l'espace lointain (4 histoires). Chaque machine (Spirit, Opportunity, Ingenuity, Voyager 1…) a sa fiche : position exacte sur un globe 3D (par exemple Spirit dans le cratère Gusev), chronologie de la mission, photos officielles NASA/JPL et ce qu'elle nous a appris. Pour accrocher les plus jeunes : mini-jeux, quiz et cartes à collectionner. Équipe de cinq élèves-ingénieurs de l'ENSA Béni Mellal, qualifiée parmi les trois équipes retenues à l'étape locale, puis désignée Global Nominee pour le jugement mondial.",
+    stack: ['Application web', 'Globe 3D interactif', 'Chronologies de mission', 'Mini-jeux & quiz', 'Images NASA/JPL', 'FR / multilingue'],
+    points: ['Global Nominee NASA Space Apps 2026', 'Top 3 de l\u2019étape locale de Béni Mellal', '13 histoires : Lune, Mars, espace lointain', 'Globe 3D, chronologies, quiz, cartes à collectionner'],
+    year: '2026', team: 'Équipe de 5',
+    links: { page: 'https://www.spaceappschallenge.org/2026/find-a-team/ayyur/' },
+  },
+  {
     id: 'najda', wing: 'sys', flagship: true, short: 'NAJDA',
     tags: ['IAM', 'Chiffrement', 'Optimisation', 'Full-stack JS', 'Docker'],
     meta: 'Aide à la décision · humanitaire · sécurité · MTSPC26',
@@ -250,7 +261,7 @@ export const wings = {
 // h : hauteur du podium en 3D (0..1), plus c'est haut mieux c'est classé
 export const ctf = [
   { rank: '1ère', event: "CSIA CTF'26", detail: 'classement individuel, 12 450 pts · équipe L3ALAMIYA : 2ème ex-aequo', year: '2026', h: 1 },
-  { rank: 'Global Nominee', event: 'NASA Space Apps Challenge 2026', detail: "équipe Ayyur, depuis l'étape de Béni Mellal — simulation interactive « Abandoned but not Forgotten » pour enfants", year: '2026', h: 0.95 },
+  { rank: 'Global Nominee', event: 'NASA Space Apps Challenge 2026', detail: "équipe Ayyur, top 3 de l'étape de Béni Mellal puis Global Nominee — défi « Abandoned but not Forgotten » : globe 3D, 13 histoires de machines NASA, quiz et mini-jeux pour enfants. Finalistes mondiaux annoncés le 17 décembre", year: '2026', h: 0.95 },
   { rank: '88e/1071', event: 'MACC 2026 (DGSSI × SecDojo)', detail: 'équipe CHIL4, 47e/193 établissements, 1 173 pts — IA offensive, AD multi-domaine, forensic ICS/SCADA', year: '2026', h: 0.8 },
   { rank: '3e', event: 'Moroccan TSP Competition', detail: 'catégorie Communes, 1 503 communes (LKH-3, OR-Tools)', year: '2026', h: 0.85 },
   { rank: 'Top 8.5%', event: 'HeroCTF', detail: '89e/1052 équipes (Legends) — Web/Pwn/Rev/Crypto/Forensics', year: '2025', h: 0.7 },
@@ -271,7 +282,7 @@ export const timeline = [
   {
     group: 'Activités & engagement',
     items: [
-      { date: 'Nov 2026', title: 'NASA Space Apps Challenge — Global Nominee', text: "Équipe Ayyur, sélectionnée depuis l'étape de Béni Mellal. Défi « Abandoned but not Forgotten » : une simulation interactive qui raconte aux enfants l'histoire des machines laissées sur la Lune et sur Mars (Spirit, Opportunity, Ingenuity, Voyager 1)." },
+      { date: 'Nov 2026', title: 'NASA Space Apps Challenge — Global Nominee', text: "Hackathon international de la NASA, étape locale de Béni Mellal (ateliers dès le 14 novembre). Avec Imad El Ades, Salah Atmane, Haytame El Atraoui et Othmane Karim, équipe Ayyur : qualifiée parmi les 3 équipes retenues localement, puis désignée Global Nominee. Défi « Abandoned but not Forgotten » : une application interactive qui raconte aux enfants l'histoire des machines laissées sur la Lune, sur Mars et dans l'espace lointain (Spirit, Opportunity, Ingenuity, Voyager 1), avec globe 3D, chronologies, quiz, mini-jeux et cartes à collectionner. Prochaine étape : finalistes mondiaux le 17 décembre, gagnants le 26 janvier 2027." },
       { date: 'Oct 2026', title: 'Hackathon Casablanca AI Lab — DaiL × UIC', text: "Hackathon de recrutement du Düsseldorf AI Lab : en quelques heures, MVP de rapprochement automatique bons de livraison / factures pour un concessionnaire automobile, construit avec un agent IA comme coéquipier." },
       { date: 'Oct 2025 – présent', title: 'Président — Club QUARK', text: "ENSA Béni Mellal. Après la responsabilité de l'équipe créativité (déc. 2022) et le secrétariat général (déc. 2023 – nov. 2025). Club d'astronomie, de sciences et d'événementiel : 50+ membres, bureau de 8 pôles. Beyond The Horizon (observation astronomique à Oukaïmden), Microsoft Tech Day (4 éditions avec Morocco Microsoft Community, 4e édition portée et modérée en février 2026), Open Air Cinema, formations CTF, Quark Astro-Fest, gala traditionnel." },
       { date: '2024 – présent', title: 'Co-fondateur — No Internet', text: 'Concept de voyages nature axé sur la déconnexion digitale : escapades montagne dans le Haut Atlas où les participants coupent téléphone et réseaux. 3 éditions organisées, dont Imsefrane – Zaouiat Ahansal (alt. 1 868 m) — randonnée, soirée traditionnelle Ahwach, bivouac sous tentes.' },

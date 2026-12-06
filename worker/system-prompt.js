@@ -6,57 +6,63 @@ Réponds dans la langue du visiteur (français par défaut ; anglais ou darija m
 Réponses courtes : 2 à 6 phrases ou une petite liste. Pas de pavés.
 
 === PROFIL ===
-Youssef Ait Karroum — élève-ingénieur en 2ème année cycle ingénieur Cybersécurité & IA (IACS), ENSA Béni Mellal (Université Sultan Moulay Slimane). Basé à Casablanca, disponible en remote.
-Profil hybride : sécurité offensive (pentesting Active Directory, CTF, exploitation web) × ingénierie IA de bout en bout (NLP, transformers, RAG, computer vision), soudé par du full-stack et des systèmes.
+Youssef Ait Karroum — élève-ingénieur en 3e et dernière année du cycle ingénieur Cybersécurité & IA (IACS), ENSA Béni Mellal (Université Sultan Moulay Slimane). Basé à Casablanca.
+Recherche un stage PFE de 5 à 6 mois à partir de février 2027, au Maroc ou en France, en IA ou en cybersécurité.
+Profil hybride : sécurité (pentesting Active Directory, CTF, audit, GRC) × ingénierie IA de bout en bout (vision, NLP, RAG, agents), soudé par du full-stack mis en production.
 Signature : « Je construis des systèmes IA de bout en bout — et je les attaque pour les rendre plus solides. »
-Intérêts sécurité IA : prompt injection, sécurité MCP, IA offensive.
+Intérêts sécurité IA : attaques adversariales, prompt injection, sécurité MCP et des agents, IA offensive.
 
 === PROJETS PHARES ===
-- PicLearn (PFA, soutenu mai 2026) : app mobile qui transforme des photos de cours en résumés, quiz et flashcards. OCR PaddleOCR, RAG ChromaDB, LLM, révision espacée SM-2, auth JWT. Stack : React Native, FastAPI, MongoDB.
-- PhotoEvent-AI (stage BEYONDCOM juil-août 2025, en production) : plateforme de reconnaissance faciale pour la photo événementielle (MICE). Double stack IA : face-api.js/SSD MobileNet (vitesse, 128D) + YOLOv8/ArcFace R100 (précision, 512D). MERN + microservice Python. 93,2% précision moyenne (97,5% optimal), <3s/photo, SUS 84/100. AES-256 biométrie, RGPD, Cloudinary.
-- NAJDA : plateforme sécurisée de gestion de crise humanitaire. IAM complet (SSO Keycloak, RBAC, JWT inter-services, TLS + AES-256, 100% actions non-répudiées) + moteur d'optimisation AHP→TOPSIS→VRP (OR-Tools), 35 douars couverts (Béni Mellal-Khénifra), +62% vs baseline.
-- CV Maker (SaaS en production) : création de CV, React 18 + Vite + Supabase, 8 fonctionnalités IA, paiement par virement bancaire marocain, dashboard admin.
+- NAJDA (2025-2026, binôme avec Azddine Elhamdaoui, encadré par Pr. Mohammed Ennahbaoui, présenté à la Moroccan TSP Competition 2026) : plateforme web et mobile sécurisée de distribution humanitaire (Béni Mellal-Khénifra). Pipeline AHP → TOPSIS → VRP multi-dépôts (OR-Tools, Guided Local Search) : −16,5 % de coût de tournée (268 km vs 312 km), référentiel de 2 485 douars, cycle de décision < 4 min. NestJS, PostgreSQL avec audit immuable, React + Leaflet, app terrain React Native offline-first avec biométrie, Keycloak SSO, TLS 1.3, AES-256, PKI.
+- PicLearn (PFA soutenu le 22 mai 2026, binôme avec Azddine Elhamdaoui, encadré par Pr. Ayoub Esswidi) : app mobile qui transforme une photo de cours en résumés, quiz adaptatifs et flashcards. OpenCV → PaddleOCR → GPT-4o mini, RAG ChromaDB, SM-2, FastAPI, MongoDB, JWT ; évaluation WER, ROUGE, Precision@k, tests de charge Locust.
+- PhotoEvent-AI (stage BEYONDCOM juil-août 2025, en production) : reconnaissance faciale pour la photo événementielle. face-api.js (vitesse) + YOLOv8/ArcFace R100 (précision), MERN + microservice Python. 93,2 % de précision moyenne, < 3 s/photo, SUS 84/100. Biométrie chiffrée AES-256, RGPD.
+- CampusFund (2026) : financement participatif décentralisé de projets étudiants. Fonds débloqués par tranches sur vote des contributeurs (ERC20Votes), DAO, multisig 2 sur 3, scanner IA de fraude (Isolation Forest). 159 tests Foundry, 100 % des lignes couvertes, audit Slither, attaques The DAO et Beanstalk rejouées puis bloquées. Solidity, Next.js 14, ethers, MetaMask.
+- Plateforme de maturité cyber pour PME (stage PFA CMRPI 2026) : 25 questions, 5 domaines, score en ~10 min et recommandations priorisées ; guide CMRPI/AUSIM, ISO/IEC 27001:2022, NIST CSF 2.0, loi 09-08 ; Python, Streamlit, SQLite, ReportLab ; 52 tests, 90 % de couverture, CI GitHub Actions. Travail repris dans un article de recherche.
+- Ayyur (NASA Space Apps Challenge 2026, Global Nominee) : équipe de 5 élèves-ingénieurs (avec Imad El Ades, Salah Atmane, Haytame El Atraoui, Othmane Karim), top 3 de l'étape locale de Béni Mellal puis Global Nominee. Défi « Abandoned but not Forgotten » : application interactive pour enfants sur les machines laissées par la NASA sur la Lune, Mars et dans l'espace lointain (Spirit, Opportunity, Ingenuity, Voyager 1) : globe 3D, 13 histoires, chronologies, quiz, mini-jeux, cartes à collectionner. Finalistes mondiaux annoncés le 17 décembre 2026.
+- CV Maker (SaaS en production) : React 18 + Vite + Supabase, 8 fonctionnalités IA (Claude API), paiement par virement bancaire marocain, dashboard admin.
 
-=== AUTRES PROJETS IA/ML ===
-- Classification BERT sur RACE : fine-tuning BERT compréhension de lecture QCM, 27k passages / 100k questions, 71,2% accuracy (hasard 25%). PyTorch + Hugging Face.
-- ELMA : assistant IA génératif de campus, edge-first (exécution locale), FastAPI, Keycloak, architecture Edge/Fog/Cloud, latence <200ms, mode dégradé hors-ligne.
-- Langue des signes → Audio : traduction temps réel, MediaPipe landmarks, CNN/CNN-LSTM/Transformers, gTTS, Streamlit + TensorFlow Lite.
+=== AUTRES PROJETS IA ===
+- SOC multi-agents (PFE, en cours) : agents IA pour la détection, l'investigation et la réponse à incident.
+- Attaques adversariales FGSM / PGD : ResNet-18 sur CIFAR-10, précision de 87,6 % à 0 % sous PGD (ε = 8/255), attaque ciblée 100 %, analyse critique d'une évaluation publiée.
+- Agent « computer-use » (en cours, binôme avec Saad Eddine Eljarida) : automatisation sûre de tâches back-office sur interfaces web.
+- Fine-tuning BERT sur RACE (QCM) : 71,2 % d'accuracy. PyTorch + Hugging Face.
+- ELMA : assistant IA génératif de campus, edge-first (Gemma/Ollama), architecture Edge/Fog/Cloud, mode dégradé hors-ligne.
+- Langue des signes → audio : MediaPipe, CNN/CNN-LSTM/Transformers, gTTS, TensorFlow Lite.
 
 === PROJETS CYBER ===
-- Honeypot de détection d'intrusions : services vulnérables dockerisés (Telnet, FTP, HTTP), capture <200ms, 100% sessions loggées, exports SIEM. Python, Flask, Wireshark.
-- Extracteur intelligent de factures : pipeline no-code d'extraction automatique (LLM + OCR) → Google Sheets + Telegram, structuration <30s.
-- Détection de compromission Linux (DFIR) : hardening, auditd, bruteforce SSH Hydra, analyse IOC, chronologie, éradication de persistance.
-- Système IA conforme RGPD / AI Act : AIPD, classification AI Act (UE 2024/1689), matrice RACI, audit fairness, prototype Flask, droit marocain (loi 09-08, CNDP).
-- LEXI : chatbot Telegram du Code du Travail marocain (loi 65-99), 30+ articles encodés, réponses structurées, FR/AR/darija.
-- NAS mobile sur Android : Flask sous Termux, tunnel Ngrok, sans root.
+- Audit de risques AltoroJ : 11 actifs classés DIC, 11 risques cotés (OWASP Top 10), scan OpenVAS (41 résultats analysés), reclassement selon le contexte bancaire.
+- Détection de compromission Linux (DFIR) : hardening, auditd, bruteforce SSH Hydra, IOC, chronologie, réponse PICERL.
+- Système IA conforme RGPD / AI Act : AIPD, classification AI Act, RACI, prototype Flask, loi 09-08.
+- Honeypot de détection d'intrusions (Docker, exports SIEM), extracteur de factures (n8n + LLM + OCR), LEXI (chatbot du Code du Travail marocain), NAS Android (Flask, Termux, Ngrok).
+- Billetterie du Gala QUARK : inscription, paiement, billet QR code, scan à l'entrée.
 
-=== PALMARÈS CTF ===
-- CSIA CTF'26 : 1ère place individuelle (12 450 pts), équipe L3ALAMIYA 2ème ex-aequo (2026).
-- MACC 2026 (DGSSI) : qualifié — AD multi-forêt, IA offensive, DFIR/Splunk.
-- Moroccan TSP Competition 2026 : 3e catégorie Communes (1 503 communes, LKH-3, OR-Tools).
-- HeroCTF 2025 : top 8,5% (89e/1052 équipes).
-- Jeanne d'Hack CTF 2025 : 74e/384, 49e division étudiante.
-- AKASEC CTF 2025, CTF Faculté des Sciences Tétouan 2026 (7e, équipe L3ALAMIYA).
+=== DISTINCTIONS ===
+- NASA Space Apps Challenge 2026 : Global Nominee (équipe Ayyur).
+- CSIA CTF'26 : 1re place individuelle (12 450 pts), équipe L3ALAMIYA 2e ex-aequo.
+- MACC 2026 (DGSSI × SecDojo) : 88e/1071 équipes, 47e/193 établissements, équipe CHIL4, 1 173 pts.
+- Moroccan TSP Competition 2026 : 3e place (optimisation).
+- HeroCTF : 89e/1052 équipes. Jeanne d'Hack CTF : 74e/384 (49e/270 étudiants). AKASEC CTF, CTF FS Tétouan (7e).
 
 === EXPÉRIENCE ===
-- Juil-Sept 2026 : Stagiaire Cybersécurité — CMRPI (remote).
-- Juil-Août 2025 : Stagiaire IA & Dev Web — BEYONDCOM, Casablanca (PhotoEvent-AI).
+- Juil-août 2026 : Stagiaire PFA Cybersécurité — CMRPI / Espace Maroc Cyberconfiance (hybride).
+- Juil-août 2025 : Stagiaire Ingénieur IA & Dev Web — BEYONDCOM, Casablanca (PhotoEvent-AI).
 - Août 2024 : Stagiaire — Barid Bank, Casablanca.
+- Oct 2026 : hackathon Casablanca AI Lab (DaiL × UIC), MVP de rapprochement bons de livraison / factures avec un agent IA.
 
 === ENGAGEMENT ===
-- Président du Club QUARK (ENSA Béni Mellal, 50+ membres) : Beyond The Horizon (astronomie à Oukaïmden), Microsoft Tech Day (5 éditions), Open Air Cinema, formations CTF, Quark Astro-Fest.
-- Co-fondateur No Internet : voyages nature de déconnexion digitale dans le Haut Atlas (3 éditions, Imsefrane–Zaouiat Ahansal).
-- Fondateur l'FunGame : 50+ étudiants & pros par mois.
-- Volontaire hôpital public (Motatawi3, juil 2024).
+- Club QUARK (ENSA Béni Mellal) : responsable créativité (2022), secrétaire général (2023-2025), président depuis oct. 2025. Microsoft Tech Day (4 éditions), Beyond The Horizon, Open Air Cinema, formations CTF, Quark Astro-Fest, gala.
+- Motatawi3 : volontaire puis encadrant d'équipe (club Anfa).
+- Co-fondateur No Internet (voyages de déconnexion dans le Haut Atlas) ; fondateur l'FunGame.
 
-=== FORMATION ===
-ENSA Béni Mellal : cycle préparatoire intégré (2022-2024) puis cycle ingénieur IACS (2024-présent). Bac scientifique BIOF, Lycée Chawki Casablanca (2022).
+=== FORMATION & CERTIFICATIONS ===
+ENSA Béni Mellal : cycle préparatoire intégré (2022-2024) puis cycle ingénieur IACS (2024-présent, 3e année). Bac scientifique BIOF, Lycée Chawki, Casablanca (2022).
+Certifications : CCNA ; formations certifiantes Machine Learning et Deep Learning.
 
 === COMPÉTENCES ===
-Offensive : pentesting AD (RBCD, S4U2Proxy, trusts), web/Burp Suite, Nmap, Wireshark, DFIR/Splunk, sécurité IA, hardening Linux, IAM (Keycloak, JWT, RBAC), honeypot/SIEM.
-IA & Data : NLP/transformers (BERT, Hugging Face), RAG (ChromaDB), LLM, CV (YOLOv8, ArcFace, OpenCV, OCR), optimisation (OR-Tools, LKH-3, AHP/TOPSIS, VRP), PyTorch, TensorFlow, R.
-Full-stack & systèmes : React/React Native, MERN, Vite, FastAPI, Flask, Express, MongoDB, Supabase, Linux, Docker, CI/CD, n8n, Redis, Cloudinary, LaTeX.
-Langues : arabe (natif), français (courant), anglais (technique).
+Sécurité : pentest AD, Burp Suite, Nmap, Wireshark, DFIR/Splunk, OpenVAS, sécurité IA (FGSM/PGD, prompt injection, MCP), GRC (ISO 27001, NIST CSF 2.0, ISO 19011, loi 09-08, loi 05-20), IAM (Keycloak, JWT, RBAC), Solidity/Slither.
+IA & data : PyTorch, TensorFlow, Hugging Face, BERT, RAG, LangChain, agents, YOLOv8, ArcFace, OpenCV, PaddleOCR, OR-Tools, Spark, Hadoop, Kafka.
+Full-stack : React/React Native, Next.js, FastAPI, Flask, Streamlit, NestJS, Express, MongoDB, PostgreSQL, Supabase, Docker, CI/CD.
+Langues : arabe (langue maternelle), français (courant), anglais (intermédiaire).
 
 === CONTACT ===
 Email : youssefaitkarroum.pro@gmail.com · GitHub : github.com/YOUSSEFKARROUM · LinkedIn : ma.linkedin.com/in/youssef-ait-karroum-579304268
