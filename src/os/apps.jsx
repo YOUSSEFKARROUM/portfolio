@@ -5,6 +5,8 @@ import Projects from './projects'
 import { QuestLog, Scoreboard, SkillTree } from './showcase'
 import { sfx } from './sound'
 import { Breach, SECRET_B64, submitFlag } from './breach'
+import { visitorScan } from './visitor'
+import { CV } from './cv'
 
 const asset = (p) => `${import.meta.env.BASE_URL}${p}`
 // Ouvre YAK-bot (chatbot.js). S'il n'est pas chargé, on bascule sur Contact.
@@ -57,6 +59,7 @@ function About() {
       <div className="row">
         <button className="btn primary" onClick={() => open('projects')}>Voir les projets →</button>
         <button className="btn" onClick={() => open('contact')}>./contact.sh</button>
+        <button className="btn" onClick={() => open('cv')}>▤ CV en PDF</button>
       </div>
     </div>
   )
@@ -64,6 +67,7 @@ function About() {
 
 /* ---------------- Contact ---------------- */
 function Contact() {
+  const { open } = useOS()
   return (
     <div className="app contact">
       <div className="mono g">$ ./contact.sh --open</div>
@@ -76,6 +80,7 @@ function Contact() {
       <div className="row">
         <a className="btn" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a className="btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <button className="btn" onClick={() => open('cv')}>▤ CV en PDF</button>
         <button className="btn" onClick={openChat}>◎ Parler à YAK-bot</button>
       </div>
       <p className="small mute">© 2026 {profile.name}</p>
@@ -106,7 +111,7 @@ function Terminal({ run: runReq, n: runN }) {
         setLines((ls) => [...ls, l])
         id = setTimeout(step, 140 + Math.random() * 120)
       } else {
-        setLines((ls) => [...ls, { t: '' }, { t: 'Tape `help` pour la liste des commandes.', c: 'mute' }])
+        setLines((ls) => [...ls, ...visitorScan(), { t: '' }, { t: 'Tape `help` pour la liste des commandes.', c: 'mute' }])
         setReady(true)
       }
     }
@@ -138,6 +143,8 @@ function Terminal({ run: runReq, n: runN }) {
           ['contact', 'me contacter'],
           ['yakbot', "parler à l'assistant IA"],
           ['open <app>', 'about · projects · ctf · path · skills · contact'],
+          ['cv', 'mon CV en PDF'],
+          ['scan', 'et toi, qui es-tu ?'],
           ['hack', 'pirate ce portfolio (mini-CTF)'],
           ['clear', "efface l'écran"],
         ].map(([a, b]) => ({ t: `  ${a.padEnd(14)} ${b}`, c: 'text' })),
@@ -217,6 +224,9 @@ function Terminal({ run: runReq, n: runN }) {
         )
         return [{ t: 'Vérification du flag…', c: 'mute' }]
       },
+      cv: () => (open('cv'), [{ t: '[+] Impression du CV lancée sur atlas-printer…', c: 'green' }]),
+      scan: () => visitorScan(),
+      nmap: () => visitorScan(),
       matrix: () => (window.dispatchEvent(new Event('yk-matrix')), [{ t: 'Suivez le lapin blanc…', c: 'green' }]),
       hack: () => (open('breach'), [{ t: '[*] Lancement de breach… 3 flags cachés. Bonne chasse.', c: 'green' }]),
       rm: (arg = '') => {
@@ -311,6 +321,7 @@ export const ICONS = {
   skills: I(<><rect x="6" y="6" width="12" height="12" rx="2" /><rect x="9.5" y="9.5" width="5" height="5" rx="1" /><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" /></>),
   contact: I(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></>),
   terminal: I(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M12.5 15H17" /></>),
+  cv: I(<><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3" /></>),
   breach: I(<><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z" /><path d="m9.5 12 2 2 3.5-4" /></>),
   yakbot: I(<><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5" /><circle cx="12" cy="3.5" r="1" /></>),
 }
@@ -323,6 +334,7 @@ export const APPS = {
   skills: { label: 'Compétences', title: '~/skills — arbre de talents', glyph: '✦', color: '#8B84FF', Comp: SkillTree, x: 30, y: 46, w: 1100, h: 660 },
   contact: { label: 'Contact', title: './contact.sh', glyph: '@', color: '#5BE3A9', Comp: Contact, x: 200, y: 120, w: 580, h: 440 },
   terminal: { label: 'Terminal', title: 'recon@atlas — youssef.aitkarroum', glyph: '>_', color: '#5BE3A9', Comp: Terminal, x: 420, y: 300, w: 530, h: 380 },
+  cv: { label: 'CV', title: 'cv_youssef.pdf', glyph: '▤', color: '#E8C48A', Comp: CV, x: 260, y: 40, w: 640, h: 700 },
   breach: { label: 'Breach', title: 'breach — pirate ce portfolio', glyph: '⛨', color: '#FF6B8B', Comp: Breach, x: 160, y: 60, w: 760, h: 640 },
   yakbot: { label: 'YAK-bot', glyph: '◎', color: '#E8C48A', action: openChat },
 }

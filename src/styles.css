@@ -666,3 +666,13 @@ button.widget:hover { transform: translateY(-2px); border-color: color-mix(in sr
 .os-menubar .tour-mb { color: var(--gold); gap: 6px; }
 .os-narrow .tour { bottom: 76px; }
 .os-narrow .tour p { font-size: 14px; }
+
+/* ================= CV ================= */
+.cv-app { display: flex; flex-direction: column; height: 100%; }
+.cv-app .btn.big { align-self: flex-start; }
+.cv-paper { flex: 1; min-height: 0; margin-top: 10px; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); transform-origin: top; animation: printOut 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) both; }
+.cv-paper iframe { width: 100%; height: 100%; border: 0; display: block; }
+@keyframes printOut { from { clip-path: inset(0 0 100% 0); transform: translateY(-20px); } to { clip-path: inset(0 0 0 0); } }
+.yak-bubble { pointer-events: none; }
+.yak-bubble div { width: max-content; max-width: 230px; font-family: var(--mono); font-size: 11.5px; line-height: 1.45; color: #e6e6f5; padding: 7px 11px; border-radius: 10px 10px 10px 2px;
+  background: rgba(10, 10, 28, 0.85); border: 1px solid rgba(91, 227, 169, 0.5); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); animation: winIn 0.3s ease-out; }

@@ -1,5 +1,6 @@
 import { CityWindow } from './Living'
 import Galaxy from './Galaxy'
+import { Printer, YakBot } from './Extras'
 import { ContactShadows, Html, MeshReflectorMaterial, RoundedBox, Sparkles, Text } from '@react-three/drei'
 import { RoundedBoxGeometry } from 'three-stdlib'
 import { useFrame } from '@react-three/fiber'
@@ -322,6 +323,8 @@ export default function Desk({ high = true }) {
         <Hologram />
       </Clickable>
       <Galaxy />
+      <Printer position={[1.15, 0.79, 0.32]} />
+      <YakBot position={[-1.38, 1.38, 0.1]} />
       <Lamp />
     </group>
   )

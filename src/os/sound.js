@@ -42,6 +42,57 @@ const SOUNDS = {
   ping: () => (tone(660, { dur: 0.18, type: 'triangle', gain: 0.06 }), tone(990, { at: 0.12, dur: 0.25, type: 'triangle', gain: 0.05 })),
 }
 
+// Ambiance : pluie douce (bruit brun filtré) + ronronnement du PC.
+let amb = null
+function startAmbient() {
+  const a = ac()
+  if (!a || amb) return
+  const len = a.sampleRate * 2
+  const buf = a.createBuffer(1, len, a.sampleRate)
+  const d = buf.getChannelData(0)
+  let last = 0
+  for (let i = 0; i < len; i++) {
+    const w = Math.random() * 2 - 1
+    last = (last + 0.02 * w) / 1.02
+    d[i] = last * 3.5
+  }
+  const src = a.createBufferSource()
+  src.buffer = buf
+  src.loop = true
+  const lp = a.createBiquadFilter()
+  lp.type = 'lowpass'
+  lp.frequency.value = 900
+  const g = a.createGain()
+  g.gain.value = 0.0001
+  g.gain.exponentialRampToValueAtTime(0.05, a.currentTime + 2)
+  src.connect(lp).connect(g).connect(a.destination)
+  const hum = a.createOscillator()
+  hum.frequency.value = 55
+  const hg = a.createGain()
+  hg.gain.value = 0.006
+  hum.connect(hg).connect(a.destination)
+  src.start()
+  hum.start()
+  amb = { src, hum, g, hg }
+}
+function stopAmbient() {
+  if (!amb || !ctx) return
+  const t = ctx.currentTime
+  amb.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6)
+  amb.hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.6)
+  const { src, hum } = amb
+  setTimeout(() => {
+    try {
+      src.stop()
+      hum.stop()
+    } catch {}
+  }, 700)
+  amb = null
+}
+// Si les sons étaient activés lors d'une visite précédente, l'ambiance reprend au premier clic.
+if (typeof window !== 'undefined')
+  window.addEventListener('pointerdown', () => on && startAmbient(), { once: true })
+
 export const sfx = (name) => {
   if (!on) return
   try {
@@ -55,7 +106,10 @@ export const sound = {
     on = v
     storage.set('yk-sound', v ? '1' : '0')
     subs.forEach((f) => f(v))
-    if (v) sfx('boot')
+    if (v) {
+      sfx('boot')
+      startAmbient()
+    } else stopAmbient()
   },
   sub(f) {
     subs.add(f)

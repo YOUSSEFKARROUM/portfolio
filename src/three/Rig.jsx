@@ -30,7 +30,7 @@ export default function Rig() {
       v.cine = Math.min(1, v.cine + dt / 8)
       const t = v.cine
       const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
-      const a = (1 - e) * Math.PI * 1.1
+      const a = (1 - e) * Math.PI * 0.6
       const r = 3.8 + (1 - e) * 3.2
       v.pos.set(Math.sin(a) * r + 0.5 * e, 2.05 + (1 - e) * 2.6, Math.cos(a) * r - 0.4 * (1 - e))
       v.look.set(0, 1.3 + (1 - e) * 0.4, -0.4)
