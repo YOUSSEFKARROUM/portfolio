@@ -18,6 +18,8 @@ const openChat = () => {
 }
 
 /* ---------------- À propos ---------------- */
+const NASA = ctf.find((c) => /nasa/i.test(c.event))
+
 function About() {
   const { open } = useOS()
   return (
@@ -31,6 +33,11 @@ function About() {
           </h1>
           <div className="mono small">◆ {profile.location} &nbsp; ◆ {profile.school}</div>
           {profile.availability && <div className="avail-pill mono small"><span className="led" /> {profile.availability}</div>}
+          {NASA && (
+            <button className="nasa-pill mono small" onClick={() => open('ctf')}>
+              ★ {NASA.event} · {NASA.rank}
+            </button>
+          )}
         </div>
       </div>
       <blockquote>« {profile.signature} »</blockquote>

@@ -23,7 +23,11 @@ function useCount(to, ms = 900) {
 }
 
 /* ================= CTF : scoreboard ================= */
+const NASA = ctf.find((c) => /nasa/i.test(c.event))
+const NASA_PROJECT = projects.find((p) => /nasa/i.test(p.meta || ''))
+
 export function Scoreboard() {
+  const { open } = useOS()
   const rows = useMemo(() => [...ctf].sort((a, b) => (b.h ?? 0) - (a.h ?? 0)), [])
   const n = useCount(ctf.length)
   const podium = [rows[1], rows[0], rows[2]].filter(Boolean)
@@ -40,6 +44,26 @@ export function Scoreboard() {
           <span className="small mute">distinctions &amp; classements</span>
         </div>
       </header>
+
+      {NASA && (
+        <section className="nasa-feature" aria-label="Distinction NASA">
+          <div className="nasa-orbit" aria-hidden="true">
+            <span className="planet" />
+            <span className="sat" />
+          </div>
+          <div className="nasa-txt">
+            <span className="mono small">MISSION SPÉCIALE · {NASA.year}</span>
+            <strong>{NASA.event}</strong>
+            <span className="nasa-rank mono">★ {NASA.rank}</span>
+            {NASA.detail && <span className="small">{NASA.detail}</span>}
+          </div>
+          {NASA_PROJECT && (
+            <button className="btn" onClick={() => open('projects', { select: NASA_PROJECT.id, n: Date.now() })}>
+              Dossier {NASA_PROJECT.title.split(' — ')[0]} →
+            </button>
+          )}
+        </section>
+      )}
 
       <div className="podium" aria-label="Podium">
         {podium.map((r) => (

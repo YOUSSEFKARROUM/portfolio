@@ -269,7 +269,7 @@ function Decrypt({ text, speed = 1 }) {
   return <span aria-label={text}>{out}</span>
 }
 
-const LINK_LABELS = { github: 'Code GitHub', video: 'Vidéo démo', demo: 'Démo en ligne' }
+const LINK_LABELS = { github: 'Code GitHub', video: 'Vidéo démo', demo: 'Démo en ligne', page: 'Page officielle' }
 
 function Dossier({ id, onOpen, onBack }) {
   const p = projects.find((x) => x.id === id)
