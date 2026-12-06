@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ctf, profile, projects } from './data/content'
 import { storage, uiStore, useUI } from './store'
-import { casablancaTime } from './three/Living'
+import { casablancaTime } from './time'
 
 // Bandeaux noirs + texte façon générique, pendant le plan-séquence d'arrivée.
 export default function Cinema() {
