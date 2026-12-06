@@ -6,7 +6,16 @@ import { QuestLog, Scoreboard, SkillTree } from './showcase'
 import { sfx } from './sound'
 
 const asset = (p) => `${import.meta.env.BASE_URL}${p}`
-const openChat = () => document.getElementById('yak-fab')?.click()
+// Ouvre YAK-bot (chatbot.js). S'il n'est pas chargé, on bascule sur Contact.
+const openChat = () => {
+  const fab = document.getElementById('yak-fab')
+  if (fab) {
+    fab.click()
+    return true
+  }
+  window.dispatchEvent(new CustomEvent('yk-open', { detail: 'contact' }))
+  return false
+}
 
 /* ---------------- À propos ---------------- */
 function About() {
@@ -143,7 +152,7 @@ function Terminal({ run: runReq, n: runN }) {
       skills: () => (open('skills'), [{ t: 'Ouverture des compétences…', c: 'green' }]),
       parcours: () => (open('path'), [{ t: 'Ouverture du parcours…', c: 'green' }]),
       contact: () => (open('contact'), [{ t: profile.email, c: 'gold' }]),
-      yakbot: () => (openChat(), [{ t: 'Connexion à YAK-bot…', c: 'green' }]),
+      yakbot: () => (openChat() ? [{ t: 'Connexion à YAK-bot…', c: 'green' }] : [{ t: 'YAK-bot est hors ligne ici. Ouverture de contact.sh…', c: 'gold' }]),
       open: (arg = '') => (open(arg === 'parcours' ? 'path' : arg) ? [{ t: `Ouverture de ${arg}…`, c: 'green' }] : [{ t: `open: ${arg}: application inconnue`, c: 'red' }]),
       sudo: (arg) =>
         /hire|recrute|embauche/i.test(arg || '')

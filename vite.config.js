@@ -32,10 +32,21 @@ const securityMeta = () => ({
   ],
 })
 
+// Aperçu hors GitHub Pages (YK_PREVIEW=1) : pas de chatbot, car le proxy y est
+// injoignable. On retire ses balises pour éviter des 404 dans la console.
+const noChatbot = () => ({
+  name: 'no-chatbot',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) => (process.env.YK_PREVIEW ? html.replace(/\s*<script src="assets\/chatbot[^"]*\.js" defer><\/script>/g, '') : html),
+  },
+})
+
 // base relative : le site est servi sous /portfolio/ sur GitHub Pages.
 export default defineConfig({
   base: './',
-  plugins: [react(), securityMeta()],
+  plugins: [react(), securityMeta(), noChatbot()],
   build: {
     chunkSizeWarningLimit: 1200,
     sourcemap: false,

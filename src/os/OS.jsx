@@ -118,6 +118,13 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
     if (interactive && !full) setFlash((f) => f + 1)
   }, [interactive, full])
 
+  // Ouverture demandée hors React (ex. repli de YAK-bot vers Contact).
+  useEffect(() => {
+    const onOpen = (e) => open(e.detail)
+    window.addEventListener('yk-open', onOpen)
+    return () => window.removeEventListener('yk-open', onOpen)
+  }, [open])
+
   // Recherche Spotlight : Ctrl/⌘+K (ou « / » hors champ de saisie).
   const [spot, setSpot] = useState(false)
   useEffect(() => {
