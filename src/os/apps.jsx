@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { about, ctf, languages, profile, projects, recon, skills, timeline, wings } from '../data/content'
 import { useOS } from './OS'
+import Projects from './projects'
 
 const asset = (p) => `${import.meta.env.BASE_URL}${p}`
 const openChat = () => document.getElementById('yak-fab')?.click()
@@ -36,74 +37,6 @@ function About() {
       <div className="row">
         <button className="btn primary" onClick={() => open('projects')}>Voir les projets →</button>
         <button className="btn" onClick={() => open('contact')}>./contact.sh</button>
-      </div>
-    </div>
-  )
-}
-
-/* ---------------- Projets ---------------- */
-function Projects({ select }) {
-  const [filter, setFilter] = useState('all')
-  const [sel, setSel] = useState(select || null)
-  useEffect(() => {
-    if (select) setSel(select)
-  }, [select])
-  const list = projects.filter((p) => filter === 'all' || p.wing === filter)
-  const cur = projects.find((p) => p.id === sel)
-  return (
-    <div className="app projects">
-      <aside className="side">
-        <div className="mono mute small">~/projects</div>
-        {[['all', 'Tous', '#C7C7E0'], ...Object.entries(wings).map(([k, v]) => [k, v.label.split(' ·')[0], v.color])].map(([k, label, c]) => (
-          <button key={k} className={`side-item ${filter === k ? 'on' : ''}`} style={{ '--c': c }} onClick={() => { setFilter(k); setSel(null) }}>
-            <span className="dot" /> {label}
-            <span className="count">{k === 'all' ? projects.length : projects.filter((p) => p.wing === k).length}</span>
-          </button>
-        ))}
-      </aside>
-      <div className="main">
-        {cur ? (
-          <article className="detail" style={{ '--c': wings[cur.wing].color }}>
-            <button className="back mono" onClick={() => setSel(null)}>← cd ..</button>
-            {cur.flagship && <span className="badge">PROJET PHARE</span>}
-            <div className="mono small mute">{cur.meta}</div>
-            <h2>{cur.title}</h2>
-            <p>{cur.desc}</p>
-            {cur.points.length > 0 && (
-              <ul className="points">
-                {cur.points.map((pt) => (
-                  <li key={pt}>▸ {pt}</li>
-                ))}
-              </ul>
-            )}
-            <div className="chips">
-              {cur.stack.map((s) => (
-                <span key={s} className="chip">{s}</span>
-              ))}
-            </div>
-          </article>
-        ) : (
-          <>
-            <div className="mono mute small">$ grep -r "build | break" ~/projects/ — {list.length} résultats</div>
-            <div className="grid">
-              {list.map((p) => (
-                <button key={p.id} className="card" style={{ '--c': wings[p.wing].color }} onClick={() => setSel(p.id)}>
-                  <span className="card-top mono small">
-                    <span>//{p.wing}</span>
-                    {p.flagship && <span className="badge">PHARE</span>}
-                  </span>
-                  <strong>{p.title.split(' — ')[0]}</strong>
-                  <span className="small mute">{p.meta}</span>
-                  <span className="chips">
-                    {p.stack.slice(0, 3).map((s) => (
-                      <span key={s} className="chip">{s}</span>
-                    ))}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </>
-        )}
       </div>
     </div>
   )
@@ -367,7 +300,7 @@ export const ICONS = {
 
 export const APPS = {
   about: { label: 'À propos', title: '~/about — Youssef Ait Karroum', glyph: '◆', color: '#8B84FF', Comp: About, x: 40, y: 52, w: 600, h: 560 },
-  projects: { label: 'Projets', title: '~/projects', glyph: '▦', color: '#6C63FF', Comp: Projects, x: 56, y: 50, w: 884, h: 624 },
+  projects: { label: 'Projets', title: '~/projects — graphe de connaissances', glyph: '▦', color: '#6C63FF', Comp: Projects, x: 40, y: 46, w: 920, h: 650 },
   ctf: { label: 'CTF', title: 'flags.txt — Palmarès CTF', glyph: '⚑', color: '#5BE3A9', Comp: CTF, x: 120, y: 70, w: 660, h: 560 },
   path: { label: 'Parcours', title: '~/parcours', glyph: '↝', color: '#E8C48A', Comp: Path, x: 100, y: 56, w: 680, h: 616 },
   skills: { label: 'Compétences', title: '~/skills', glyph: '✦', color: '#8B84FF', Comp: Skills, x: 40, y: 80, w: 900, h: 540 },

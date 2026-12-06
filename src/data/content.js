@@ -42,9 +42,11 @@ export const about = {
 }
 
 // wing: 'ai' | 'cyber' | 'sys'  ·  flagship: projet phare
+// tags : concepts partagés, ils relient les projets dans le graphe de l'app Projets
 export const projects = [
   {
     id: 'piclearn', wing: 'ai', flagship: true, short: 'PicLearn',
+    tags: ['LLM', 'RAG', 'OCR', 'API Python', 'Mobile'],
     meta: 'PFA · soutenu mai 2026',
     title: 'PicLearn — Assistant académique IA',
     desc: "Application mobile qui transforme des photos de cours en résumés, quiz et flashcards intelligentes. Pipeline complet : OCR (PaddleOCR), RAG avec ChromaDB, LLM et révision espacée via l'algorithme SM-2. Architecture sécurisée par JWT.",
@@ -53,6 +55,7 @@ export const projects = [
   },
   {
     id: 'photoevent', wing: 'ai', flagship: true, short: 'PhotoEvent-AI',
+    tags: ['Computer Vision', 'Biométrie', 'Chiffrement', 'RGPD', 'Full-stack JS'],
     meta: 'Computer Vision · en production — Stage BEYONDCOM (juil–août 2025)',
     title: 'PhotoEvent-AI — Gestion photo événementielle intelligente',
     desc: "Plateforme de reconnaissance faciale pour la gestion photo événementielle, développée pour BEYONDCOM (événements MICE). Architecture full-stack MERN + microservice Python. Double stack IA : Node.js (face-api.js, SSD MobileNet v1, embeddings 128D) pour la vitesse, Python (YOLOv8, ArcFace R100, embeddings 512D) pour la précision maximale. Interfaces organisateur, participant et admin. Sécurité : chiffrement AES-256 des données biométriques, consentement RGPD avec droit à l'oubli, stockage Cloudinary.",
@@ -61,6 +64,7 @@ export const projects = [
   },
   {
     id: 'bert', wing: 'ai', short: 'BERT · RACE',
+    tags: ['NLP', 'Deep Learning', 'RAG'],
     meta: 'NLP · Transformers',
     title: 'Classification BERT — RACE',
     desc: "Fine-tuning de BERT pour la compréhension de lecture (QCM) sur le corpus RACE — 27k passages, 100k questions. Pipeline PyTorch + Hugging Face de la tokenisation à l'analyse d'erreurs.",
@@ -69,6 +73,7 @@ export const projects = [
   },
   {
     id: 'elma', wing: 'ai', short: 'ELMA',
+    tags: ['LLM', 'Edge AI', 'IAM', 'API Python'],
     meta: 'Assistant campus · Edge AI',
     title: 'ELMA — Assistant IA de campus',
     desc: 'Assistant IA génératif exécuté en local (edge-first) pour un campus intelligent : résumés de cours, réponses aux étudiants, mode dégradé hors-ligne. Architecture Edge/Fog/Cloud.',
@@ -77,6 +82,7 @@ export const projects = [
   },
   {
     id: 'signes', wing: 'ai', short: 'Signes → Audio',
+    tags: ['Computer Vision', 'Deep Learning', 'Edge AI', 'Mobile'],
     meta: 'Deep Learning · impact social',
     title: 'Langue des signes → Audio',
     desc: 'Traduction temps réel de la langue des signes en voix : landmarks MediaPipe, architectures CNN / CNN-LSTM / Transformers, synthèse vocale gTTS, déploiement Streamlit + TensorFlow Lite.',
@@ -85,6 +91,7 @@ export const projects = [
   },
   {
     id: 'honeypot', wing: 'cyber', short: 'Honeypot',
+    tags: ['Réseau', 'Détection', 'Docker'],
     meta: 'Sécurité défensive · réseau',
     title: "Honeypot de détection d'intrusions",
     desc: "Système de honeypot simulant des services vulnérables dockerisés (Telnet, FTP, HTTP) pour attirer, détecter et analyser les attaques automatisées sur un réseau. Capture d'attaques réelles en temps réel avec logging complet et exports compatibles SIEM.",
@@ -93,6 +100,7 @@ export const projects = [
   },
   {
     id: 'factures', wing: 'cyber', short: 'Extracteur',
+    tags: ['LLM', 'OCR', 'Automatisation'],
     meta: 'Automatisation · LLM · OCR',
     title: 'Extracteur intelligent de factures',
     desc: "Pipeline no-code d'extraction automatique de données depuis des factures (PDF, images). Orchestration n8n avec GPT-4o pour l'analyse, OCR pour la lecture, structuration dans Google Sheets et notifications Telegram en temps réel.",
@@ -101,6 +109,7 @@ export const projects = [
   },
   {
     id: 'dfir', wing: 'cyber', short: 'DFIR Linux',
+    tags: ['Détection', 'Linux', 'DFIR'],
     meta: 'Forensics · DFIR',
     title: 'Détection de compromission Linux',
     desc: "Simulation complète attaque → réponse à incident sur serveur Linux : hardening, journalisation auditd, bruteforce SSH (Hydra), analyse d'IOC, reconstitution de chronologie et éradication de la persistance.",
@@ -109,6 +118,7 @@ export const projects = [
   },
   {
     id: 'rgpd', wing: 'cyber', short: 'IA & RGPD',
+    tags: ['RGPD', 'IA responsable', 'API Python'],
     meta: 'Éthique & droit du numérique',
     title: 'Système IA conforme RGPD / AI Act',
     desc: 'Cadre juridique et technique de bout en bout pour un assistant IA universitaire : analyse RGPD, base légale, AIPD, classification AI Act (UE 2024/1689), matrice RACI, audit de fairness et prototype Flask. Ancré dans le droit marocain (loi 09-08, CNDP).',
@@ -117,6 +127,7 @@ export const projects = [
   },
   {
     id: 'lexi', wing: 'cyber', short: 'LEXI',
+    tags: ['LLM', 'NLP', 'Automatisation', 'IA responsable'],
     meta: 'LLM · no-code',
     title: 'LEXI — Assistant juridique Telegram',
     desc: 'Chatbot qui rend le Code du Travail marocain (Loi 65-99) accessible à tous. Orchestration n8n + Llama 3.3 70B via Groq, 30+ articles encodés, réponses structurées avec sanctions et conseils. Multilingue FR / AR / darija.',
@@ -125,6 +136,7 @@ export const projects = [
   },
   {
     id: 'nas', wing: 'cyber', short: 'NAS Android',
+    tags: ['Réseau', 'Linux', 'API Python', 'Mobile'],
     meta: 'Réseau · tunneling',
     title: 'NAS mobile sur Android',
     desc: "Transformation d'un smartphone Android en serveur de stockage réseau (NAS) : serveur Flask sous Termux, interface web Tailwind, accès Internet sécurisé via tunnel Ngrok (Pyngrok) — sans root.",
@@ -133,6 +145,7 @@ export const projects = [
   },
   {
     id: 'najda', wing: 'sys', flagship: true, short: 'NAJDA',
+    tags: ['IAM', 'Chiffrement', 'Optimisation', 'Full-stack JS', 'Docker'],
     meta: 'Optimisation · humanitaire · sécurité IAM',
     title: 'NAJDA — Plateforme sécurisée de gestion de crise',
     desc: "Plateforme d'optimisation logistique humanitaire ET système IAM complet. Volet sécurité : SSO Keycloak, RBAC strict, JWT inter-services, chiffrement TLS + AES-256 au repos, conformité et non-répudiation de 100% des actions. Volet IA : moteur d'optimisation AHP → TOPSIS → VRP couvrant 35 douars de la région Béni Mellal-Khénifra.",
@@ -141,6 +154,7 @@ export const projects = [
   },
   {
     id: 'cvmaker', wing: 'sys', flagship: true, short: 'CV Maker',
+    tags: ['LLM', 'Full-stack JS', 'SaaS'],
     meta: 'SaaS · en production',
     title: 'CV Maker',
     desc: 'Application web de création de CV avec persistance Supabase, suite de 8 fonctionnalités IA (backend Express + SDK Anthropic), paiement par virement bancaire marocain et dashboard admin.',
