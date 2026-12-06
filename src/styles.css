@@ -585,3 +585,44 @@ button.widget:hover { transform: translateY(-2px); border-color: color-mix(in sr
 .os-narrow .nasa-orbit .planet { inset: 13px; }
 .os-narrow .nasa-feature .btn { grid-column: 1 / -1; }
 .os-narrow .nasa-pill { margin-left: 0; }
+
+/* ================= Breach (mini-CTF) ================= */
+.breach { display: flex; flex-direction: column; gap: 16px; --r: #ff6b8b; }
+.br-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+.br-head h2 { color: var(--r); text-shadow: 0 0 18px color-mix(in srgb, var(--r) 45%, transparent); }
+.breach.pwned .br-head h2 { color: var(--green); animation: glitch 1.2s steps(2) 2; text-shadow: 0 0 22px color-mix(in srgb, var(--green) 60%, transparent); }
+@keyframes glitch { 25% { transform: translate(2px, -1px) skewX(4deg); } 50% { transform: translate(-2px, 1px); } 75% { transform: skewX(-6deg); } }
+.br-count { font-size: 18px; color: var(--mute); white-space: nowrap; }
+.br-count .big { font-size: 46px; font-weight: 700; color: var(--r); }
+.breach.pwned .br-count .big { color: var(--green); }
+.br-flags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.br-flag { display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 12px; animation: rowIn 0.4s ease-out both; animation-delay: calc(var(--i) * 100ms);
+  background: repeating-linear-gradient(135deg, rgba(255, 107, 139, 0.05) 0 8px, transparent 8px 16px); border: 1px dashed color-mix(in srgb, var(--r) 50%, transparent); }
+.br-flag > .mono:first-child { color: var(--r); letter-spacing: 0.1em; }
+.br-flag strong { font-family: var(--display); }
+.br-state { color: var(--mute); }
+.br-flag.ok { border-style: solid; border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 8%, transparent); }
+.br-flag.ok .br-state, .br-flag.ok > .mono:first-child { color: var(--green); }
+.br-flag .btn { align-self: flex-start; padding: 5px 12px; font-size: 12.5px; }
+.br-flag p { margin: 0; font-size: 12.5px; }
+.br-form { display: flex; gap: 10px; }
+.br-form input { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14px; color: var(--text); background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; outline: none; }
+.br-form input:focus { border-color: var(--r); box-shadow: 0 0 0 3px color-mix(in srgb, var(--r) 20%, transparent); }
+.br-msg.ok { color: var(--green); }
+.br-msg.ko { color: var(--r); }
+.br-secret { padding: 18px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--green) 50%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--green) 12%, transparent), transparent); animation: winIn 0.5s ease-out; }
+.br-secret > .mono { color: var(--green); letter-spacing: 0.08em; }
+.br-secret p { margin: 10px 0 0; }
+.os-narrow .br-flags { grid-template-columns: 1fr; }
+.os-narrow .br-head { flex-direction: column; }
+.sec-pop { width: 300px; gap: 6px; }
+.sec-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 2px 8px; color: var(--soft); }
+.sec-jwt { display: block; font-family: var(--mono); font-size: 10.5px; line-height: 1.5; word-break: break-all; padding: 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.35); color: var(--gold); user-select: all; cursor: text; }
+.sec-pop button { color: #ff6b8b !important; }
+.os-narrow .sec-pop { right: -110px; width: 280px; }
+.os-narrow .os-menubar .sec-btn { display: flex; }
+.os-narrow .os-menubar { gap: 8px; padding: 0 10px; }
+.os-narrow .os-menubar .active-app { display: none; }
+.os-narrow .theme-pop, .os-narrow .sec-pop { position: fixed; left: 10px; right: 10px; top: 40px; width: auto; }
+.os-narrow .dock-item .glyph { width: 35px; height: 35px; border-radius: 11px; }
+.os-narrow .dock-item .glyph svg { width: 18px; height: 18px; }

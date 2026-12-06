@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { APPS, DESKTOP_ORDER, ICONS } from './apps'
 import Spotlight from './spotlight'
 import { sfx, sound } from './sound'
+import { SESSION_JWT } from './breach'
 import { ctf, profile, projects } from '../data/content'
 import { storage, uiStore, useUI } from '../store'
 
@@ -164,6 +165,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
     return THEMES.some((x) => x.id === t) ? t : 'atlas'
   })
   const [themeMenu, setThemeMenu] = useState(false)
+  const [secMenu, setSecMenu] = useState(false)
   const pickTheme = (id) => (setTheme(id), storage.set('yk-theme', id), setThemeMenu(false), sfx('open'))
   const [soundOn, setSoundOn] = useState(sound.get())
   useEffect(() => sound.sub(setSoundOn), [])
@@ -227,9 +229,22 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
                 {!narrow && <kbd>Ctrl K</kbd>}
               </button>
-              <span className="status" title="Systèmes durcis">
-                <span className="led" /> SEC
-              </span>
+              <div className="theme-wrap">
+                <button className="status spot-btn sec-btn" onClick={() => setSecMenu((v) => !v)} title="Systèmes durcis" aria-expanded={secMenu}>
+                  <span className="led" /> SEC
+                </button>
+                {secMenu && (
+                  <div className="theme-pop sec-pop" role="dialog" aria-label="État de sécurité">
+                    <span className="mono small mute">ÉTAT DE SÉCURITÉ</span>
+                    <div className="sec-row"><span>CSP stricte</span><span className="g">active</span></div>
+                    <div className="sec-row"><span>Scripts tiers</span><span className="g">0</span></div>
+                    <div className="sec-row"><span>Cookies</span><span className="g">aucun</span></div>
+                    <span className="mono small mute">JETON DE SESSION (invité)</span>
+                    <code className="sec-jwt" onClick={(e) => window.getSelection()?.selectAllChildren(e.currentTarget)}>{SESSION_JWT}</code>
+                    <button onClick={() => (setSecMenu(false), open('breach'))}>⛨ Pirater ce portfolio</button>
+                  </div>
+                )}
+              </div>
               <span className="status">{today}</span>
               <span className="status strong">{clock}</span>
               {!full && (

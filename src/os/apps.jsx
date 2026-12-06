@@ -4,6 +4,7 @@ import { useOS } from './OS'
 import Projects from './projects'
 import { QuestLog, Scoreboard, SkillTree } from './showcase'
 import { sfx } from './sound'
+import { Breach, SECRET_B64, submitFlag } from './breach'
 
 const asset = (p) => `${import.meta.env.BASE_URL}${p}`
 // Ouvre YAK-bot (chatbot.js). S'il n'est pas chargé, on bascule sur Contact.
@@ -137,6 +138,7 @@ function Terminal({ run: runReq, n: runN }) {
           ['contact', 'me contacter'],
           ['yakbot', "parler à l'assistant IA"],
           ['open <app>', 'about · projects · ctf · path · skills · contact'],
+          ['hack', 'pirate ce portfolio (mini-CTF)'],
           ['clear', "efface l'écran"],
         ].map(([a, b]) => ({ t: `  ${a.padEnd(14)} ${b}`, c: 'text' })),
       ],
@@ -146,10 +148,12 @@ function Terminal({ run: runReq, n: runN }) {
         { t: `« ${profile.signature} »`, c: 'gold' },
       ],
       ls: (arg) => {
+        if (/^-\w*a/.test(arg || '')) return [{ t: '.  ..  .secret  projects/  ctf/  skills/  parcours/  contact.sh', c: 'violet' }]
         if (arg && !arg.startsWith('proj')) return [{ t: 'projects/  ctf/  skills/  parcours/  contact.sh', c: 'violet' }]
         return projects.map((p) => ({ t: `  ${p.id.padEnd(12)} ${p.flagship ? '★' : ' '} ${p.title.split(' — ')[0]}`, c: p.flagship ? 'gold' : 'text' }))
       },
       cat: (arg) => {
+        if (arg === '.secret' || arg === './.secret') return [{ t: SECRET_B64, c: 'gold' }, { t: '# encodé, pas chiffré ;)', c: 'mute' }]
         const p = projects.find((x) => x.id === arg || x.short.toLowerCase() === (arg || '').toLowerCase())
         if (!p) return [{ t: `cat: ${arg || ''}: projet introuvable (essaie \`ls projects\`)`, c: 'red' }]
         open('projects', { select: p.id })
@@ -174,6 +178,44 @@ function Terminal({ run: runReq, n: runN }) {
         { t: "     `----'", c: 'gold' },
         { t: '[+] Café injecté. Productivité +42 %. Prêt pour le prochain CTF.', c: 'green' },
       ],
+      'view-source': () => [
+        { t: '<!doctype html>', c: 'mute' },
+        { t: '<html lang="fr">', c: 'mute' },
+        { t: '  <!-- TODO(youssef) : retirer avant la mise en prod -->', c: 'text' },
+        { t: '  <!-- flag 1/3 : YK{v13w_s0urc3_l1k3_4_pr0} -->', c: 'gold' },
+        { t: '  ...', c: 'mute' },
+      ],
+      base64: (arg = '') => {
+        const m = arg.match(/^-d\s+(\S+)/)
+        if (!m) return [{ t: 'usage : base64 -d <texte>', c: 'mute' }]
+        try {
+          return [{ t: decodeURIComponent(escape(atob(m[1]))), c: 'green' }]
+        } catch {
+          return [{ t: 'base64: entrée invalide', c: 'red' }]
+        }
+      },
+      jwt: (arg = '') => {
+        const parts = arg.trim().split('.')
+        if (parts.length < 2) return [{ t: 'usage : jwt <jeton>', c: 'mute' }]
+        try {
+          const dec = (x) => JSON.stringify(JSON.parse(atob(x.replace(/-/g, '+').replace(/_/g, '/'))), null, 2)
+          return [{ t: '// header', c: 'mute' }, ...dec(parts[0]).split('\n').map((t) => ({ t, c: 'violet' })), { t: '// payload', c: 'mute' }, ...dec(parts[1]).split('\n').map((t) => ({ t, c: 'green' })), { t: '// alg: none → aucune signature. Ne jamais faire ça en prod.', c: 'red' }]
+        } catch {
+          return [{ t: 'jwt: jeton illisible', c: 'red' }]
+        }
+      },
+      submit: (arg = '') => {
+        submitFlag(arg).then((r) =>
+          setLines((ls) => [
+            ...ls,
+            r.ok
+              ? { t: r.already ? `[=] Déjà capturé : ${r.name}` : `[+] FLAG ACCEPTÉ : ${r.name} (${r.count}/3)${r.count === 3 ? ' · ACCÈS ROOT ACCORDÉ, tape \`hack\`' : ''}`, c: 'green' }
+              : { t: '[-] Flag invalide. Format : YK{...}', c: 'red' },
+          ]),
+        )
+        return [{ t: 'Vérification du flag…', c: 'mute' }]
+      },
+      hack: () => (open('breach'), [{ t: '[*] Lancement de breach… 3 flags cachés. Bonne chasse.', c: 'green' }]),
       'rm': () => [{ t: 'rm: opération refusée — système durci.', c: 'red' }],
       exit: () => [{ t: 'Il n\'y a pas de sortie. Seulement plus de projets.', c: 'violet' }],
     }),
@@ -260,6 +302,7 @@ export const ICONS = {
   skills: I(<><rect x="6" y="6" width="12" height="12" rx="2" /><rect x="9.5" y="9.5" width="5" height="5" rx="1" /><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" /></>),
   contact: I(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></>),
   terminal: I(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M12.5 15H17" /></>),
+  breach: I(<><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z" /><path d="m9.5 12 2 2 3.5-4" /></>),
   yakbot: I(<><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5" /><circle cx="12" cy="3.5" r="1" /></>),
 }
 
@@ -271,7 +314,8 @@ export const APPS = {
   skills: { label: 'Compétences', title: '~/skills — arbre de talents', glyph: '✦', color: '#8B84FF', Comp: SkillTree, x: 30, y: 46, w: 1100, h: 660 },
   contact: { label: 'Contact', title: './contact.sh', glyph: '@', color: '#5BE3A9', Comp: Contact, x: 200, y: 120, w: 580, h: 440 },
   terminal: { label: 'Terminal', title: 'recon@atlas — youssef.aitkarroum', glyph: '>_', color: '#5BE3A9', Comp: Terminal, x: 420, y: 300, w: 530, h: 380 },
+  breach: { label: 'Breach', title: 'breach — pirate ce portfolio', glyph: '⛨', color: '#FF6B8B', Comp: Breach, x: 160, y: 60, w: 760, h: 640 },
   yakbot: { label: 'YAK-bot', glyph: '◎', color: '#E8C48A', action: openChat },
 }
 
-export const DESKTOP_ORDER = ['about', 'projects', 'ctf', 'path', 'skills', 'contact', 'terminal', 'yakbot']
+export const DESKTOP_ORDER = ['about', 'projects', 'ctf', 'path', 'skills', 'contact', 'terminal', 'breach', 'yakbot']
