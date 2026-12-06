@@ -191,8 +191,8 @@ function Contact() {
       </p>
       <a className="btn primary big" href={`mailto:${profile.email}`}>{profile.email}</a>
       <div className="row">
-        <a className="btn" href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a className="btn" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a className="btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <button className="btn" onClick={openChat}>◎ Parler à YAK-bot</button>
       </div>
       <p className="small mute">© 2026 {profile.name}</p>
@@ -272,7 +272,7 @@ function Terminal() {
       parcours: () => (open('path'), [{ t: 'Ouverture du parcours…', c: 'green' }]),
       contact: () => (open('contact'), [{ t: profile.email, c: 'gold' }]),
       yakbot: () => (openChat(), [{ t: 'Connexion à YAK-bot…', c: 'green' }]),
-      open: (arg) => (open(arg === 'parcours' ? 'path' : arg) ? [{ t: `Ouverture de ${arg}…`, c: 'green' }] : [{ t: `open: ${arg}: application inconnue`, c: 'red' }]),
+      open: (arg = '') => (open(arg === 'parcours' ? 'path' : arg) ? [{ t: `Ouverture de ${arg}…`, c: 'green' }] : [{ t: `open: ${arg}: application inconnue`, c: 'red' }]),
       sudo: (arg) =>
         /hire|recrute|embauche/i.test(arg || '')
           ? (open('contact'), [{ t: '[sudo] accès accordé. Excellente décision. 🚀', c: 'green' }])
@@ -291,9 +291,12 @@ function Terminal() {
     setHi(-1)
     if (cmd === 'clear') return setLines([])
     const [name, ...rest] = cmd.split(/\s+/)
-    const fn = commands[name.toLowerCase()]
+    // Object.hasOwn : sinon `valueOf`, `constructor` ou `__proto__` résolvent vers
+    // Object.prototype et font planter toute l'application.
+    const key = name.toLowerCase()
+    const fn = Object.hasOwn(commands, key) ? commands[key] : null
     const out = fn ? fn(rest.join(' ')) : [{ t: `${name}: commande introuvable. Tape \`help\`.`, c: 'red' }]
-    setLines((ls) => [...ls, echo, ...out])
+    setLines((ls) => [...ls, echo, ...out].slice(-400))
   }
 
   const onKey = (e) => {
@@ -331,6 +334,7 @@ function Terminal() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKey}
+            maxLength={200}
             aria-label="Commande du terminal"
             spellCheck="false"
             autoComplete="off"

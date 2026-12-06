@@ -1,0 +1,14 @@
+# Déploiement : cd worker && npx wrangler deploy
+# Puis une seule fois : npx wrangler secret put LLM_API_KEY
+name = "yak-bot-proxy"
+main = "yak-bot-proxy.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://youssefkarroum.github.io"
+
+# 10 requêtes par minute et par IP (Cloudflare Workers Rate Limiting).
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }

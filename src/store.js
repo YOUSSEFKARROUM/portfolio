@@ -20,3 +20,25 @@ export const uiStore = {
 export function useUI(selector) {
   return useSyncExternalStore(uiStore.subscribe, () => selector(uiStore.get()))
 }
+
+// localStorage peut lever une exception (navigation privée, stockage bloqué) :
+// une préférence d'affichage ne doit jamais faire planter le site.
+export const storage = {
+  get(k) {
+    try {
+      return window.localStorage.getItem(k)
+    } catch {
+      return null
+    }
+  },
+  set(k, v) {
+    try {
+      window.localStorage.setItem(k, v)
+    } catch {}
+  },
+  remove(k) {
+    try {
+      window.localStorage.removeItem(k)
+    } catch {}
+  },
+}

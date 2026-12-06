@@ -7,5 +7,23 @@ import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/600.css'
 import './styles.css'
 import App from './App'
+import ErrorBoundary from './ErrorBoundary'
+import { profile } from './data/content'
 
-createRoot(document.getElementById('root')).render(<App />)
+const Fallback = (
+  <main className="crash">
+    <h1>{profile.name}</h1>
+    <p>Ingénieur IA &amp; Cybersécurité. Le portfolio n'a pas pu se charger sur ce navigateur.</p>
+    <p>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a> ·{' '}
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a> ·{' '}
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </p>
+  </main>
+)
+
+createRoot(document.getElementById('root')).render(
+  <ErrorBoundary fallback={Fallback}>
+    <App />
+  </ErrorBoundary>,
+)

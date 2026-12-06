@@ -195,3 +195,8 @@ kbd { font-family: var(--mono); font-size: 0.8em; border: 1px solid var(--line);
 }
 
 .os-embedded .os-taskbar { padding-right: 90px; }
+
+/* Repli si l'application plante (ErrorBoundary racine) */
+.crash { max-width: 640px; margin: 18vh auto; padding: 0 24px; color: #e7e7f2; font-family: Inter, sans-serif; line-height: 1.6; }
+.crash h1 { font-family: 'Space Grotesk', sans-serif; }
+.crash a { color: #8b84ff; }

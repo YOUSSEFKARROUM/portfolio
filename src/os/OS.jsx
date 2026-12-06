@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { APPS, DESKTOP_ORDER } from './apps'
-import { uiStore, useUI } from '../store'
+import { storage, uiStore, useUI } from '../store'
 
 const OSContext = createContext(null)
 export const useOS = () => useContext(OSContext)
@@ -45,7 +45,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
 
   const open = useCallback(
     (appId, props) => {
-      const app = APPS[appId]
+      const app = Object.hasOwn(APPS, appId) ? APPS[appId] : null
       if (!app) return false
       if (app.action) {
         app.action()
@@ -144,7 +144,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
                 </button>
               )}
               {full && !uiStore.get().forcedLite && (
-                <button className="exit" onClick={() => { localStorage.removeItem('yk-lite'); uiStore.set({ lite: false }) }}>
+                <button className="exit" onClick={() => { storage.remove('yk-lite'); uiStore.set({ lite: false }) }}>
                   ◇ vue 3D
                 </button>
               )}

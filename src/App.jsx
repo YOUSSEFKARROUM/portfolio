@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react'
+import ErrorBoundary from './ErrorBoundary'
 import OS from './os/OS'
 import { profile } from './data/content'
-import { live, uiStore, useUI } from './store'
+import { live, storage, uiStore, useUI } from './store'
 
 const Scene = lazy(() => import('./three/Scene'))
 
@@ -18,7 +19,7 @@ function hasWebGL() {
 const forcedLite =
   !hasWebGL() || window.innerWidth < 760 || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const high = !window.matchMedia('(pointer: coarse)').matches && (navigator.hardwareConcurrency || 4) >= 4
-uiStore.set({ lite: forcedLite || localStorage.getItem('yk-lite') === '1', forcedLite })
+uiStore.set({ lite: forcedLite || storage.get('yk-lite') === '1', forcedLite })
 
 export default function App() {
   const lite = useUI((s) => s.lite)
@@ -51,9 +52,12 @@ export default function App() {
 
   return (
     <>
-      <Suspense fallback={null}>
-        <Scene high={high} />
-      </Suspense>
+      {/* Si la 3D plante, on bascule sur la vue simple au lieu d'un écran blanc. */}
+      <ErrorBoundary onError={() => uiStore.set({ lite: true, forcedLite: true })}>
+        <Suspense fallback={null}>
+          <Scene high={high} />
+        </Suspense>
+      </ErrorBoundary>
       <div className={`loader ${ready ? 'done' : ''}`} aria-hidden={ready}>
         <div className="mono">
           <div>[ atlas ] initialisation du poste de travail…</div>
@@ -72,7 +76,7 @@ export default function App() {
         <button
           className="ghost mono"
           onClick={() => {
-            localStorage.setItem('yk-lite', '1')
+            storage.set('yk-lite', '1')
             uiStore.set({ lite: true })
           }}
         >

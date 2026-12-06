@@ -1,18 +1,18 @@
 /* ============================================================
    YAK-BOT — chatbot terminal du portfolio de Youssef Ait Karroum
-   Zéro dépendance. La clé API n'est JAMAIS dans le code source :
-   - soit configurée par le propriétaire (assets/chatbot-config.js)
-   - soit servie par un proxy (window.YAK_CHATBOT_CONFIG.proxyUrl)
-   - soit saisie dans le chat (stockée en localStorage)
+   Zéro dépendance. Aucune clé ni fournisseur dans le code client :
+   tout passe par le proxy (window.YAK_CHATBOT_CONFIG.proxyUrl), qui
+   garde la clé, le modèle et les limites côté serveur (voir worker/).
    ============================================================ */
 (function () {
   'use strict';
 
   var CFG = window.YAK_CHATBOT_CONFIG || {};
-  var API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-  var MODEL = CFG.model || 'llama-3.3-70b-versatile';
-  var KEY_STORAGE = 'yak_bot_access_key';
-  var MAX_HISTORY = 16;
+  var MAX_HISTORY = 12;
+  var MAX_INPUT = 500;          // doit rester <= à la limite du proxy
+  var MAX_REPLY = 6000;         // coupe une réponse anormalement longue
+  // Nettoyage de l'ancien mode « clé dans le navigateur » (supprimé).
+  try { localStorage.removeItem('yak_bot_access_key'); } catch (e) {}
 
   var SYSTEM_PROMPT = [
     'Tu es YAK-bot, l\'assistant IA du portfolio de Youssef Ait Karroum, affiché dans une fenêtre de terminal.',
@@ -146,6 +146,8 @@
   var fab = el('button', null);
   fab.id = 'yak-fab';
   fab.setAttribute('aria-label', 'Ouvrir le chat YAK-bot');
+  fab.setAttribute('aria-expanded', 'false');
+  fab.setAttribute('aria-controls', 'yak-panel');
   fab.innerHTML = '<span class="yak-fab-in">&gt;_</span><span class="yak-dot"></span>';
 
   var panel = el('div');
@@ -165,7 +167,7 @@
     '<div class="yak-chips" id="yak-chips"></div>' +
     '<form class="yak-inrow" id="yak-form">' +
       '<span class="p">$</span>' +
-      '<input id="yak-input" autocomplete="off" placeholder="Pose une question…" aria-label="Message">' +
+      '<input id="yak-input" autocomplete="off" maxlength="' + MAX_INPUT + '" placeholder="Pose une question…" aria-label="Message">' +
       '<button id="yak-send" type="submit">run</button>' +
     '</form>' +
     '<div id="yak-sr-announce" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;"></div>';
@@ -182,16 +184,38 @@
 
   /* ---------- helpers ---------- */
   function escapeHtml(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  // markdown-lite : **gras**, `code`, liens
+  // Seuls les liens vers ces domaines deviennent cliquables : une réponse du modèle
+  // manipulée par prompt injection ne peut pas glisser un lien de phishing.
+  var LINK_HOSTS = /^(?:[a-z0-9-]+\.)*(?:github\.com|linkedin\.com|github\.io)$/i;
+  function safeLink(raw) {
+    try {
+      var u = new URL(raw);
+      if (u.protocol !== 'https:' || !LINK_HOSTS.test(u.hostname)) return null;
+      return u.href;
+    } catch (e) { return null; }
+  }
+  // markdown-lite : **gras**, `code`, liens. Le texte est échappé AVANT toute mise en forme,
+  // et chaque attribut construit ici est ré-échappé : aucun HTML issu du modèle n'est interprété.
   function render(s) {
-    var h = escapeHtml(s);
+    var tokens = [];
+    var src = String(s).replace(/\u0000/g, "").replace(/https:\/\/[^\s<>"'`)]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}/g, function (m) {
+      var html;
+      if (m.indexOf('https://') === 0) {
+        var href = safeLink(m);
+        html = href ? '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(m) + '</a>' : escapeHtml(m);
+      } else {
+        html = '<a href="mailto:' + escapeHtml(m) + '">' + escapeHtml(m) + '</a>';
+      }
+      tokens.push(html);
+      return '\u0000' + (tokens.length - 1) + '\u0000';
+    });
+    var h = escapeHtml(src);
     h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
-    h = h.replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-    h = h.replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,})/g, '<a href="mailto:$1">$1</a>');
-    return h;
+    return h.replace(/\u0000(\d+)\u0000/g, function (_, i) { return tokens[+i]; });
   }
   function scrollLog() { log.scrollTop = log.scrollHeight; }
   function addMsg(role, text) {
@@ -204,33 +228,12 @@
     return m;
   }
 
-  function getKey() {
-    if (CFG.apiKey) return CFG.apiKey; // clé configurée par le propriétaire (chatbot-config.js)
-    try { return localStorage.getItem(KEY_STORAGE) || ''; } catch (e) { return ''; }
-  }
-  function setKey(k) { try { localStorage.setItem(KEY_STORAGE, k); } catch (e) {} }
-  function clearKey() { try { localStorage.removeItem(KEY_STORAGE); } catch (e) {} }
-  function hasProxy() { return !!CFG.proxyUrl; }
-  function isConfigured() { return hasProxy() || !!getKey(); }
-
-  // Garde-fou : une apiKey en clair servie à un domaine public fuit au premier "Voir le code source".
-  (function warnIfPublicKeyExposure() {
-    var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
-    if (CFG.apiKey && !hasProxy() && !isLocal) {
-      console.warn(
-        '[YAK-bot] apiKey en clair détectée sur un domaine public (' + location.hostname + '). ' +
-        'Cette clé est visible par tout visiteur via "Afficher le code source" ou l\'onglet Réseau. ' +
-        'Avant un déploiement public : videz apiKey dans assets/chatbot-config.js et utilisez proxyUrl, ' +
-        'ou laissez apiKey vide pour que chaque visiteur saisisse sa propre clé.'
-      );
-    }
-  })();
+  function isConfigured() { return /^https:\/\//.test(CFG.proxyUrl || ''); }
 
   /* ---------- état ---------- */
   var history = [];       // {role, content}
   var busy = false;
   var booted = false;
-  var awaitingKey = false;
 
   function showChips() {
     chipsBox.innerHTML = '';
@@ -248,9 +251,9 @@
     booted = true;
     addMsg('sys', '┌─[yak-bot v1.0]\n└─ session ouverte — /clear pour vider');
     if (!isConfigured()) {
-      awaitingKey = true;
-      addMsg('bot', 'Salut ! Je suis **YAK-bot**, l\'assistant du portfolio. Pour m\'activer, colle la clé d\'accès (format `gsk_…`). Elle reste **uniquement dans ce navigateur** (localStorage), jamais dans le code.');
-      input.placeholder = 'gsk_… (clé d\'accès)';
+      addMsg('err', 'YAK-bot est hors ligne pour le moment. Écris directement à youssefaitkarroum.pro@gmail.com.');
+      input.disabled = true;
+      sendBtn.disabled = true;
     } else {
       addMsg('bot', 'Salut ! Je suis **YAK-bot** \u{1F44B} — pose-moi une question sur Youssef : projets, CTF, compétences, contact…');
       showChips();
@@ -259,19 +262,16 @@
 
   /* ---------- appel API (streaming SSE) ---------- */
   function callApi(messages, onDelta) {
-    var url = hasProxy() ? CFG.proxyUrl : API_URL;
-    var headers = { 'Content-Type': 'application/json' };
-    if (!hasProxy()) headers['Authorization'] = 'Bearer ' + getKey();
-    return fetch(url, {
+    // Modèle, température et max_tokens sont fixés par le proxy. Le prompt système n'est
+    // envoyé que tant que le proxy durci (worker/) n'est pas déployé : passer
+    // serverPrompt à true dans chatbot-config.public.js une fois que c'est fait.
+    var payload = CFG.serverPrompt ? messages : [{ role: 'system', content: SYSTEM_PROMPT }].concat(messages);
+    return fetch(CFG.proxyUrl, {
       method: 'POST',
-      headers: headers,
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [{ role: 'system', content: SYSTEM_PROMPT }].concat(messages),
-        temperature: 0.5,
-        max_tokens: 600,
-        stream: true
-      })
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit',
+      referrerPolicy: 'strict-origin',
+      body: JSON.stringify({ messages: payload, stream: true })
     }).then(function (res) {
       if (!res.ok) {
         return res.text().then(function (t) {
@@ -303,7 +303,7 @@
             if (data === '[DONE]') return;
             try {
               var delta = JSON.parse(data).choices[0].delta.content;
-              if (delta) onDelta(delta);
+              if (typeof delta === 'string' && delta) onDelta(delta);
             } catch (e) { /* fragment incomplet, ignoré */ }
           });
           return pump();
@@ -332,6 +332,7 @@
     var acc = '';
 
     callApi(history, function (delta) {
+      if (acc.length >= MAX_REPLY) return;
       acc += delta;
       tSpan.innerHTML = render(acc);
       scrollLog();
@@ -344,15 +345,8 @@
       cursor.remove();
       m.remove();
       history.pop();
-      if (err.status === 401) {
-        if (CFG.apiKey) {
-          addMsg('err', '[401] la clé configurée dans assets/chatbot-config.js est invalide ou révoquée — mets-la à jour.');
-        } else {
-          clearKey();
-          awaitingKey = true;
-          input.placeholder = 'gsk_… (clé d\'accès)';
-          addMsg('err', '[401] clé invalide ou révoquée. Colle une nouvelle clé d\'accès pour continuer.');
-        }
+      if (err.status === 401 || err.status === 403) {
+        addMsg('err', '[' + err.status + '] YAK-bot est indisponible pour le moment — écris à youssefaitkarroum.pro@gmail.com.');
       } else if (err.status === 429) {
         addMsg('err', '[429] trop de requêtes — patiente quelques secondes puis réessaie.');
       } else if (err.unsupported) {
@@ -383,35 +377,9 @@
       boot();
       return;
     }
-    if (text === '/key') {
-      if (CFG.apiKey || hasProxy()) {
-        addMsg('sys', 'la clé est gérée par le propriétaire — rien à faire ici.');
-        return;
-      }
-      clearKey();
-      awaitingKey = true;
-      input.placeholder = 'gsk_… (clé d\'accès)';
-      addMsg('sys', 'clé effacée — colle la nouvelle clé d\'accès.');
-      return;
-    }
+    if (text.length > MAX_INPUT) text = text.slice(0, MAX_INPUT);
 
-    if (awaitingKey) {
-      if (/^gsk_[A-Za-z0-9_-]{10,}$/.test(text)) {
-        setKey(text);
-        awaitingKey = false;
-        input.placeholder = 'Pose une question…';
-        addMsg('sys', 'clé enregistrée dans ce navigateur ✓');
-        addMsg('bot', 'Prêt ! Pose-moi une question sur Youssef — projets, CTF, compétences, contact…');
-        showChips();
-      } else {
-        addMsg('err', 'format inattendu — la clé d\'accès commence par `gsk_`.');
-      }
-      return;
-    }
-
-    // Cooldown : freine le spam de requêtes vers l'API (script kiddie occasionnel). N'arrête pas
-    // un attaquant déterminé qui appellerait l'API directement avec une clé extraite — la vraie
-    // protection reste de ne jamais exposer de clé en clair sur un déploiement public.
+    // Cooldown : confort UX seulement. La vraie limite de débit est appliquée par le proxy.
     var now = Date.now();
     if (now - lastSendAt < COOLDOWN_MS) {
       addMsg('sys', 'doucement — patiente ' + Math.ceil((COOLDOWN_MS - (now - lastSendAt)) / 1000) + 's avant le prochain message.');

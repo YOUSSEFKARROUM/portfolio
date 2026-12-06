@@ -1,4 +1,4 @@
-# clé API Groq du chatbot — ne jamais commiter
+# secrets locaux — ne jamais commiter
 assets/chatbot-config.js
 
 # outillage local
@@ -6,3 +6,7 @@ assets/chatbot-config.js
 
 node_modules/
 dist/
+.env
+.env.*
+.dev.vars
+worker/.wrangler/
