@@ -136,7 +136,7 @@ function Contact() {
 /* ---------------- Terminal ---------------- */
 const COLORS = { mute: '#6E6E92', green: '#5BE3A9', text: '#C7C7E0', gold: '#E8C48A', violet: '#8B84FF', red: '#FF6B8B' }
 
-function Terminal() {
+function Terminal({ run: runReq, n: runN }) {
   const { open } = useOS()
   const [lines, setLines] = useState([])
   const [ready, setReady] = useState(false)
@@ -167,6 +167,12 @@ function Terminal() {
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: 'nearest' })
   }, [lines])
+
+  // Commande lancée depuis la 3D (ex. la tasse « sudo coffee »).
+  useEffect(() => {
+    if (ready && runReq) run(runReq)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, runReq, runN])
 
   const commands = useMemo(
     () => ({
@@ -210,6 +216,15 @@ function Terminal() {
         /hire|recrute|embauche/i.test(arg || '')
           ? (open('contact'), [{ t: '[sudo] accès accordé. Excellente décision. 🚀', c: 'green' }])
           : [{ t: "youssef n'est pas dans le fichier sudoers. Cet incident sera signalé. 😉", c: 'red' }],
+      coffee: () => [
+        { t: '      ( (', c: 'mute' },
+        { t: '       ) )', c: 'mute' },
+        { t: '    ........', c: 'gold' },
+        { t: '    |      |]', c: 'gold' },
+        { t: '    \\      /', c: 'gold' },
+        { t: "     `----'", c: 'gold' },
+        { t: '[+] Café injecté. Productivité +42 %. Prêt pour le prochain CTF.', c: 'green' },
+      ],
       'rm': () => [{ t: 'rm: opération refusée — système durci.', c: 'red' }],
       exit: () => [{ t: 'Il n\'y a pas de sortie. Seulement plus de projets.', c: 'violet' }],
     }),

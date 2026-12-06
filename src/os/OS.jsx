@@ -96,6 +96,18 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
   const patch = (id, p) => setWins((ws) => ws.map((w) => (w.id === id ? { ...w, ...p } : w)))
   const topId = wins.filter((w) => !w.min).sort((a, b) => b.z - a.z)[0]?.id
 
+  // Lancement demandé depuis la 3D (clic sur un objet du bureau).
+  const launchReq = useUI((s) => s.launch)
+  useEffect(() => {
+    if (launchReq && booted) open(launchReq.app, launchReq.props)
+  }, [launchReq, booted, open])
+
+  // Allumage de l'écran (flash CRT) quand on entre dedans.
+  const [flash, setFlash] = useState(0)
+  useEffect(() => {
+    if (interactive && !full) setFlash((f) => f + 1)
+  }, [interactive, full])
+
   const ctx = useMemo(() => ({ open, close, focus, rootRef, full }), [open, full])
 
   return (
@@ -160,6 +172,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
             </nav>
           </>
         )}
+        {flash > 0 && <div key={flash} className="crt-flash" aria-hidden="true" />}
         {!interactive && <button className="os-catcher" aria-label="Entrer dans l'écran" onClick={onEnter} />}
       </div>
     </OSContext.Provider>

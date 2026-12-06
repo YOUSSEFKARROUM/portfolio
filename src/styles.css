@@ -337,3 +337,17 @@ button.widget:hover { transform: translateY(-2px); border-color: rgba(139, 132, 
 .os-narrow .d-fields > div { grid-template-columns: 1fr; gap: 2px; }
 .os-narrow .dossier { padding: 16px; }
 .os-narrow .graph-hud { left: 10px; right: 10px; top: auto; bottom: 10px; max-width: none; }
+
+/* ---------- Objets 3D cliquables ---------- */
+.obj-tip { pointer-events: none; }
+.obj-tip span { display: block; white-space: nowrap; font-family: var(--mono); font-size: 12px; color: #fff; padding: 5px 10px; border-radius: 8px;
+  background: rgba(10, 10, 28, 0.85); border: 1px solid rgba(139, 132, 255, 0.5); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); animation: winIn 0.2s ease-out; }
+
+/* ---------- Allumage de l'écran ---------- */
+.crt-flash { position: absolute; inset: 0; z-index: 998; pointer-events: none; background: #fff; transform-origin: center; animation: crt 0.7s ease-out forwards; mix-blend-mode: screen; }
+@keyframes crt {
+  0% { opacity: 1; transform: scaleY(0.004) scaleX(0.6); }
+  25% { opacity: 1; transform: scaleY(0.004) scaleX(1); }
+  45% { opacity: 0.7; transform: scaleY(1) scaleX(1); }
+  100% { opacity: 0; transform: scaleY(1) scaleX(1); }
+}

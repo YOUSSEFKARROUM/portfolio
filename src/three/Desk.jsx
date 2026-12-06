@@ -1,7 +1,7 @@
 import { ContactShadows, Html, MeshReflectorMaterial, RoundedBox, Sparkles, Text } from '@react-three/drei'
 import { RoundedBoxGeometry } from 'three-stdlib'
 import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import OS from '../os/OS'
 import { uiStore, useUI } from '../store'
@@ -21,6 +21,75 @@ const darker = new THREE.MeshStandardMaterial({ color: '#0d0c1f', roughness: 0.3
 const deskMat = new THREE.MeshPhysicalMaterial({ color: '#16142e', roughness: 0.55, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.35 })
 const gold = new THREE.MeshStandardMaterial({ color: '#E8C48A', roughness: 0.28, metalness: 1, emissive: '#7a5520', emissiveIntensity: 0.55 })
 const keyGeo = new RoundedBoxGeometry(0.078, 0.03, 0.078, 2, 0.012)
+
+
+// Ouvre une app de l'OS : zoom sur l'écran puis lancement.
+export const launch = (app, props) => uiStore.set({ view: 'screen', launch: { app, props, n: Date.now() } })
+
+// Objet du bureau cliquable : léger grossissement et étiquette au survol.
+function Clickable({ label, onClick, tipY = 0.4, position, children }) {
+  const [hover, setHover] = useState(false)
+  const g = useRef()
+  useFrame(() => {
+    if (!g.current) return
+    const k = hover ? 1.07 : 1
+    g.current.scale.lerp(new THREE.Vector3(k, k, k), 0.2)
+  })
+  return (
+    <group
+      position={position}
+      onClick={(e) => {
+        e.stopPropagation()
+        document.body.style.cursor = ''
+        onClick()
+      }}
+      onPointerOver={(e) => {
+        e.stopPropagation()
+        setHover(true)
+        document.body.style.cursor = 'pointer'
+      }}
+      onPointerOut={() => {
+        setHover(false)
+        document.body.style.cursor = ''
+      }}
+    >
+      <group ref={g}>{children}</group>
+      {hover && uiStore.get().view === 'desk' && (
+        <Html center position={[0, tipY, 0]} className="obj-tip" zIndexRange={[40, 30]}>
+          <span>{label}</span>
+        </Html>
+      )}
+    </group>
+  )
+}
+
+function Lamp() {
+  const on = useUI((s) => s.lampOn)
+  return (
+    <Clickable label={on ? 'Éteindre la lampe' : 'Allumer la lampe'} onClick={() => uiStore.set({ lampOn: !uiStore.get().lampOn })} position={[-1.95, 0.79, -0.5]} tipY={0.85}>
+      <mesh material={darker} position={[0, 0.015, 0]}>
+        <cylinderGeometry args={[0.12, 0.14, 0.03, 32]} />
+      </mesh>
+      <mesh material={dark} position={[0.06, 0.26, 0]} rotation-z={-0.25}>
+        <cylinderGeometry args={[0.012, 0.012, 0.5, 12]} />
+      </mesh>
+      <mesh material={dark} position={[0.25, 0.55, 0]} rotation-z={1.0}>
+        <cylinderGeometry args={[0.012, 0.012, 0.42, 12]} />
+      </mesh>
+      <group position={[0.42, 0.63, 0]} rotation-z={-0.5}>
+        <mesh material={darker}>
+          <coneGeometry args={[0.11, 0.16, 32, 1, true]} />
+        </mesh>
+        <mesh position={[0, -0.05, 0]}>
+          <sphereGeometry args={[0.035, 16, 16]} />
+          <meshBasicMaterial color={on ? '#ffe2b0' : '#2a2840'} toneMapped={!on} />
+        </mesh>
+        {on && <spotLight color="#ffd59a" intensity={7} distance={4} angle={0.9} penumbra={0.8} position={[0, -0.06, 0]} target-position={[0.4, -1.4, 0.4]} />}
+        {on && <pointLight color="#ffcf8a" intensity={2.5} distance={3} position={[0, -0.1, 0]} />}
+      </group>
+    </Clickable>
+  )
+}
 
 function Keyboard() {
   const ref = useRef()
@@ -104,7 +173,7 @@ function Monitor() {
 
 function Mug() {
   return (
-    <group position={[-1.55, 0.86, 0.35]}>
+    <group>
       <mesh material={dark}>
         <cylinderGeometry args={[0.09, 0.08, 0.2, 24, 1, true]} />
       </mesh>
@@ -125,7 +194,7 @@ function Hologram() {
     if (g.current) g.current.position.y = 1.32 + Math.sin(s.clock.elapsedTime * 1.2) * 0.03
   })
   return (
-    <group position={[1.75, 0, -0.05]}>
+    <group>
       <mesh material={darker} position={[0, 0.83, 0]}>
         <cylinderGeometry args={[0.2, 0.24, 0.06, 32]} />
       </mesh>
@@ -205,7 +274,7 @@ function Trophy() {
   const ref = useRef()
   useFrame((s) => ref.current && (ref.current.rotation.y = s.clock.elapsedTime * 0.4))
   return (
-    <group position={[-1.2, 0.79, -0.25]}>
+    <group>
       <mesh ref={ref} material={gold}>
         <latheGeometry args={[pts, 40]} />
       </mesh>
@@ -240,9 +309,16 @@ export default function Desk({ high = true }) {
       <mesh material={darker} position={[1.0, 0.8, 0.6]}>
         <capsuleGeometry args={[0.04, 0.06, 4, 12]} />
       </mesh>
-      <Mug />
-      <Trophy />
-      <Hologram />
+      <Clickable label="sudo coffee ☕" onClick={() => launch('terminal', { run: 'coffee', n: Date.now() })} position={[-1.55, 0.86, 0.35]} tipY={0.25}>
+        <Mug />
+      </Clickable>
+      <Clickable label="CSIA CTF'26 · voir le palmarès" onClick={() => launch('ctf')} position={[-1.2, 0.79, -0.25]} tipY={0.4}>
+        <Trophy />
+      </Clickable>
+      <Clickable label="Le noyau Atlas · à propos" onClick={() => launch('about')} position={[1.75, 0, -0.05]} tipY={1.75}>
+        <Hologram />
+      </Clickable>
+      <Lamp />
     </group>
   )
 }

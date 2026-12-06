@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 export const live = { mouse: { x: 0, y: 0 } }
 
 // view : 'desk' (vue d'ensemble) | 'screen' (zoom dans l'écran)
-let ui = { view: 'desk', lite: false, booted: false, ready: false }
+let ui = { view: 'desk', lite: false, booted: false, ready: false, lampOn: false, launch: null }
 const subs = new Set()
 export const uiStore = {
   get: () => ui,
