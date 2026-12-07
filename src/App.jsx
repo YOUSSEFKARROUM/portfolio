@@ -106,7 +106,7 @@ export default function App() {
         >
           {t('☰ vue simple', '☰ simple view')}
         </button>
-        <button className="ghost mono" onClick={() => setLang(lang === 'en' ? 'fr' : 'en')} aria-label={t('Switch to English', 'Passer en français')}>
+        <button className="ghost mono" onClick={() => setLang(lang === 'en' ? 'fr' : 'en')} aria-label={t('EN · Switch to English', 'FR · Passer en français')}>
           {lang === 'en' ? 'FR' : 'EN'}
         </button>
         </span>
