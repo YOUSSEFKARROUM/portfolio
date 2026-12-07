@@ -23,7 +23,7 @@ const BOOT = [
 let zTop = 10
 
 export const THEMES = [
-  { id: 'atlas', label: 'Violet Atlas', sw: ['#6c63ff', '#5be3a9'] },
+  { id: 'atlas', label: tx('Atelier (défaut)', 'Workshop (default)'), sw: ['#e2a64b', '#8db59b'] },
   { id: 'matrix', label: 'Matrix', sw: ['#1fbf5f', '#a6ff4d'] },
   { id: 'amber', label: tx('Ambre rétro', 'Retro amber'), sw: ['#ffb347', '#d98a1f'] },
 ]
@@ -232,8 +232,8 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
               <span className="aurora a3" />
               <svg viewBox="0 0 100 100" className="os-logo">
                 <g fill="none" strokeWidth="0.5">
-                  <rect x="30" y="30" width="40" height="40" stroke="#8B84FF" />
-                  <rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)" stroke="#5BE3A9" />
+                  <rect x="30" y="30" width="40" height="40" stroke="#A9A7D6" />
+                  <rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)" stroke="#8DB59B" />
                 </g>
               </svg>
             </div>
@@ -381,9 +381,9 @@ function Window({ w, active, onClose, onFocus, onPatch }) {
     <section className={`win win-in ${active ? 'active' : ''} ${w.max ? 'max' : ''}`} style={style} onPointerDown={onFocus} aria-label={app.title}>
       <header className="win-bar" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onDoubleClick={() => !narrow && onPatch({ max: !w.max })}>
         <span className="dots">
-          <button className="d" style={{ background: '#E8C48A' }} onClick={onClose} aria-label={tx('Fermer', 'Close')} />
-          <button className="d" style={{ background: '#6C63FF' }} onClick={() => onPatch({ min: true })} aria-label={tx('Réduire', 'Minimise')} />
-          {!narrow && <button className="d" style={{ background: '#5BE3A9' }} onClick={() => onPatch({ max: !w.max })} aria-label={tx('Agrandir', 'Maximise')} />}
+          <button className="d" style={{ background: '#D7735F' }} onClick={onClose} aria-label={tx('Fermer', 'Close')} />
+          <button className="d" style={{ background: '#8A857C' }} onClick={() => onPatch({ min: true })} aria-label={tx('Réduire', 'Minimise')} />
+          {!narrow && <button className="d" style={{ background: '#8DB59B' }} onClick={() => onPatch({ max: !w.max })} aria-label={tx('Agrandir', 'Maximise')} />}
         </span>
         <span className="win-title"><span className="win-ico" style={{ color: app.color }}>{ICONS[w.app]}</span>{app.title}</span>
         {narrow && (

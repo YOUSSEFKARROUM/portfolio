@@ -33,32 +33,32 @@ export default function Core({ position = [0, 0, 0], scale = 1, calm = false }) 
     <group position={position} scale={scale}>
       <group ref={group}>
         <lineSegments geometry={edges}>
-          <lineBasicMaterial color="#8B84FF" toneMapped={false} />
+          <lineBasicMaterial color="#A9A7D6" toneMapped={false} />
         </lineSegments>
         <lineSegments geometry={edges} rotation={[Math.PI / 4, Math.PI / 4, 0]}>
-          <lineBasicMaterial color="#6C63FF" toneMapped={false} transparent opacity={0.85} />
+          <lineBasicMaterial color="#A9A7D6" toneMapped={false} transparent opacity={0.85} />
         </lineSegments>
         <lineSegments geometry={edges} rotation={[0, 0, Math.PI / 4]} scale={0.72}>
-          <lineBasicMaterial color="#5BE3A9" toneMapped={false} transparent opacity={0.6} />
+          <lineBasicMaterial color="#8DB59B" toneMapped={false} transparent opacity={0.6} />
         </lineSegments>
         <mesh ref={inner}>
           <icosahedronGeometry args={[0.72, 0]} />
-          <meshStandardMaterial color="#1a1640" emissive="#6C63FF" emissiveIntensity={1.6} flatShading roughness={0.3} metalness={0.6} />
+          <meshStandardMaterial color="#1a1a1e" emissive="#A9A7D6" emissiveIntensity={0.8} flatShading roughness={0.3} metalness={0.6} />
         </mesh>
         <mesh scale={0.74}>
           <icosahedronGeometry args={[1, 1]} />
-          <meshBasicMaterial color="#5BE3A9" wireframe transparent opacity={0.35} toneMapped={false} />
+          <meshBasicMaterial color="#8DB59B" wireframe transparent opacity={0.35} toneMapped={false} />
         </mesh>
       </group>
       <mesh ref={ringA}>
         <torusGeometry args={[2.25, 0.012, 8, 128]} />
-        <meshBasicMaterial color="#5BE3A9" toneMapped={false} transparent opacity={0.7} />
+        <meshBasicMaterial color="#8DB59B" toneMapped={false} transparent opacity={0.7} />
       </mesh>
       <mesh ref={ringB}>
         <torusGeometry args={[2.6, 0.008, 8, 128, Math.PI * 1.4]} />
-        <meshBasicMaterial color="#E8C48A" toneMapped={false} transparent opacity={0.6} />
+        <meshBasicMaterial color="#E2A64B" toneMapped={false} transparent opacity={0.6} />
       </mesh>
-      <pointLight color="#6C63FF" intensity={30 * scale * scale} distance={14 * scale} />
+      <pointLight color="#A9A7D6" intensity={10 * scale * scale} distance={14 * scale} />
     </group>
   )
 }

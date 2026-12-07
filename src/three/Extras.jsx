@@ -5,12 +5,12 @@ import * as THREE from 'three'
 import { uiStore, useUI } from '../store'
 import { t as tx } from '../i18n'
 
-const shell = new THREE.MeshPhysicalMaterial({ color: '#1b1a36', roughness: 0.35, metalness: 0.3, clearcoat: 1 })
+const shell = new THREE.MeshPhysicalMaterial({ color: '#1d1e22', roughness: 0.35, metalness: 0.3, clearcoat: 1 })
 const glow = (c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false })
-const green = glow('#5BE3A9')
-const violet = glow('#8B84FF')
-const ink = glow('#0b0b1d')
-const paperMat = new THREE.MeshStandardMaterial({ color: '#f4f3ff', roughness: 0.8 })
+const green = glow('#8DB59B')
+const violet = glow('#A9A7D6')
+const ink = glow('#0d0d0f')
+const paperMat = new THREE.MeshStandardMaterial({ color: '#f1ede4', roughness: 0.8 })
 
 function useHover() {
   const [h, setH] = useState(false)
@@ -128,7 +128,7 @@ export function YakBot({ position }) {
       <mesh material={shell} position={[0, 0.1, 0]}>
         <cylinderGeometry args={[0.003, 0.003, 0.04]} />
       </mesh>
-      <pointLight color="#5BE3A9" intensity={0.6} distance={0.8} position={[0, 0, 0.2]} />
+      <pointLight color="#8DB59B" intensity={0.6} distance={0.8} position={[0, 0, 0.2]} />
       {view === 'desk' && ready && !cine && (
         <Html position={[0.12, 0.16, 0]} className="yak-bubble" zIndexRange={[20, 0]}>
           <div key={tip}>{hover ? tx('Clique pour me parler 💬', 'Click to talk to me 💬') : TIPS[tip % TIPS.length]}</div>

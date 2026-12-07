@@ -12,16 +12,16 @@ function buildIndex() {
   for (const id of DESKTOP_ORDER) items.push({ kind: 'App', label: APPS[id].label, sub: APPS[id].title || '', icon: ICONS[id], c: APPS[id].color, go: [id] })
   for (const p of projects)
     items.push({ kind: 'Projet', label: p.title.split(' — ')[0], sub: p.short || p.meta || '', extra: [...(p.stack || []), ...(p.tags || [])].join(' '), glyph: '▦', c: wings[p.wing]?.color, go: ['projects', { select: p.id }] })
-  for (const r of ctf) items.push({ kind: 'CTF', label: r.event, sub: `${r.rank} · ${r.year}`, extra: r.detail, glyph: '⚑', c: '#5BE3A9', go: ['ctf'] })
+  for (const r of ctf) items.push({ kind: 'CTF', label: r.event, sub: `${r.rank} · ${r.year}`, extra: r.detail, glyph: '⚑', c: '#8DB59B', go: ['ctf'] })
   for (const g of timeline)
-    for (const it of g.items || []) items.push({ kind: 'Parcours', label: it.title, sub: it.date, extra: it.text, glyph: '↝', c: '#E8C48A', go: ['path'] })
+    for (const it of g.items || []) items.push({ kind: 'Parcours', label: it.title, sub: it.date, extra: it.text, glyph: '↝', c: '#E2A64B', go: ['path'] })
   for (const g of skills) for (const w of g.words || []) items.push({ kind: 'Talent', label: w, sub: g.group, glyph: '⬡', c: g.color, go: ['skills', { focus: w }] })
   for (const [cmd, sub] of [
     ['whoami', tx('qui est Youssef ?', 'who is Youssef?')],
     ['coffee', tx('une pause café', 'a coffee break')],
     ['sudo hire youssef', tx('la commande la plus utile', 'the most useful command')],
   ])
-    items.push({ kind: 'Commande', label: `$ ${cmd}`, sub, glyph: '>_', c: '#5BE3A9', go: ['terminal', { run: cmd }] })
+    items.push({ kind: 'Commande', label: `$ ${cmd}`, sub, glyph: '>_', c: '#8DB59B', go: ['terminal', { run: cmd }] })
   return items.map((it) => ({ ...it, hay: norm(`${it.label} ${it.sub} ${it.extra || ''} ${it.kind}`) }))
 }
 

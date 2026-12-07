@@ -89,7 +89,7 @@ function useCityTexture(phase, h, m) {
     g.fillStyle = night ? 'rgba(91,227,169,0.9)' : 'rgba(255,255,255,0.35)'
     if (night) {
       g.save()
-      g.shadowColor = '#5be3a9'
+      g.shadowColor = '#8DB59B'
       g.shadowBlur = 18
       g.fillRect(mx - 1, base - 212, 2, 16) // laser vert vers La Mecque, clin d'œil
       g.restore()
@@ -128,16 +128,16 @@ export function CityWindow() {
       ].map(([x, y, sw, sh], i) => (
         <mesh key={i} position={[x, y, 0.01]}>
           <boxGeometry args={[sw, sh, 0.03]} />
-          <meshStandardMaterial color="#14132a" roughness={0.6} />
+          <meshStandardMaterial color="#18191c" roughness={0.6} />
         </mesh>
       ))}
       {[-1, 1].map((s) => (
         <mesh key={s} position={[(s * (w + 0.04)) / 2, 0, 0.01]}>
           <boxGeometry args={[0.04, hh + 0.08, 0.03]} />
-          <meshStandardMaterial color="#14132a" roughness={0.6} />
+          <meshStandardMaterial color="#18191c" roughness={0.6} />
         </mesh>
       ))}
-      <pointLight color={phase === 'jour' ? '#bcd8ff' : phase === 'nuit' ? '#6f7cff' : '#ff9a6b'} intensity={phase === 'jour' ? 4 : 2} distance={3.5} position={[0, 0, 0.5]} />
+      <pointLight color={phase === 'jour' ? '#bcd8ff' : phase === 'nuit' ? '#8f95b0' : '#ff9a6b'} intensity={phase === 'jour' ? 4 : 2} distance={3.5} position={[0, 0, 0.5]} />
       <Text font={MONO} fontSize={0.04} color="#ffffff" fillOpacity={0.75} position={[-w / 2 + 0.04, -hh / 2 + 0.04, 0.03]} anchorX="left" anchorY="bottom">
         {`Casablanca · ${label} · ${tx(phase, PHASE_EN[phase])}`}
       </Text>

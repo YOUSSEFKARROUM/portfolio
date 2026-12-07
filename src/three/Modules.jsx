@@ -24,10 +24,10 @@ export default function Modules() {
         <group key={m.tag} ref={(el) => (items.current[i] = el)}>
           <mesh>
             <octahedronGeometry args={[0.32, 0]} />
-            <meshStandardMaterial color="#0f0d26" emissive={m.color} emissiveIntensity={1.4} flatShading />
+            <meshStandardMaterial color="#121316" emissive={m.color} emissiveIntensity={1.4} flatShading />
           </mesh>
           <Billboard position={[0, 0.62, 0]}>
-            <Text font={MONO_BOLD} fontSize={0.24} color={m.color} anchorX="center" anchorY="middle" outlineWidth={0.004} outlineColor="#0E0E22">
+            <Text font={MONO_BOLD} fontSize={0.24} color={m.color} anchorX="center" anchorY="middle" outlineWidth={0.004} outlineColor="#111214">
               [{m.tag}]
             </Text>
           </Billboard>

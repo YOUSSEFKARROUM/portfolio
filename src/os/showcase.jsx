@@ -195,7 +195,7 @@ export function SkillTree({ focus, n }) {
           ))}
         </svg>
         )}
-        <div className="tree-panel" style={{ '--c': curGroup?.color || '#8B84FF' }}>
+        <div className="tree-panel" style={{ '--c': curGroup?.color || '#A9A7D6' }}>
           {!sel && (
             <>
               <span className="mono small">{tx('TALENTS DÉBLOQUÉS', 'TALENTS UNLOCKED')} · {skills.reduce((n, g) => n + (g.words?.length || 0), 0)}</span>
