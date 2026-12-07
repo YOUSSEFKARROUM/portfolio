@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ctf, languages, projects, skills, timeline, wings } from '../data/content'
+import { ctf, languages, projects, skills, timeline, wings } from '../data'
 import { useOS } from './OS'
+import { t as tx } from '../i18n'
 
 const reduce = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -37,22 +38,22 @@ export function Scoreboard() {
       <header className="score-head">
         <div>
           <div className="mono small mute">$ ./scoreboard --player youssef</div>
-          <h2>Palmarès CTF &amp; compétitions</h2>
+          <h2>{tx('Palmarès CTF & compétitions', 'CTF & competition results')}</h2>
         </div>
         <div className="flag-count">
           <span className="big mono">{n}</span>
-          <span className="small mute">distinctions &amp; classements</span>
+          <span className="small mute">{tx('distinctions & classements', 'awards & rankings')}</span>
         </div>
       </header>
 
       {NASA && (
-        <section className="nasa-feature" aria-label="Distinction NASA">
+        <section className="nasa-feature" aria-label={tx('Distinction NASA', 'NASA award')}>
           <div className="nasa-orbit" aria-hidden="true">
             <span className="planet" />
             <span className="sat" />
           </div>
           <div className="nasa-txt">
-            <span className="mono small">MISSION SPÉCIALE · {NASA.year}</span>
+            <span className="mono small">{tx('MISSION SPÉCIALE', 'SPECIAL MISSION')} · {NASA.year}</span>
             <strong>{NASA.event}</strong>
             <span className="nasa-rank mono">★ {NASA.rank}</span>
             {NASA.detail && <span className="small">{NASA.detail}</span>}
@@ -142,7 +143,7 @@ export function SkillTree({ focus, n }) {
       <div className="tree-wrap">
         {narrow ? (
           <div className="tree-mobile">
-            <div className="tm-root mono">◉ YK · {skills.reduce((n, g) => n + (g.words?.length || 0), 0)} talents</div>
+            <div className="tm-root mono">◉ YK · {skills.reduce((n, g) => n + (g.words?.length || 0), 0)} {tx('talents', 'talents')}</div>
             {tree.groups.map((g) => (
               <section key={g.group} className="tm-branch" style={{ '--c': g.color }}>
                 <button className={`tm-group ${sel?.gi === g.gi && sel.kind === 'g' ? 'sel' : ''}`} onClick={() => setSel({ kind: 'g', gi: g.gi })}>{g.group}</button>
@@ -155,7 +156,7 @@ export function SkillTree({ focus, n }) {
             ))}
           </div>
         ) : (
-        <svg viewBox={`0 0 ${TW} ${TH}`} className="tree-svg" role="img" aria-label="Arbre de compétences">
+        <svg viewBox={`0 0 ${TW} ${TH}`} className="tree-svg" role="img" aria-label={tx('Arbre de compétences', 'Skill tree')}>
           {tree.groups.map((g) => (
             <g key={g.group} style={{ '--c': g.color }}>
               <path className="edge main" d={`M${tree.root.x},${tree.root.y} C${tree.root.x},${(tree.root.y + g.y) / 2} ${g.x},${(tree.root.y + g.y) / 2} ${g.x},${g.y}`} />
@@ -197,9 +198,9 @@ export function SkillTree({ focus, n }) {
         <div className="tree-panel" style={{ '--c': curGroup?.color || '#8B84FF' }}>
           {!sel && (
             <>
-              <span className="mono small">TALENTS DÉBLOQUÉS · {skills.reduce((n, g) => n + (g.words?.length || 0), 0)}</span>
-              <p className="small">Clique une branche pour le détail, ou un talent ⬡ pour voir les projets qui l'utilisent.</p>
-              <p className="small mute">◆ Langues : {languages}</p>
+              <span className="mono small">{tx('TALENTS DÉBLOQUÉS', 'TALENTS UNLOCKED')} · {skills.reduce((n, g) => n + (g.words?.length || 0), 0)}</span>
+              <p className="small">{tx("Clique une branche pour le détail, ou un talent ⬡ pour voir les projets qui l'utilisent.", 'Click a branch for details, or a talent ⬡ to see the projects that use it.')}</p>
+              <p className="small mute">◆ {tx('Langues', 'Languages')} : {languages}</p>
             </>
           )}
           {sel?.kind === 'g' && (
@@ -217,7 +218,7 @@ export function SkillTree({ focus, n }) {
               <span className="mono small">TALENT · {sel.word}</span>
               {related.length ? (
                 <>
-                  <p className="small mute">Utilisé dans {related.length} projet{related.length > 1 ? 's' : ''} :</p>
+                  <p className="small mute">{tx('Utilisé dans', 'Used in')} {related.length} {tx('projet', 'project')}{related.length > 1 ? 's' : ''} :</p>
                   {related.map((p) => (
                     <button key={p.id} className="hud-link" style={{ '--c': wings[p.wing]?.color }} onClick={() => open('projects', { select: p.id, n: Date.now() })}>
                       ● {p.title.split(' — ')[0]}
@@ -225,7 +226,7 @@ export function SkillTree({ focus, n }) {
                   ))}
                 </>
               ) : (
-                <p className="small mute">Maîtrisé en formation, en CTF et en projets personnels.</p>
+                <p className="small mute">{tx('Maîtrisé en formation, en CTF et en projets personnels.', 'Learned through coursework, CTFs and personal projects.')}</p>
               )}
             </>
           )}
@@ -237,9 +238,9 @@ export function SkillTree({ focus, n }) {
 
 /* ================= Parcours : journal de quêtes ================= */
 const CHAPTERS = [
-  { match: /exp/i, label: 'Quêtes principales', icon: '⚔' },
-  { match: /activ|engag/i, label: 'Quêtes secondaires', icon: '✦' },
-  { match: /form/i, label: 'Entraînement', icon: '◈' },
+  { match: /exp/i, label: tx('Quêtes principales', 'Main quests'), icon: '⚔' },
+  { match: /activ|engag/i, label: tx('Quêtes secondaires', 'Side quests'), icon: '✦' },
+  { match: /form|educ/i, label: tx('Entraînement', 'Training'), icon: '◈' },
   { match: /certif/i, label: 'Certifications', icon: '◇' },
 ]
 const ALL_WORDS = skills.flatMap((g) => (g.words || []).map((w) => ({ w, c: g.color })))
@@ -281,22 +282,22 @@ export function QuestLog() {
       <header className="q-head">
         <div>
           <div className="mono small mute">$ cat ~/journal.log</div>
-          <h2>Journal de quêtes</h2>
+          <h2>{tx('Journal de quêtes', 'Quest log')}</h2>
         </div>
         <div className="xp">
-          <div className="mono small">NIV. {20 + done} · {xp} XP</div>
+          <div className="mono small">{tx('NIV.', 'LVL')} {20 + done} · {xp} XP</div>
           <div className="xpbar"><span style={{ width: `${Math.round((done / quests.length) * 100)}%` }} /></div>
-          <div className="small mute">{done} terminées · {quests.length - done} en cours</div>
+          <div className="small mute">{done} {tx('terminées', 'done')} · {quests.length - done} {tx('en cours', 'in progress')}</div>
         </div>
       </header>
       <div className="q-body">
-        <nav className="q-list" aria-label="Quêtes">
+        <nav className="q-list" aria-label={tx('Quêtes', 'Quests')}>
           {CHAPTERS.concat([{ label: null }]).map((ch) => {
             const list = ch.label ? quests.filter((x) => x.chapter.label === ch.label) : quests.filter((x) => !CHAPTERS.some((c) => c.label === x.chapter.label))
             if (!list.length) return null
             return (
               <section key={ch.label || 'autres'}>
-                <h3 className="mono">{ch.icon || '◆'} {ch.label || 'Autres'}</h3>
+                <h3 className="mono">{ch.icon || '◆'} {ch.label || tx('Autres', 'Other')}</h3>
                 {list.map((x) => (
                   <button key={x.id} className={`q-item ${x.id === q.id ? 'on' : ''}`} onClick={() => pick(x.id)}>
                     <span className={`st ${x.active ? 'live' : ''}`}>{x.active ? '●' : '✓'}</span>
@@ -309,13 +310,13 @@ export function QuestLog() {
         </nav>
         {q && (
           <article key={q.id} ref={detailRef} className="q-detail">
-            <span className={`q-status mono small ${q.active ? 'live' : ''}`}>{q.active ? '● QUÊTE EN COURS' : '✓ QUÊTE TERMINÉE'}</span>
+            <span className={`q-status mono small ${q.active ? 'live' : ''}`}>{q.active ? tx('● QUÊTE EN COURS', '● QUEST IN PROGRESS') : tx('✓ QUÊTE TERMINÉE', '✓ QUEST COMPLETE')}</span>
             <h3 className="q-title">{who}</h3>
             {org && <div className="q-org">{org}</div>}
             {q.date && <div className="mono small q-date">{q.chapter.label === 'Certifications' ? '◇' : '⏱'} {q.date}</div>}
             {q.text && <p>{q.text}</p>}
             <div className="q-rewards">
-              <span className="mono small mute">RÉCOMPENSES</span>
+              <span className="mono small mute">{tx('RÉCOMPENSES', 'REWARDS')}</span>
               <div className="chips">
                 <span className="chip xpchip">+{q.active ? 120 : 250} XP</span>
                 {q.rewards.map(({ w, c }) => (

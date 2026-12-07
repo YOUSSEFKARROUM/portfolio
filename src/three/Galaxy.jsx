@@ -2,9 +2,10 @@ import { useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Billboard, Text } from '@react-three/drei'
 import * as THREE from 'three'
-import { projects, wings } from '../data/content'
+import { projects, wings } from '../data'
 import { uiStore, useUI } from '../store'
 import { DISPLAY, MONO } from './fonts'
+import { t as tx } from '../i18n'
 
 // Les projets phares jaillissent en hologrammes autour du noyau Atlas
 // quand on clique dessus (vue « galaxy »).
@@ -66,7 +67,7 @@ function Card({ p, i, n, onPick }) {
             {title}
           </Text>
           <Text font={MONO} fontSize={0.022} color="#c7c7e0" position={[-0.22, -0.11, 0.002]} anchorX="left" anchorY="middle" maxWidth={0.44}>
-            {hover ? 'ouvrir le dossier →' : (p.tags || []).slice(0, 3).join(' · ')}
+            {hover ? tx('ouvrir le dossier →', 'open the file →') : (p.tags || []).slice(0, 3).join(' · ')}
           </Text>
         </group>
       </Billboard>
@@ -93,7 +94,7 @@ export default function Galaxy() {
       {view === 'galaxy' && (
         <Billboard position={[0, 0.62, 0]}>
           <Text font={MONO} fontSize={0.04} color="#5BE3A9" anchorX="center">
-            {`${list.length} projets phares · clique un hologramme`}
+            {tx(`${list.length} projets phares · clique un hologramme`, `${list.length} flagship projects · click a hologram`)}
             <meshBasicMaterial color="#5BE3A9" toneMapped={false} />
           </Text>
         </Billboard>

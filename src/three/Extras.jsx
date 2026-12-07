@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { Html, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
 import { uiStore, useUI } from '../store'
+import { t as tx } from '../i18n'
 
 const shell = new THREE.MeshPhysicalMaterial({ color: '#1b1a36', roughness: 0.35, metalness: 0.3, clearcoat: 1 })
 const glow = (c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false })
@@ -64,7 +65,7 @@ export function Printer({ position }) {
       </mesh>
       {hover && view === 'desk' && (
         <Html position={[0, 0.3, 0]} center className="obj-tip" zIndexRange={[20, 0]}>
-          <span>{printing ? 'Impression…' : 'Imprimer mon CV 🖨'}</span>
+          <span>{printing ? tx('Impression…', 'Printing…') : tx('Imprimer mon CV 🖨', 'Print my résumé 🖨')}</span>
         </Html>
       )}
     </group>
@@ -72,11 +73,12 @@ export function Printer({ position }) {
 }
 
 const TIPS = [
-  'Psst… 3 flags YK{…} sont cachés dans ce site.',
-  'Clique le noyau Atlas : les projets sortent en hologrammes.',
-  'Pressé ? Lance la visite recruteur de 30 s.',
-  "L'imprimante sort mon CV en PDF.",
-  'Indice : ↑↑↓↓←→←→ B A',
+  tx('Psst… 3 flags YK{…} sont cachés dans ce site.', 'Psst… 3 YK{…} flags are hidden in this site.'),
+  tx('Clique le noyau Atlas : les projets sortent en hologrammes.', 'Click the Atlas core: projects pop out as holograms.'),
+  tx('Pressé ? Lance la visite recruteur de 30 s.', 'In a hurry? Take the 30 s recruiter tour.'),
+  tx("L'imprimante sort mon CV en PDF.", 'The printer prints my résumé as a PDF.'),
+  tx('Indice : ↑↑↓↓←→←→ B A', 'Hint: ↑↑↓↓←→←→ B A'),
+  tx('Tape `snake` dans le terminal pour une partie.', 'Type `snake` in the terminal for a game.'),
 ]
 
 // YAK-bot incarné : petit robot flottant qui donne des astuces.
@@ -129,7 +131,7 @@ export function YakBot({ position }) {
       <pointLight color="#5BE3A9" intensity={0.6} distance={0.8} position={[0, 0, 0.2]} />
       {view === 'desk' && ready && !cine && (
         <Html position={[0.12, 0.16, 0]} className="yak-bubble" zIndexRange={[20, 0]}>
-          <div key={tip}>{hover ? 'Clique pour me parler 💬' : TIPS[tip % TIPS.length]}</div>
+          <div key={tip}>{hover ? tx('Clique pour me parler 💬', 'Click to talk to me 💬') : TIPS[tip % TIPS.length]}</div>
         </Html>
       )}
     </group>

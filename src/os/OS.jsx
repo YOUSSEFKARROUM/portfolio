@@ -5,8 +5,9 @@ import { sfx, sound } from './sound'
 import { SESSION_JWT } from './breach'
 import { MatrixRain, Panic, useKonami } from './eggs'
 import { Tour } from './tour'
-import { ctf, profile, projects } from '../data/content'
+import { ctf, profile, projects } from '../data'
 import { storage, uiStore, useUI } from '../store'
+import { lang, setLang, t as tx } from '../i18n'
 
 const OSContext = createContext(null)
 export const useOS = () => useContext(OSContext)
@@ -14,9 +15,9 @@ export const useOS = () => useContext(OSContext)
 const BOOT = [
   'ATLAS BIOS v2.6 — YK Systems',
   'CPU : hybrid core [AI × SEC] ......... OK',
-  `Mémoire : ${projects.length} projets, ${ctf.length} distinctions .. OK`,
-  'Montage /home/youssef ................ OK',
-  'Démarrage d\'AtlasOS…',
+  tx(`Mémoire : ${projects.length} projets, ${ctf.length} distinctions .. OK`, `Memory: ${projects.length} projects, ${ctf.length} awards ...... OK`),
+  tx('Montage /home/youssef ................ OK', 'Mounting /home/youssef ............... OK'),
+  tx('Démarrage d\'AtlasOS…', 'Starting AtlasOS…'),
 ]
 
 let zTop = 10
@@ -24,7 +25,7 @@ let zTop = 10
 export const THEMES = [
   { id: 'atlas', label: 'Violet Atlas', sw: ['#6c63ff', '#5be3a9'] },
   { id: 'matrix', label: 'Matrix', sw: ['#1fbf5f', '#a6ff4d'] },
-  { id: 'amber', label: 'Ambre rétro', sw: ['#ffb347', '#d98a1f'] },
+  { id: 'amber', label: tx('Ambre rétro', 'Retro amber'), sw: ['#ffb347', '#d98a1f'] },
 ]
 
 // AtlasOS : le « vrai OS » affiché dans l'écran 3D (mode embedded)
@@ -35,7 +36,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
   const [boot, setBoot] = useState(0)
   const [wins, setWins] = useState([])
   const [clock, setClock] = useState('')
-  const today = new Date().toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })
+  const today = new Date().toLocaleDateString(tx('fr-FR', 'en-GB'), { weekday: 'short', day: 'numeric', month: 'short' })
   const narrow = full && typeof window !== 'undefined' && window.innerWidth < 760
 
   // Séquence de démarrage, puis ouverture des fenêtres d'accueil.
@@ -51,7 +52,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
 
   useEffect(() => {
     const tick = () =>
-      setClock(new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }))
+      setClock(new Date().toLocaleTimeString(tx('fr-FR', 'en-GB'), { hour: '2-digit', minute: '2-digit' }))
     tick()
     const id = setInterval(tick, 15000)
     return () => clearInterval(id)
@@ -237,21 +238,21 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
               </svg>
             </div>
             <header className="os-menubar">
-              <button className="brand" onClick={() => setWins((ws) => ws.map((w) => ({ ...w, min: true })))} title="Afficher le bureau">
+              <button className="brand" onClick={() => setWins((ws) => ws.map((w) => ({ ...w, min: true })))} title={tx('Afficher le bureau', 'Show desktop')}>
                 <span className="mark">◆</span> AtlasOS
               </button>
-              <span className="active-app">{topId ? APPS[wins.find((w) => w.id === topId).app].label : 'Bureau'}</span>
+              <span className="active-app">{topId ? APPS[wins.find((w) => w.id === topId).app].label : tx('Bureau', 'Desktop')}</span>
               <span className="spacer" />
-              <button className="status spot-btn tour-mb" onClick={() => setTour(true)} title="Visite recruteur 30 s">
-                ⚡{!narrow && <span>Visite 30 s</span>}
+              <button className="status spot-btn tour-mb" onClick={() => setTour(true)} title={tx('Visite recruteur 30 s', '30 s recruiter tour')}>
+                ⚡{!narrow && <span>{tx('Visite 30 s', '30 s tour')}</span>}
               </button>
               <div className="theme-wrap">
-                <button className="status spot-btn" onClick={() => setThemeMenu((v) => !v)} title="Thème" aria-label="Changer de thème" aria-expanded={themeMenu}>
+                <button className="status spot-btn" onClick={() => setThemeMenu((v) => !v)} title={tx('Thème', 'Theme')} aria-label={tx('Changer de thème', 'Change theme')} aria-expanded={themeMenu}>
                   <span className="swatch" />
                 </button>
                 {themeMenu && (
                   <div className="theme-pop" role="menu">
-                    <span className="mono small mute">THÈME</span>
+                    <span className="mono small mute">{tx('THÈME', 'THEME')}</span>
                     {THEMES.map((t) => (
                       <button key={t.id} role="menuitemradio" aria-checked={theme === t.id} className={theme === t.id ? 'on' : ''} onClick={() => pickTheme(t.id)}>
                         <span className="sw" style={{ background: `linear-gradient(135deg, ${t.sw[0]} 50%, ${t.sw[1]} 50%)` }} />
@@ -261,42 +262,45 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
                   </div>
                 )}
               </div>
-              <button className="status spot-btn" onClick={() => sound.set(!soundOn)} title={soundOn ? 'Couper les sons' : 'Activer les sons'} aria-label={soundOn ? 'Couper les sons' : 'Activer les sons'} aria-pressed={soundOn}>
+              <button className="status spot-btn" onClick={() => sound.set(!soundOn)} title={soundOn ? tx('Couper les sons', 'Mute sounds') : tx('Activer les sons', 'Turn sounds on')} aria-label={soundOn ? tx('Couper les sons', 'Mute sounds') : tx('Activer les sons', 'Turn sounds on')} aria-pressed={soundOn}>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
                   {soundOn ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="m16 9.5 5 5M21 9.5l-5 5" />}
                 </svg>
               </button>
-              <button className="status spot-btn" onClick={() => setSpot(true)} title="Rechercher (Ctrl K)" aria-label="Rechercher">
+              <button className="status spot-btn" onClick={() => setSpot(true)} title={tx('Rechercher (Ctrl K)', 'Search (Ctrl K)')} aria-label={tx('Rechercher', 'Search')}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
                 {!narrow && <kbd>Ctrl K</kbd>}
               </button>
               <div className="theme-wrap">
-                <button className="status spot-btn sec-btn" onClick={() => setSecMenu((v) => !v)} title="Systèmes durcis" aria-expanded={secMenu}>
+                <button className="status spot-btn sec-btn" onClick={() => setSecMenu((v) => !v)} title={tx('Systèmes durcis', 'Hardened systems')} aria-expanded={secMenu}>
                   <span className="led" /> SEC
                 </button>
                 {secMenu && (
-                  <div className="theme-pop sec-pop" role="dialog" aria-label="État de sécurité">
-                    <span className="mono small mute">ÉTAT DE SÉCURITÉ</span>
-                    <div className="sec-row"><span>CSP stricte</span><span className="g">active</span></div>
-                    <div className="sec-row"><span>Scripts tiers</span><span className="g">0</span></div>
-                    <div className="sec-row"><span>Cookies</span><span className="g">aucun</span></div>
-                    <span className="mono small mute">JETON DE SESSION (invité)</span>
+                  <div className="theme-pop sec-pop" role="dialog" aria-label={tx('État de sécurité', 'Security status')}>
+                    <span className="mono small mute">{tx('ÉTAT DE SÉCURITÉ', 'SECURITY STATUS')}</span>
+                    <div className="sec-row"><span>{tx('CSP stricte', 'Strict CSP')}</span><span className="g">{tx('active', 'on')}</span></div>
+                    <div className="sec-row"><span>{tx('Scripts tiers', 'Third-party scripts')}</span><span className="g">0</span></div>
+                    <div className="sec-row"><span>Cookies</span><span className="g">{tx('aucun', 'none')}</span></div>
+                    <span className="mono small mute">{tx('JETON DE SESSION (invité)', 'SESSION TOKEN (guest)')}</span>
                     <code className="sec-jwt" onClick={(e) => window.getSelection()?.selectAllChildren(e.currentTarget)}>{SESSION_JWT}</code>
-                    <button onClick={() => (setSecMenu(false), open('breach'))}>⛨ Pirater ce portfolio</button>
+                    <button onClick={() => (setSecMenu(false), open('breach'))}>{tx('⛨ Pirater ce portfolio', '⛨ Hack this portfolio')}</button>
                   </div>
                 )}
               </div>
-              <span className="status">{today}</span>
+              <button className="status spot-btn lang-btn mono" onClick={() => setLang(lang === 'en' ? 'fr' : 'en')} title={tx('Switch to English', 'Passer en français')} aria-label={tx('Switch to English', 'Passer en français')}>
+                {lang === 'en' ? 'FR' : 'EN'}
+              </button>
+              {!narrow && <span className="status">{today}</span>}
               <span className="status strong">{clock}</span>
               {!full && (
-                <button className="exit" onClick={() => uiStore.set({ view: 'desk' })} title="Revenir au bureau 3D (Échap)">
-                  ⤺ bureau 3D
+                <button className="exit" onClick={() => uiStore.set({ view: 'desk' })} title={tx('Revenir au bureau 3D (Échap)', 'Back to the 3D desk (Esc)')}>
+                  {tx('⤺ bureau 3D', '⤺ 3D desk')}
                 </button>
               )}
               {full && !uiStore.get().forcedLite && (
                 <button className="exit" onClick={() => { storage.remove('yk-lite'); uiStore.set({ lite: false }) }}>
-                  ◇ vue 3D
+                  {tx('◇ vue 3D', '◇ 3D view')}
                 </button>
               )}
             </header>
@@ -320,13 +324,13 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
                 <span className="toast-ic">{ICONS.yakbot}</span>
                 <div className="toast-body">
                   <strong>YAK-bot</strong>
-                  <span className="small">Salut ! Je suis l'assistant IA de Youssef. Pressé ? Lance la visite guidée de 30 s, ou pose-moi une question.</span>
+                  <span className="small">{tx("Salut ! Je suis l'assistant IA de Youssef. Pressé ? Lance la visite guidée de 30 s, ou pose-moi une question.", "Hi! I'm Youssef's AI assistant. In a hurry? Take the 30 s guided tour, or ask me anything.")}</span>
                   <div className="toast-act">
-                    <button className="btn" onClick={() => (dismissToast(), setTour(true))}>⚡ Visite 30 s</button>
-                    <button className="btn ghost" onClick={() => (dismissToast(), open('yakbot'))}>Discuter</button>
+                    <button className="btn" onClick={() => (dismissToast(), setTour(true))}>{tx('⚡ Visite 30 s', '⚡ 30 s tour')}</button>
+                    <button className="btn ghost" onClick={() => (dismissToast(), open('yakbot'))}>{tx('Discuter', 'Chat')}</button>
                   </div>
                 </div>
-                <button className="toast-x" aria-label="Fermer" onClick={dismissToast}>×</button>
+                <button className="toast-x" aria-label={tx('Fermer', 'Close')} onClick={dismissToast}>×</button>
               </div>
             )}
             {spot && <Spotlight open={open} onClose={() => setSpot(false)} />}
@@ -336,7 +340,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
         {matrix && <MatrixRain onDone={endMatrix} />}
         {panic && <Panic onDone={endPanic} />}
         {flash > 0 && <div key={flash} className="crt-flash" aria-hidden="true" />}
-        {!interactive && <button className="os-catcher" aria-label="Entrer dans l'écran" onClick={onEnter} />}
+        {!interactive && <button className="os-catcher" aria-label={tx("Entrer dans l'écran", 'Enter the screen')} onClick={onEnter} />}
       </div>
     </OSContext.Provider>
   )
@@ -377,13 +381,13 @@ function Window({ w, active, onClose, onFocus, onPatch }) {
     <section className={`win win-in ${active ? 'active' : ''} ${w.max ? 'max' : ''}`} style={style} onPointerDown={onFocus} aria-label={app.title}>
       <header className="win-bar" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onDoubleClick={() => !narrow && onPatch({ max: !w.max })}>
         <span className="dots">
-          <button className="d" style={{ background: '#E8C48A' }} onClick={onClose} aria-label="Fermer" />
-          <button className="d" style={{ background: '#6C63FF' }} onClick={() => onPatch({ min: true })} aria-label="Réduire" />
-          {!narrow && <button className="d" style={{ background: '#5BE3A9' }} onClick={() => onPatch({ max: !w.max })} aria-label="Agrandir" />}
+          <button className="d" style={{ background: '#E8C48A' }} onClick={onClose} aria-label={tx('Fermer', 'Close')} />
+          <button className="d" style={{ background: '#6C63FF' }} onClick={() => onPatch({ min: true })} aria-label={tx('Réduire', 'Minimise')} />
+          {!narrow && <button className="d" style={{ background: '#5BE3A9' }} onClick={() => onPatch({ max: !w.max })} aria-label={tx('Agrandir', 'Maximise')} />}
         </span>
         <span className="win-title"><span className="win-ico" style={{ color: app.color }}>{ICONS[w.app]}</span>{app.title}</span>
         {narrow && (
-          <button className="win-x" onClick={onClose} aria-label="Fermer">×</button>
+          <button className="win-x" onClick={onClose} aria-label={tx('Fermer', 'Close')}>×</button>
         )}
       </header>
       <div className="win-body">
@@ -401,8 +405,8 @@ function Widgets({ clock, open }) {
         <img src={`${import.meta.env.BASE_URL}${profile.photo}`} alt="" width="64" height="64" />
         <span>
           <strong>{profile.name}</strong>
-          <span className="small mute">IA × Cybersécurité · ENSA Béni Mellal</span>
-          <span className="avail"><span className="led" /> {profile.availability ? profile.availability.split(' · ')[0] : 'Ouvert aux opportunités'}</span>
+          <span className="small mute">{tx('IA × Cybersécurité · ENSA Béni Mellal', 'AI × Cybersecurity · ENSA Béni Mellal')}</span>
+          <span className="avail"><span className="led" /> {profile.availability ? profile.availability.split(' · ')[0] : tx('Ouvert aux opportunités', 'Open to opportunities')}</span>
         </span>
       </button>
       <div className="widget clock">
@@ -417,7 +421,7 @@ function Widgets({ clock, open }) {
             <span className="ev">{c.event}</span>
           </span>
         ))}
-        <span className="small mute">{ctf.length} distinctions →</span>
+        <span className="small mute">{ctf.length} {tx('distinctions', 'awards')} →</span>
       </button>
     </aside>
   )

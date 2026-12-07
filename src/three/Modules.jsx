@@ -1,7 +1,7 @@
 import { Billboard, Text } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useRef } from 'react'
-import { about } from '../data/content'
+import { about } from '../data'
 import { MONO_BOLD } from './fonts'
 
 // Les trois modules [AI] [SEC] [SYS] qui orbitent autour du noyau.

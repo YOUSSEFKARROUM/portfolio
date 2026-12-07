@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { sfx } from './sound'
+import { t as tx } from '../i18n'
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
 
@@ -56,7 +57,7 @@ export function MatrixRain({ onDone, ms = 9000 }) {
   return (
     <div className="egg-matrix" onClick={onDone} role="presentation">
       <canvas ref={ref} />
-      <div className="egg-msg mono">Wake up, recruteur… The Matrix has you.<br />Follow the white rabbit : tape `hack`.</div>
+      <div className="egg-msg mono">{tx('Wake up, recruteur… The Matrix has you.', 'Wake up, recruiter… The Matrix has you.')}<br />{tx('Follow the white rabbit : tape `hack`.', 'Follow the white rabbit: type `hack`.')}</div>
     </div>
   )
 }
@@ -74,15 +75,15 @@ export function Panic({ onDone }) {
     }
   }, [onDone])
   const L = [
-    'rm: suppression de « / » en cours…',
-    'rm: /home/youssef/projets : 21 projets supprimés',
-    'rm: /home/youssef/ctf : 8 distinctions supprimées',
+    tx('rm: suppression de « / » en cours…', 'rm: removing “/”…'),
+    tx('rm: /home/youssef/projets : 21 projets supprimés', 'rm: /home/youssef/projects: 21 projects deleted'),
+    tx('rm: /home/youssef/ctf : 8 distinctions supprimées', 'rm: /home/youssef/ctf: 8 awards deleted'),
     'Kernel panic - not syncing: Attempted to kill init!',
-    'CPU: 0 PID: 1 Comm: atlas Tainted: G   recruteur trop curieux',
+    tx('CPU: 0 PID: 1 Comm: atlas Tainted: G   recruteur trop curieux', 'CPU: 0 PID: 1 Comm: atlas Tainted: G   recruiter too curious'),
     'Call Trace: <portfolio> rm_rf+0x42/0x1337',
     '',
-    '…heureusement, tout était versionné sur GitHub.',
-    'Restauration depuis la sauvegarde. Redémarrage dans 3… 2… 1…',
+    tx('…heureusement, tout était versionné sur GitHub.', '…luckily, everything was versioned on GitHub.'),
+    tx('Restauration depuis la sauvegarde. Redémarrage dans 3… 2… 1…', 'Restoring from backup. Rebooting in 3… 2… 1…'),
   ]
   return (
     <div className="egg-panic mono" role="alert">

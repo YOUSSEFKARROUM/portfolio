@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ctf, projects, skills, timeline, wings } from '../data/content'
+import { ctf, projects, skills, timeline, wings } from '../data'
 import { APPS, DESKTOP_ORDER, ICONS } from './apps'
+import { t as tx } from '../i18n'
 
+const KIND = { Projet: tx('Projet', 'Project'), Parcours: tx('Parcours', 'Journey'), Commande: tx('Commande', 'Command') }
 const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 // Index de recherche : apps, projets, CTF, talents, parcours, commandes.
@@ -15,9 +17,9 @@ function buildIndex() {
     for (const it of g.items || []) items.push({ kind: 'Parcours', label: it.title, sub: it.date, extra: it.text, glyph: '↝', c: '#E8C48A', go: ['path'] })
   for (const g of skills) for (const w of g.words || []) items.push({ kind: 'Talent', label: w, sub: g.group, glyph: '⬡', c: g.color, go: ['skills', { focus: w }] })
   for (const [cmd, sub] of [
-    ['whoami', 'qui est Youssef ?'],
-    ['coffee', 'une pause café'],
-    ['sudo hire youssef', 'la commande la plus utile'],
+    ['whoami', tx('qui est Youssef ?', 'who is Youssef?')],
+    ['coffee', tx('une pause café', 'a coffee break')],
+    ['sudo hire youssef', tx('la commande la plus utile', 'the most useful command')],
   ])
     items.push({ kind: 'Commande', label: `$ ${cmd}`, sub, glyph: '>_', c: '#5BE3A9', go: ['terminal', { run: cmd }] })
   return items.map((it) => ({ ...it, hay: norm(`${it.label} ${it.sub} ${it.extra || ''} ${it.kind}`) }))
@@ -76,11 +78,11 @@ export default function Spotlight({ onClose, open }) {
 
   return (
     <div className="spot-veil" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="spot" role="dialog" aria-label="Recherche" onKeyDown={onKey}>
+      <div className="spot" role="dialog" aria-label={tx('Recherche', 'Search')} onKeyDown={onKey}>
         <div className="spot-in">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
-          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Chercher un projet, une techno, un CTF, une commande…" aria-label="Rechercher" spellCheck="false" />
-          <kbd>Échap</kbd>
+          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx('Chercher un projet, une techno, un CTF, une commande…', 'Search a project, a tech, a CTF, a command…')} aria-label={tx('Rechercher', 'Search')} spellCheck="false" />
+          <kbd>{tx('Échap', 'Esc')}</kbd>
         </div>
         <ul ref={listRef} className="spot-list" role="listbox">
           {results.map((it, k) => (
@@ -90,12 +92,12 @@ export default function Spotlight({ onClose, open }) {
                 <strong>{it.label}</strong>
                 {it.sub && <span className="small mute">{it.sub}</span>}
               </span>
-              <span className="spot-kind mono">{it.kind}</span>
+              <span className="spot-kind mono">{KIND[it.kind] || it.kind}</span>
             </li>
           ))}
-          {!results.length && <li className="spot-empty small mute">Aucun résultat. Essaie « RAG », « CTF » ou « React ».</li>}
+          {!results.length && <li className="spot-empty small mute">{tx('Aucun résultat. Essaie « RAG », « CTF » ou « React ».', 'No results. Try “RAG”, “CTF” or “React”.')}</li>}
         </ul>
-        <div className="spot-foot mono small mute">↑↓ naviguer · ↵ ouvrir · Ctrl K pour rouvrir</div>
+        <div className="spot-foot mono small mute">{tx('↑↓ naviguer · ↵ ouvrir · Ctrl K pour rouvrir', '↑↓ navigate · ↵ open · Ctrl K to reopen')}</div>
       </div>
     </div>
   )

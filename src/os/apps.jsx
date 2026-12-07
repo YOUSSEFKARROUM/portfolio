@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { about, ctf, languages, profile, projects, recon, skills, timeline, wings } from '../data/content'
+import { about, ctf, languages, profile, projects, recon, skills, timeline, wings } from '../data'
 import { useOS } from './OS'
 import Projects from './projects'
 import { QuestLog, Scoreboard, SkillTree } from './showcase'
@@ -8,6 +8,7 @@ import { Breach, SECRET_B64, submitFlag } from './breach'
 import { Arcade } from './arcade'
 import { visitorScan } from './visitor'
 import { CV } from './cv'
+import { setLang, t } from '../i18n'
 
 const asset = (p) => `${import.meta.env.BASE_URL}${p}`
 // Ouvre YAK-bot (chatbot.js). S'il n'est pas chargé, on bascule sur Contact.
@@ -58,9 +59,9 @@ function About() {
         ))}
       </div>
       <div className="row">
-        <button className="btn primary" onClick={() => open('projects')}>Voir les projets →</button>
+        <button className="btn primary" onClick={() => open('projects')}>{t('Voir les projets →', 'See the projects →')}</button>
         <button className="btn" onClick={() => open('contact')}>./contact.sh</button>
-        <button className="btn" onClick={() => open('cv')}>▤ CV en PDF</button>
+        <button className="btn" onClick={() => open('cv')}>{t('▤ CV en PDF', '▤ PDF résumé')}</button>
       </div>
     </div>
   )
@@ -72,17 +73,17 @@ function Contact() {
   return (
     <div className="app contact">
       <div className="mono g">$ ./contact.sh --open</div>
-      <h2>Construisons quelque chose de solide.</h2>
+      <h2>{t('Construisons quelque chose de solide.', "Let's build something solid.")}</h2>
       <p>
-        Ouvert aux opportunités en IA, cybersécurité et ingénierie logicielle : stages, projets, collaborations.
+        {t('Ouvert aux opportunités en IA, cybersécurité et ingénierie logicielle : stages, projets, collaborations.', 'Open to opportunities in AI, cybersecurity and software engineering: internships, projects, collaborations.')}
       </p>
       {profile.availability && <div className="avail-pill mono"><span className="led" /> {profile.availability}</div>}
       <a className="btn primary big" href={`mailto:${profile.email}`}>{profile.email}</a>
       <div className="row">
         <a className="btn" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a className="btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <button className="btn" onClick={() => open('cv')}>▤ CV en PDF</button>
-        <button className="btn" onClick={openChat}>◎ Parler à YAK-bot</button>
+        <button className="btn" onClick={() => open('cv')}>{t('▤ CV en PDF', '▤ PDF résumé')}</button>
+        <button className="btn" onClick={openChat}>{t('◎ Parler à YAK-bot', '◎ Talk to YAK-bot')}</button>
       </div>
       <p className="small mute">© 2026 {profile.name}</p>
     </div>
@@ -112,7 +113,7 @@ function Terminal({ run: runReq, n: runN }) {
         setLines((ls) => [...ls, l])
         id = setTimeout(step, 140 + Math.random() * 120)
       } else {
-        setLines((ls) => [...ls, ...visitorScan(), { t: '' }, { t: 'Tape `help` pour la liste des commandes.', c: 'mute' }])
+        setLines((ls) => [...ls, ...visitorScan(), { t: '' }, { t: t('Tape `help` pour la liste des commandes.', 'Type `help` to list the commands.'), c: 'mute' }])
         setReady(true)
       }
     }
@@ -133,24 +134,25 @@ function Terminal({ run: runReq, n: runN }) {
   const commands = useMemo(
     () => ({
       help: () => [
-        { t: 'Commandes disponibles :', c: 'green' },
+        { t: t('Commandes disponibles :', 'Available commands:'), c: 'green' },
         ...[
-          ['whoami', 'qui suis-je'],
-          ['ls projects', 'liste des projets'],
-          ['cat <projet>', 'ouvre un projet (ex. cat najda)'],
-          ['ctf', 'palmarès CTF'],
-          ['skills', 'compétences'],
-          ['parcours', 'expériences et formation'],
-          ['contact', 'me contacter'],
-          ['yakbot', "parler à l'assistant IA"],
+          ['whoami', t('qui suis-je', 'who am I')],
+          ['ls projects', t('liste des projets', 'list the projects')],
+          [t('cat <projet>', 'cat <project>'), t('ouvre un projet (ex. cat najda)', 'open a project (e.g. cat najda)')],
+          ['ctf', t('palmarès CTF', 'CTF results')],
+          ['skills', t('compétences', 'skills')],
+          ['parcours', t('expériences et formation', 'experience and education')],
+          ['contact', t('me contacter', 'get in touch')],
+          ['yakbot', t("parler à l'assistant IA", 'talk to the AI assistant')],
           ['open <app>', 'about · projects · ctf · path · skills · contact'],
-          ['cv', 'mon CV en PDF'],
-          ['scan', 'et toi, qui es-tu ?'],
-          ['hack', 'pirate ce portfolio (mini-CTF)'],
-          ['snake', 'mini-jeu Packet Snake'],
-          ['firewall', 'mini-jeu : bloque les attaques'],
-          ['scores', 'classement des mini-jeux'],
-          ['clear', "efface l'écran"],
+          ['cv', t('mon CV en PDF', 'my résumé as a PDF')],
+          ['scan', t('et toi, qui es-tu ?', 'and who are you?')],
+          ['hack', t('pirate ce portfolio (mini-CTF)', 'hack this portfolio (mini-CTF)')],
+          ['snake', t('mini-jeu Packet Snake', 'Packet Snake mini-game')],
+          ['firewall', t('mini-jeu : bloque les attaques', 'mini-game: block the attacks')],
+          ['scores', t('classement des mini-jeux', 'mini-game leaderboard')],
+          ['lang en|fr', t('change de langue', 'switch language')],
+          ['clear', t("efface l'écran", 'clear the screen')],
         ].map(([a, b]) => ({ t: `  ${a.padEnd(14)} ${b}`, c: 'text' })),
       ],
       whoami: () => [
@@ -164,24 +166,24 @@ function Terminal({ run: runReq, n: runN }) {
         return projects.map((p) => ({ t: `  ${p.id.padEnd(12)} ${p.flagship ? '★' : ' '} ${p.title.split(' — ')[0]}`, c: p.flagship ? 'gold' : 'text' }))
       },
       cat: (arg) => {
-        if (arg === '.secret' || arg === './.secret') return [{ t: SECRET_B64, c: 'gold' }, { t: '# encodé, pas chiffré ;)', c: 'mute' }]
+        if (arg === '.secret' || arg === './.secret') return [{ t: SECRET_B64, c: 'gold' }, { t: t('# encodé, pas chiffré ;)', '# encoded, not encrypted ;)'), c: 'mute' }]
         const p = projects.find((x) => x.id === arg || x.short.toLowerCase() === (arg || '').toLowerCase())
-        if (!p) return [{ t: `cat: ${arg || ''}: projet introuvable (essaie \`ls projects\`)`, c: 'red' }]
+        if (!p) return [{ t: t(`cat: ${arg || ''}: projet introuvable (essaie \`ls projects\`)`, `cat: ${arg || ''}: project not found (try \`ls projects\`)`), c: 'red' }]
         open('projects', { select: p.id })
-        return [{ t: `Ouverture de ${p.title}…`, c: 'green' }]
+        return [{ t: t(`Ouverture de ${p.title}…`, `Opening ${p.title}…`), c: 'green' }]
       },
-      ctf: () => (open('ctf'), [{ t: `${ctf.length} distinctions. Ouverture du scoreboard…`, c: 'green' }]),
-      skills: () => (open('skills'), [{ t: 'Ouverture des compétences…', c: 'green' }]),
-      parcours: () => (open('path'), [{ t: 'Ouverture du parcours…', c: 'green' }]),
+      ctf: () => (open('ctf'), [{ t: t(`${ctf.length} distinctions. Ouverture du scoreboard…`, `${ctf.length} awards. Opening the scoreboard…`), c: 'green' }]),
+      skills: () => (open('skills'), [{ t: t('Ouverture des compétences…', 'Opening skills…'), c: 'green' }]),
+      parcours: () => (open('path'), [{ t: t('Ouverture du parcours…', 'Opening the journey…'), c: 'green' }]),
       contact: () => (open('contact'), [{ t: profile.email, c: 'gold' }]),
-      yakbot: () => (openChat() ? [{ t: 'Connexion à YAK-bot…', c: 'green' }] : [{ t: 'YAK-bot est hors ligne ici. Ouverture de contact.sh…', c: 'gold' }]),
-      open: (arg = '') => (open(arg === 'parcours' ? 'path' : arg) ? [{ t: `Ouverture de ${arg}…`, c: 'green' }] : [{ t: `open: ${arg}: application inconnue`, c: 'red' }]),
+      yakbot: () => (openChat() ? [{ t: t('Connexion à YAK-bot…', 'Connecting to YAK-bot…'), c: 'green' }] : [{ t: t('YAK-bot est hors ligne ici. Ouverture de contact.sh…', 'YAK-bot is offline here. Opening contact.sh…'), c: 'gold' }]),
+      open: (arg = '') => (open(arg === 'parcours' ? 'path' : arg) ? [{ t: t(`Ouverture de ${arg}…`, `Opening ${arg}…`), c: 'green' }] : [{ t: t(`open: ${arg}: application inconnue`, `open: ${arg}: unknown app`), c: 'red' }]),
       sudo: (arg) =>
         /^rm\s/.test(arg || '')
-          ? (setTimeout(() => window.dispatchEvent(new Event('yk-panic')), 600), [{ t: '[sudo] mot de passe accepté. Mauvaise idée…', c: 'red' }])
+          ? (setTimeout(() => window.dispatchEvent(new Event('yk-panic')), 600), [{ t: t('[sudo] mot de passe accepté. Mauvaise idée…', '[sudo] password accepted. Bad idea…'), c: 'red' }])
           : /hire|recrute|embauche/i.test(arg || '')
-          ? (open('contact'), [{ t: '[sudo] accès accordé. Excellente décision. 🚀', c: 'green' }])
-          : [{ t: "youssef n'est pas dans le fichier sudoers. Cet incident sera signalé. 😉", c: 'red' }],
+          ? (open('contact'), [{ t: t('[sudo] accès accordé. Excellente décision. 🚀', '[sudo] access granted. Excellent decision. 🚀'), c: 'green' }])
+          : [{ t: t("youssef n'est pas dans le fichier sudoers. Cet incident sera signalé. 😉", 'youssef is not in the sudoers file. This incident will be reported. 😉'), c: 'red' }],
       coffee: () => [
         { t: '      ( (', c: 'mute' },
         { t: '       ) )', c: 'mute' },
@@ -189,7 +191,7 @@ function Terminal({ run: runReq, n: runN }) {
         { t: '    |      |]', c: 'gold' },
         { t: '    \\      /', c: 'gold' },
         { t: "     `----'", c: 'gold' },
-        { t: '[+] Café injecté. Productivité +42 %. Prêt pour le prochain CTF.', c: 'green' },
+        { t: t('[+] Café injecté. Productivité +42 %. Prêt pour le prochain CTF.', '[+] Coffee injected. Productivity +42%. Ready for the next CTF.'), c: 'green' },
       ],
       'view-source': () => [
         { t: '<!doctype html>', c: 'mute' },
@@ -200,21 +202,21 @@ function Terminal({ run: runReq, n: runN }) {
       ],
       base64: (arg = '') => {
         const m = arg.match(/^-d\s+(\S+)/)
-        if (!m) return [{ t: 'usage : base64 -d <texte>', c: 'mute' }]
+        if (!m) return [{ t: t('usage : base64 -d <texte>', 'usage: base64 -d <text>'), c: 'mute' }]
         try {
           return [{ t: decodeURIComponent(escape(atob(m[1]))), c: 'green' }]
         } catch {
-          return [{ t: 'base64: entrée invalide', c: 'red' }]
+          return [{ t: t('base64: entrée invalide', 'base64: invalid input'), c: 'red' }]
         }
       },
       jwt: (arg = '') => {
         const parts = arg.trim().split('.')
-        if (parts.length < 2) return [{ t: 'usage : jwt <jeton>', c: 'mute' }]
+        if (parts.length < 2) return [{ t: t('usage : jwt <jeton>', 'usage: jwt <token>'), c: 'mute' }]
         try {
           const dec = (x) => JSON.stringify(JSON.parse(atob(x.replace(/-/g, '+').replace(/_/g, '/'))), null, 2)
-          return [{ t: '// header', c: 'mute' }, ...dec(parts[0]).split('\n').map((t) => ({ t, c: 'violet' })), { t: '// payload', c: 'mute' }, ...dec(parts[1]).split('\n').map((t) => ({ t, c: 'green' })), { t: '// alg: none → aucune signature. Ne jamais faire ça en prod.', c: 'red' }]
+          return [{ t: '// header', c: 'mute' }, ...dec(parts[0]).split('\n').map((t) => ({ t, c: 'violet' })), { t: '// payload', c: 'mute' }, ...dec(parts[1]).split('\n').map((t) => ({ t, c: 'green' })), { t: t('// alg: none → aucune signature. Ne jamais faire ça en prod.', '// alg: none → no signature. Never do this in prod.'), c: 'red' }]
         } catch {
-          return [{ t: 'jwt: jeton illisible', c: 'red' }]
+          return [{ t: t('jwt: jeton illisible', 'jwt: unreadable token'), c: 'red' }]
         }
       },
       submit: (arg = '') => {
@@ -222,29 +224,35 @@ function Terminal({ run: runReq, n: runN }) {
           setLines((ls) => [
             ...ls,
             r.ok
-              ? { t: r.already ? `[=] Déjà capturé : ${r.name}` : `[+] FLAG ACCEPTÉ : ${r.name} (${r.count}/3)${r.count === 3 ? ' · ACCÈS ROOT ACCORDÉ, tape \`hack\`' : ''}`, c: 'green' }
-              : { t: '[-] Flag invalide. Format : YK{...}', c: 'red' },
+              ? { t: r.already ? t(`[=] Déjà capturé : ${r.name}`, `[=] Already captured: ${r.name}`) : t(`[+] FLAG ACCEPTÉ : ${r.name} (${r.count}/3)${r.count === 3 ? ' · ACCÈS ROOT ACCORDÉ, tape \`hack\`' : ''}`, `[+] FLAG ACCEPTED: ${r.name} (${r.count}/3)${r.count === 3 ? ' · ROOT ACCESS GRANTED, type \`hack\`' : ''}`), c: 'green' }
+              : { t: t('[-] Flag invalide. Format : YK{...}', '[-] Invalid flag. Format: YK{...}'), c: 'red' },
           ]),
         )
-        return [{ t: 'Vérification du flag…', c: 'mute' }]
+        return [{ t: t('Vérification du flag…', 'Checking the flag…'), c: 'mute' }]
       },
-      cv: () => (open('cv'), [{ t: '[+] Impression du CV lancée sur atlas-printer…', c: 'green' }]),
+      cv: () => (open('cv'), [{ t: t('[+] Impression du CV lancée sur atlas-printer…', '[+] Résumé sent to atlas-printer…'), c: 'green' }]),
       scan: () => visitorScan(),
       nmap: () => visitorScan(),
-      matrix: () => (window.dispatchEvent(new Event('yk-matrix')), [{ t: 'Suivez le lapin blanc…', c: 'green' }]),
-      snake: () => (open('arcade', { game: 'snake' }), [{ t: '[*] Chargement de Packet Snake… flèches pour diriger.', c: 'green' }]),
-      firewall: () => (open('arcade', { game: 'firewall' }), [{ t: '[*] Pare-feu armé. Tape les attaques avant l’impact.', c: 'green' }]),
-      arcade: () => (open('arcade'), [{ t: '[*] Salle d’arcade ouverte.', c: 'green' }]),
-      scores: () => (open('arcade', { game: 'board' }), [{ t: '[*] Classement local ouvert.', c: 'green' }]),
-      hack: () => (open('breach'), [{ t: '[*] Lancement de breach… 3 flags cachés. Bonne chasse.', c: 'green' }]),
+      matrix: () => (window.dispatchEvent(new Event('yk-matrix')), [{ t: t('Suivez le lapin blanc…', 'Follow the white rabbit…'), c: 'green' }]),
+      snake: () => (open('arcade', { game: 'snake' }), [{ t: t('[*] Chargement de Packet Snake… flèches pour diriger.', '[*] Loading Packet Snake… arrow keys to steer.'), c: 'green' }]),
+      firewall: () => (open('arcade', { game: 'firewall' }), [{ t: t('[*] Pare-feu armé. Tape les attaques avant l’impact.', '[*] Firewall armed. Type the attacks before they hit.'), c: 'green' }]),
+      arcade: () => (open('arcade'), [{ t: t('[*] Salle d’arcade ouverte.', '[*] Arcade open.'), c: 'green' }]),
+      scores: () => (open('arcade', { game: 'board' }), [{ t: t('[*] Classement local ouvert.', '[*] Local leaderboard open.'), c: 'green' }]),
+      hack: () => (open('breach'), [{ t: t('[*] Lancement de breach… 3 flags cachés. Bonne chasse.', '[*] Launching breach… 3 hidden flags. Happy hunting.'), c: 'green' }]),
       rm: (arg = '') => {
         if (/-\w*r\w*f?\w*\s+\/(\*|\s|$)/.test(arg + ' ')) {
           setTimeout(() => window.dispatchEvent(new Event('yk-panic')), 600)
-          return [{ t: 'rm: êtes-vous sûr ? … trop tard.', c: 'red' }]
+          return [{ t: t('rm: êtes-vous sûr ? … trop tard.', 'rm: are you sure? … too late.'), c: 'red' }]
         }
-        return [{ t: 'rm: opération refusée — système durci.', c: 'red' }]
+        return [{ t: t('rm: opération refusée — système durci.', 'rm: operation denied, hardened system.'), c: 'red' }]
       },
-      exit: () => [{ t: 'Il n\'y a pas de sortie. Seulement plus de projets.', c: 'violet' }],
+      exit: () => [{ t: t('Il n\'y a pas de sortie. Seulement plus de projets.', 'There is no exit. Only more projects.'), c: 'violet' }],
+      lang: (arg = '') => {
+        const l = arg.trim().toLowerCase()
+        if (l !== 'en' && l !== 'fr') return [{ t: 'usage : lang en | lang fr', c: 'mute' }]
+        setTimeout(() => setLang(l), 400)
+        return [{ t: l === 'en' ? '[*] Switching to English…' : '[*] Passage en français…', c: 'green' }]
+      },
     }),
     [open],
   )
@@ -261,7 +269,7 @@ function Terminal({ run: runReq, n: runN }) {
     // Object.prototype et font planter toute l'application.
     const key = name.toLowerCase()
     const fn = Object.hasOwn(commands, key) ? commands[key] : null
-    const out = fn ? fn(rest.join(' ')) : [{ t: `${name}: commande introuvable. Tape \`help\`.`, c: 'red' }]
+    const out = fn ? fn(rest.join(' ')) : [{ t: t(`${name}: commande introuvable. Tape \`help\`.`, `${name}: command not found. Type \`help\`.`), c: 'red' }]
     setLines((ls) => [...ls, echo, ...out].slice(-400))
   }
 
@@ -302,7 +310,7 @@ function Terminal({ run: runReq, n: runN }) {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={onKey}
             maxLength={200}
-            aria-label="Commande du terminal"
+            aria-label={t('Commande du terminal', 'Terminal command')}
             spellCheck="false"
             autoComplete="off"
             autoCapitalize="off"
@@ -336,16 +344,16 @@ export const ICONS = {
 }
 
 export const APPS = {
-  about: { label: 'À propos', title: '~/about — Youssef Ait Karroum', glyph: '◆', color: '#8B84FF', Comp: About, x: 40, y: 52, w: 600, h: 560 },
-  projects: { label: 'Projets', title: '~/projects — graphe de connaissances', glyph: '▦', color: '#6C63FF', Comp: Projects, x: 40, y: 46, w: 920, h: 650 },
-  ctf: { label: 'CTF', title: 'scoreboard — Palmarès CTF', glyph: '⚑', color: '#5BE3A9', Comp: Scoreboard, x: 110, y: 50, w: 720, h: 640 },
-  path: { label: 'Parcours', title: '~/parcours — journal de quêtes', glyph: '↝', color: '#E8C48A', Comp: QuestLog, x: 90, y: 56, w: 880, h: 620 },
-  skills: { label: 'Compétences', title: '~/skills — arbre de talents', glyph: '✦', color: '#8B84FF', Comp: SkillTree, x: 30, y: 46, w: 1100, h: 660 },
+  about: { label: t('À propos', 'About'), title: '~/about — Youssef Ait Karroum', glyph: '◆', color: '#8B84FF', Comp: About, x: 40, y: 52, w: 600, h: 560 },
+  projects: { label: t('Projets', 'Projects'), title: t('~/projects — graphe de connaissances', '~/projects — knowledge graph'), glyph: '▦', color: '#6C63FF', Comp: Projects, x: 40, y: 46, w: 920, h: 650 },
+  ctf: { label: 'CTF', title: t('scoreboard — Palmarès CTF', 'scoreboard — CTF results'), glyph: '⚑', color: '#5BE3A9', Comp: Scoreboard, x: 110, y: 50, w: 720, h: 640 },
+  path: { label: t('Parcours', 'Journey'), title: t('~/parcours — journal de quêtes', '~/journey — quest log'), glyph: '↝', color: '#E8C48A', Comp: QuestLog, x: 90, y: 56, w: 880, h: 620 },
+  skills: { label: t('Compétences', 'Skills'), title: t('~/skills — arbre de talents', '~/skills — talent tree'), glyph: '✦', color: '#8B84FF', Comp: SkillTree, x: 30, y: 46, w: 1100, h: 660 },
   contact: { label: 'Contact', title: './contact.sh', glyph: '@', color: '#5BE3A9', Comp: Contact, x: 200, y: 120, w: 580, h: 440 },
   terminal: { label: 'Terminal', title: 'recon@atlas — youssef.aitkarroum', glyph: '>_', color: '#5BE3A9', Comp: Terminal, x: 420, y: 300, w: 530, h: 380 },
-  cv: { label: 'CV', title: 'cv_youssef.pdf', glyph: '▤', color: '#E8C48A', Comp: CV, x: 260, y: 40, w: 640, h: 700 },
-  breach: { label: 'Breach', title: 'breach — pirate ce portfolio', glyph: '⛨', color: '#FF6B8B', Comp: Breach, x: 160, y: 60, w: 760, h: 640 },
-  arcade: { label: 'Arcade', title: 'arcade — mini-jeux & classement', glyph: '◈', color: '#5BE3A9', Comp: Arcade, x: 190, y: 50, w: 640, h: 600 },
+  cv: { label: t('CV', 'Résumé'), title: 'cv_youssef.pdf', glyph: '▤', color: '#E8C48A', Comp: CV, x: 260, y: 40, w: 640, h: 700 },
+  breach: { label: 'Breach', title: t('breach — pirate ce portfolio', 'breach — hack this portfolio'), glyph: '⛨', color: '#FF6B8B', Comp: Breach, x: 160, y: 60, w: 760, h: 640 },
+  arcade: { label: 'Arcade', title: t('arcade — mini-jeux & classement', 'arcade — mini-games & leaderboard'), glyph: '◈', color: '#5BE3A9', Comp: Arcade, x: 190, y: 50, w: 640, h: 600 },
   yakbot: { label: 'YAK-bot', glyph: '◎', color: '#E8C48A', action: openChat },
 }
 

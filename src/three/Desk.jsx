@@ -11,6 +11,7 @@ import { uiStore, useUI } from '../store'
 import Core from './Core'
 import Modules from './Modules'
 import { DISPLAY, MONO } from './fonts'
+import { t as tx } from '../i18n'
 
 // Dimensions de l'écran : 16:10, l'OS est rendu en 1280×800 px.
 export const SCREEN = { w: 2.24, h: 1.4, center: new THREE.Vector3(0, 1.62, -0.42) }
@@ -69,7 +70,7 @@ function Clickable({ label, onClick, tipY = 0.4, position, children }) {
 function Lamp() {
   const on = useUI((s) => s.lampOn)
   return (
-    <Clickable label={on ? 'Éteindre la lampe' : 'Allumer la lampe'} onClick={() => uiStore.set({ lampOn: !uiStore.get().lampOn })} position={[-1.95, 0.79, -0.5]} tipY={0.85}>
+    <Clickable label={on ? tx('Éteindre la lampe', 'Turn the lamp off') : tx('Allumer la lampe', 'Turn the lamp on')} onClick={() => uiStore.set({ lampOn: !uiStore.get().lampOn })} position={[-1.95, 0.79, -0.5]} tipY={0.85}>
       <mesh material={darker} position={[0, 0.015, 0]}>
         <cylinderGeometry args={[0.12, 0.14, 0.03, 32]} />
       </mesh>
@@ -263,7 +264,7 @@ function Room({ high }) {
         <meshBasicMaterial color="#E8C48A" toneMapped={false} />
       </mesh>
       <Text font={MONO} fontSize={0.09} color="#E8C48A" position={[2.45, 2.43, -2.6]} anchorX="center">
-        {"CSIA CTF'26 · 1ère place"}
+        {tx("CSIA CTF'26 · 1ère place", "CSIA CTF'26 · 1st place")}
         <meshBasicMaterial color="#E8C48A" toneMapped={false} />
       </Text>
     </group>
@@ -317,10 +318,10 @@ export default function Desk({ high = true }) {
       <Clickable label="sudo coffee ☕" onClick={() => launch('terminal', { run: 'coffee', n: Date.now() })} position={[-1.55, 0.86, 0.35]} tipY={0.25}>
         <Mug />
       </Clickable>
-      <Clickable label="CSIA CTF'26 · voir le palmarès" onClick={() => launch('ctf')} position={[-1.2, 0.79, -0.25]} tipY={0.4}>
+      <Clickable label={tx("CSIA CTF'26 · voir le palmarès", "CSIA CTF'26 · see the results")} onClick={() => launch('ctf')} position={[-1.2, 0.79, -0.25]} tipY={0.4}>
         <Trophy />
       </Clickable>
-      <Clickable label="Le noyau Atlas · projets en hologrammes" onClick={() => uiStore.set({ view: uiStore.get().view === 'galaxy' ? 'desk' : 'galaxy' })} position={[1.75, 0, -0.05]} tipY={1.75}>
+      <Clickable label={tx('Le noyau Atlas · projets en hologrammes', 'The Atlas core · projects as holograms')} onClick={() => uiStore.set({ view: uiStore.get().view === 'galaxy' ? 'desk' : 'galaxy' })} position={[1.75, 0, -0.05]} tipY={1.75}>
         <Hologram />
       </Clickable>
       <Galaxy />

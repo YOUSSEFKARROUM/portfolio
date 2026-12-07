@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ctf, profile, projects } from './data/content'
+import { ctf, profile, projects } from './data'
 import { storage, uiStore, useUI } from './store'
 import { casablancaTime } from './time'
+import { t } from './i18n'
 
 // Bandeaux noirs + texte façon générique, pendant le plan-séquence d'arrivée.
 export default function Cinema() {
@@ -12,9 +13,9 @@ export default function Cinema() {
   const nasa = ctf.find((c) => /nasa/i.test(c.event))
   const LINES = [
     `Casablanca. ${label}.`,
-    'Quelque part, quelqu’un construit des IA…',
-    '…et les attaque pour les rendre plus solides.',
-    `${projects.length} projets${nasa ? ` · ${nasa.event.replace(/ \d{4}$/, '')} ${nasa.rank}` : ''}`,
+    t('Quelque part, quelqu’un construit des IA…', 'Somewhere, someone is building AI…'),
+    t('…et les attaque pour les rendre plus solides.', '…and attacking it to make it stronger.'),
+    `${projects.length} ${t('projets', 'projects')}${nasa ? ` · ${nasa.event.replace(/ \d{4}$/, '')} ${nasa.rank}` : ''}`,
     profile.name.toUpperCase(),
   ]
   useEffect(() => {
@@ -35,7 +36,7 @@ export default function Cinema() {
       {ready && step < LINES.length && (
         <div key={step} className={`cine-line ${step === LINES.length - 1 ? 'title' : ''}`}>{LINES[step]}</div>
       )}
-      <button className="cine-skip mono" onClick={skip}>Passer ⏭</button>
+      <button className="cine-skip mono" onClick={skip}>{t('Passer', 'Skip')} ⏭</button>
     </div>
   )
 }

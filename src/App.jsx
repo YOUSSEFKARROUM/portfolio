@@ -2,8 +2,9 @@ import { lazy, Suspense, useEffect } from 'react'
 import ErrorBoundary from './ErrorBoundary'
 import OS from './os/OS'
 import Cinema from './Cinema'
-import { profile } from './data/content'
+import { profile } from './data'
 import { live, storage, uiStore, useUI } from './store'
+import { lang, setLang, t } from './i18n'
 
 const Scene = lazy(() => import('./three/Scene'))
 
@@ -78,8 +79,8 @@ export default function App() {
       </ErrorBoundary>
       <div className={`loader ${ready ? 'done' : ''}`} aria-hidden={ready}>
         <div className="mono">
-          <div>[ atlas ] initialisation du poste de travail…</div>
-          <div className="g">chargement de la scène 3D</div>
+          <div>{t('[ atlas ] initialisation du poste de travail…', '[ atlas ] booting the workstation…')}</div>
+          <div className="g">{t('chargement de la scène 3D', 'loading the 3D scene')}</div>
           <div className="bar"><span /></div>
         </div>
       </div>
@@ -89,12 +90,12 @@ export default function App() {
           <span className="yk">YK</span>
           <span>
             <strong>{profile.name}</strong>
-            <span className="mono small">Ingénieur IA &amp; Cybersécurité</span>
+            <span className="mono small">{t('Ingénieur IA & Cybersécurité', 'AI & Cybersecurity Engineer')}</span>
           </span>
         </div>
         <span className="chrome-actions">
         <button className="ghost mono tour-btn" onClick={() => window.dispatchEvent(new Event('yk-tour'))}>
-          ⚡ Visite recruteur 30 s
+          {t('⚡ Visite recruteur 30 s', '⚡ 30 s recruiter tour')}
         </button>
         <button
           className="ghost mono"
@@ -103,18 +104,21 @@ export default function App() {
             uiStore.set({ lite: true })
           }}
         >
-          ☰ vue simple
+          {t('☰ vue simple', '☰ simple view')}
+        </button>
+        <button className="ghost mono" onClick={() => setLang(lang === 'en' ? 'fr' : 'en')} aria-label={t('Switch to English', 'Passer en français')}>
+          {lang === 'en' ? 'FR' : 'EN'}
         </button>
         </span>
       </header>
       <div className={`chrome hint ${view !== 'desk' || !ready || cine ? 'hide' : ''}`}>
         <button className="enter mono" onClick={() => uiStore.set({ view: 'screen' })}>
-          <span className="pulse" /> Clique sur l'écran pour entrer <kbd>↵</kbd>
+          <span className="pulse" /> {t("Clique sur l'écran pour entrer", 'Click the screen to enter')} <kbd>↵</kbd>
         </button>
       </div>
       <div className={`chrome hint ${view === 'galaxy' ? '' : 'hide'}`}>
         <button className="enter mono" onClick={() => uiStore.set({ view: 'desk' })}>
-          ← Revenir au bureau <kbd>Échap</kbd>
+          {t('← Revenir au bureau', '← Back to the desk')} <kbd>{t('Échap', 'Esc')}</kbd>
         </button>
       </div>
     </>

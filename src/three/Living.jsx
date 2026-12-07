@@ -5,6 +5,8 @@ import { MONO } from './fonts'
 import { uiStore } from '../store'
 
 import { casablancaTime, phaseOf } from '../time'
+import { t as tx } from '../i18n'
+const PHASE_EN = { jour: 'day', 'crépuscule': 'dusk', aube: 'dawn', nuit: 'night' }
 
 const SKY = {
   jour: ['#4f8fe6', '#a9d3ff'],
@@ -137,7 +139,7 @@ export function CityWindow() {
       ))}
       <pointLight color={phase === 'jour' ? '#bcd8ff' : phase === 'nuit' ? '#6f7cff' : '#ff9a6b'} intensity={phase === 'jour' ? 4 : 2} distance={3.5} position={[0, 0, 0.5]} />
       <Text font={MONO} fontSize={0.04} color="#ffffff" fillOpacity={0.75} position={[-w / 2 + 0.04, -hh / 2 + 0.04, 0.03]} anchorX="left" anchorY="bottom">
-        {`Casablanca · ${label} · ${phase}`}
+        {`Casablanca · ${label} · ${tx(phase, PHASE_EN[phase])}`}
       </Text>
     </group>
   )

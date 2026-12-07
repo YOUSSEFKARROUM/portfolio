@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { projects, wings } from '../data/content'
+import { projects, wings } from '../data'
 import { caseStudies } from '../data/visuals'
 import { useOS } from './OS'
+import { t as tx } from '../i18n'
 
 /* ============================================================
    App Projets : un graphe de connaissances.
@@ -96,9 +97,9 @@ export default function Projects({ select }) {
   return (
     <div className="app projects2">
       <div className="p-toolbar">
-        <div className="seg" role="tablist" aria-label="Affichage">
-          <button role="tab" aria-selected={view === 'graph'} className={view === 'graph' ? 'on' : ''} onClick={() => setView('graph')}>◉ Graphe</button>
-          <button role="tab" aria-selected={view === 'list'} className={view === 'list' ? 'on' : ''} onClick={() => setView('list')}>☰ Liste</button>
+        <div className="seg" role="tablist" aria-label={tx('Affichage', 'View')}>
+          <button role="tab" aria-selected={view === 'graph'} className={view === 'graph' ? 'on' : ''} onClick={() => setView('graph')}>◉ {tx('Graphe', 'Graph')}</button>
+          <button role="tab" aria-selected={view === 'list'} className={view === 'list' ? 'on' : ''} onClick={() => setView('list')}>☰ {tx('Liste', 'List')}</button>
         </div>
         <div className="legend">
           {Object.entries(wings).map(([k, w]) => (
@@ -140,7 +141,7 @@ function Graph({ onOpen }) {
 
   return (
     <div className="graph-wrap" onPointerLeave={() => setHover(null)}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="graph" role="img" aria-label="Graphe des projets reliés par leurs technologies">
+      <svg viewBox={`0 0 ${W} ${H}`} className="graph" role="img" aria-label={tx('Graphe des projets reliés par leurs technologies', 'Graph of projects linked by their technologies')}>
         <defs>
           <radialGradient id="nodeGlow">
             <stop offset="0" stopColor="#fff" stopOpacity="0.35" />
@@ -183,7 +184,7 @@ function Graph({ onOpen }) {
                 onClick={() => onOpen(n.id)}
                 tabIndex={0}
                 role="button"
-                aria-label={`Ouvrir le dossier ${n.p.title}`}
+                aria-label={tx(`Ouvrir le dossier ${n.p.title}`, `Open the ${n.p.title} file`)}
                 onKeyDown={(e) => e.key === 'Enter' && onOpen(n.id)}
               >
                 <g className="float">
@@ -199,14 +200,14 @@ function Graph({ onOpen }) {
       <div className="graph-hud">
         {hp ? (
           <div className="hud-card" style={{ '--c': wings[hp.wing].color }}>
-            <span className="mono small">DOSSIER #{code(hp)} {hp.flagship && '· PHARE'}</span>
+            <span className="mono small">DOSSIER #{code(hp)} {hp.flagship && tx('· PHARE', '· FLAGSHIP')}</span>
             <strong>{hp.title.split(' — ')[0]}</strong>
             <span className="small mute">{hp.meta}</span>
-            <span className="small">Clique pour ouvrir le dossier →</span>
+            <span className="small">{tx('Clique pour ouvrir le dossier →', 'Click to open the file →')}</span>
           </div>
         ) : lockedTag ? (
           <div className="hud-card">
-            <span className="mono small">FILTRE · {lockedTag}</span>
+            <span className="mono small">{tx('FILTRE', 'FILTER')} · {lockedTag}</span>
             {projects
               .filter((p) => p.tags.includes(lockedTag))
               .map((p) => (
@@ -217,7 +218,7 @@ function Graph({ onOpen }) {
           </div>
         ) : (
           <div className="hud-hint mono small">
-            Survole un nœud · clique une techno ◆ pour filtrer · clique un projet ● pour ouvrir son dossier
+            {tx('Survole un nœud · clique une techno ◆ pour filtrer · clique un projet ● pour ouvrir son dossier', 'Hover a node · click a tech ◆ to filter · click a project ● to open its file')}
           </div>
         )}
       </div>
@@ -232,7 +233,7 @@ function List({ onOpen }) {
         <button key={p.id} className="card" style={{ '--c': wings[p.wing].color }} onClick={() => onOpen(p.id)}>
           <span className="card-top mono small">
             <span>#{code(p)}</span>
-            {p.flagship && <span className="badge">PHARE</span>}
+            {p.flagship && <span className="badge">{tx('PHARE', 'FLAGSHIP')}</span>}
           </span>
           <strong>{p.title.split(' — ')[0]}</strong>
           <span className="small mute">{p.meta}</span>
@@ -270,7 +271,7 @@ function Decrypt({ text, speed = 1 }) {
   return <span aria-label={text}>{out}</span>
 }
 
-const LINK_LABELS = { github: 'Code GitHub', video: 'Vidéo démo', demo: 'Démo en ligne', page: 'Page officielle' }
+const LINK_LABELS = { github: tx('Code GitHub', 'GitHub code'), video: tx('Vidéo démo', 'Demo video'), demo: tx('Démo en ligne', 'Live demo'), page: tx('Page officielle', 'Official page') }
 
 // Étude de cas : pipeline animé → résultats chiffrés (+ média si fourni).
 function CaseStudy({ p, color }) {
@@ -283,7 +284,7 @@ function CaseStudy({ p, color }) {
   const media = cs.media && /^(media\/|https:\/\/)/.test(cs.media.src || '') ? cs.media : null
   return (
     <section className="case" style={{ '--c': color }}>
-      <h3 className="mono">// ÉTUDE DE CAS</h3>
+      <h3 className="mono">{tx('// ÉTUDE DE CAS', '// CASE STUDY')}</h3>
       {media && (
         <figure className="case-media">
           {media.type === 'video' ? (
@@ -296,9 +297,9 @@ function CaseStudy({ p, color }) {
       <div className="case-step">
         <span className="case-n mono">01</span>
         <div>
-          <strong>Le pipeline</strong>
+          <strong>{tx('Le pipeline', 'The pipeline')}</strong>
           <ol className="flow">
-            {cs.flow.map((f, i) => (
+            {(tx(cs.flow, cs.flowEn || cs.flow)).map((f, i) => (
               <li key={f} className="mono small" style={{ '--i': i }}>
                 {f}
               </li>
@@ -310,7 +311,7 @@ function CaseStudy({ p, color }) {
         <div className="case-step">
           <span className="case-n mono">02</span>
           <div>
-            <strong>Les résultats</strong>
+            <strong>{tx('Les résultats', 'The results')}</strong>
             <div className="metrics">
               {metrics.map((m, i) => (
                 <div key={i} className={`metric ${m.big ? '' : 'plain'}`}>
@@ -346,38 +347,38 @@ function Dossier({ id, onOpen, onBack }) {
   return (
     <div className="dossier-wrap" ref={scroller}>
       <article key={p.id} className="dossier" style={{ '--c': color }}>
-        <button className="back mono" onClick={onBack}>← retour au graphe</button>
+        <button className="back mono" onClick={onBack}>{tx('← retour au graphe', '← back to the graph')}</button>
         <header className="d-head">
           <div>
-            <div className="mono small d-class">CLASSIFICATION : CONFIDENTIEL · YK/ATLAS</div>
+            <div className="mono small d-class">{tx('CLASSIFICATION : CONFIDENTIEL', 'CLASSIFICATION: CONFIDENTIAL')} · YK/ATLAS</div>
             <div className="d-code mono">DOSSIER #{code(p)}</div>
             <h2><Decrypt text={p.title} speed={1.6} /></h2>
             <div className="mono small mute">{p.meta}</div>
           </div>
           <div className="stamps">
-            {p.flagship && <span className="stamp gold">PROJET PHARE</span>}
+            {p.flagship && <span className="stamp gold">{tx('PROJET PHARE', 'FLAGSHIP PROJECT')}</span>}
             {p.status === 'en cours' ? (
-              <span className="stamp gold live">OPÉRATION EN COURS</span>
+              <span className="stamp gold live">{tx('OPÉRATION EN COURS', 'OPERATION IN PROGRESS')}</span>
             ) : (
-              <span className={`stamp ${prod ? 'green' : ''}`}>{prod ? 'EN PRODUCTION' : 'MISSION ACCOMPLIE'}</span>
+              <span className={`stamp ${prod ? 'green' : ''}`}>{prod ? tx('EN PRODUCTION', 'IN PRODUCTION') : tx('MISSION ACCOMPLIE', 'MISSION ACCOMPLISHED')}</span>
             )}
           </div>
         </header>
         <dl className="d-fields">
-          <div><dt>Pôle</dt><dd style={{ color }}>{wings[p.wing].label}</dd></div>
-          {p.year && <div><dt>Période</dt><dd className="mono">{p.year}</dd></div>}
-          {p.team && <div><dt>Équipe</dt><dd>{p.team}</dd></div>}
+          <div><dt>{tx('Pôle', 'Track')}</dt><dd style={{ color }}>{wings[p.wing].label}</dd></div>
+          {p.year && <div><dt>{tx('Période', 'Period')}</dt><dd className="mono">{p.year}</dd></div>}
+          {p.team && <div><dt>{tx('Équipe', 'Team')}</dt><dd>{p.team}</dd></div>}
           <div><dt>Concepts</dt><dd>{p.tags.join(' · ')}</dd></div>
-          <div><dt>Arsenal</dt><dd className="chips">{p.stack.map((s) => <span key={s} className="chip">{s}</span>)}</dd></div>
+          <div><dt>{tx('Arsenal', 'Toolkit')}</dt><dd className="chips">{p.stack.map((s) => <span key={s} className="chip">{s}</span>)}</dd></div>
         </dl>
         <section>
-          <h3 className="mono">// RAPPORT</h3>
+          <h3 className="mono">{tx('// RAPPORT', '// REPORT')}</h3>
           <p className="d-report"><Decrypt text={p.desc} /></p>
         </section>
         <CaseStudy p={p} color={color} />
         {links.length > 0 && (
           <section>
-            <h3 className="mono">// PIÈCES À CONVICTION</h3>
+            <h3 className="mono">{tx('// PIÈCES À CONVICTION', '// EVIDENCE')}</h3>
             <div className="row">
               {links.map(([k, url]) => (
                 <a key={k} className="btn" href={url} target="_blank" rel="noopener noreferrer">
@@ -389,7 +390,7 @@ function Dossier({ id, onOpen, onBack }) {
         )}
         {p.points.length > 0 && (
           <section>
-            <h3 className="mono">// RÉSULTATS DE MISSION</h3>
+            <h3 className="mono">{tx('// RÉSULTATS DE MISSION', '// MISSION RESULTS')}</h3>
             <div className="d-results">
               {p.points.map((pt) => (
                 <div key={pt} className="result">▸ {pt}</div>
@@ -399,7 +400,7 @@ function Dossier({ id, onOpen, onBack }) {
         )}
         {related.length > 0 && (
           <section>
-            <h3 className="mono">// DOSSIERS LIÉS</h3>
+            <h3 className="mono">{tx('// DOSSIERS LIÉS', '// RELATED FILES')}</h3>
             <div className="d-related">
               {related.map(({ o, shared }) => (
                 <button key={o.id} onClick={() => onOpen(o.id)} style={{ '--c': wings[o.wing].color }}>
@@ -411,7 +412,7 @@ function Dossier({ id, onOpen, onBack }) {
             </div>
           </section>
         )}
-        <footer className="mono small mute">— fin du dossier · youssef@atlas —</footer>
+        <footer className="mono small mute">{tx('— fin du dossier · youssef@atlas —', '— end of file · youssef@atlas —')}</footer>
       </article>
     </div>
   )

@@ -19,7 +19,7 @@ export const pseudo = {
 export function addScore(game, value, lower = false) {
   const all = read()
   const list = Array.isArray(all[game]) ? all[game] : []
-  const entry = { n: pseudo.get() || 'visiteur', v: value, d: Date.now() }
+  const entry = { n: pseudo.get() || (document.documentElement.lang === 'en' ? 'visitor' : 'visiteur'), v: value, d: Date.now() }
   list.push(entry)
   list.sort((a, b) => (lower ? a.v - b.v : b.v - a.v))
   all[game] = list.slice(0, 5)

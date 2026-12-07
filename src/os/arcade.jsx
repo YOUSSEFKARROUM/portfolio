@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { addScore, fmtTime, pseudo, topScores } from './scores'
 import { sfx } from './sound'
+import { t as tx } from '../i18n'
 
 // Salle d'arcade d'AtlasOS : deux mini-jeux « sécu » et un classement local.
 const GAMES = [
-  { id: 'snake', label: 'Packet Snake', desc: 'Avale les paquets, évite le pare-feu (et ta propre queue).' },
-  { id: 'firewall', label: 'Firewall', desc: 'Des attaques tombent : tape-les avant qu’elles touchent le serveur.' },
-  { id: 'board', label: 'Classement', desc: 'Tes meilleurs scores sur cet appareil.' },
+  { id: 'snake', label: 'Packet Snake', desc: tx('Avale les paquets, évite le pare-feu (et ta propre queue).', 'Eat the packets, avoid the firewall (and your own tail).') },
+  { id: 'firewall', label: 'Firewall', desc: tx('Des attaques tombent : tape-les avant qu’elles touchent le serveur.', 'Attacks are falling: type them before they hit the server.') },
+  { id: 'board', label: tx('Classement', 'Leaderboard'), desc: tx('Tes meilleurs scores sur cet appareil.', 'Your best scores on this device.') },
 ]
 
 export function Arcade({ game: initial }) {
@@ -37,11 +38,11 @@ function Pseudo() {
   const [v, setV] = useState(pseudo.get())
   return (
     <label className="ar-pseudo mono small">
-      pseudo&nbsp;
+      {tx('pseudo', 'name')}&nbsp;
       <input
         value={v}
         maxLength={16}
-        placeholder="visiteur"
+        placeholder={tx('visiteur', 'visitor')}
         onChange={(e) => {
           setV(e.target.value)
           pseudo.set(e.target.value)
@@ -53,6 +54,8 @@ function Pseudo() {
     </label>
   )
 }
+
+const rankLabel = (rank) => (rank === 0 ? tx(' · nouveau record !', ' · new record!') : rank > 0 ? tx(` · ${rank + 1}e au classement`, ` · #${rank + 1} on the board`) : '')
 
 /* ---------------- Packet Snake ---------------- */
 const COLS = 22
@@ -197,8 +200,8 @@ function Snake() {
     <div className="ar-game">
       <div className="ar-hud mono small">
         <span>score <b className="g">{score}</b></span>
-        <span>record <b>{Math.max(best, score)}</b></span>
-        <span className="mute">flèches / ZQSD · Espace</span>
+        <span>{tx('record', 'best')} <b>{Math.max(best, score)}</b></span>
+        <span className="mute">{tx('flèches / ZQSD · Espace', 'arrows / WASD · Space')}</span>
       </div>
       <div className="ar-stage">
         <canvas
@@ -206,7 +209,7 @@ function Snake() {
           width={COLS * CELL}
           height={ROWS * CELL}
           tabIndex={0}
-          aria-label="Packet Snake : flèches pour diriger, Espace pour commencer"
+          aria-label={tx('Packet Snake : flèches pour diriger, Espace pour commencer', 'Packet Snake: arrows to steer, Space to start')}
           onKeyDown={onKey}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
@@ -216,13 +219,13 @@ function Snake() {
           <div className="ar-over">
             {phase === 'over' ? (
               <>
-                <strong className="mono">CONNEXION PERDUE</strong>
-                <span className="mono">{score} pts{rank === 0 ? ' · nouveau record !' : rank > 0 ? ` · ${rank + 1}e au classement` : ''}</span>
+                <strong className="mono">{tx('CONNEXION PERDUE', 'CONNECTION LOST')}</strong>
+                <span className="mono">{score} pts{rankLabel(rank)}</span>
               </>
             ) : (
               <strong className="mono">PACKET SNAKE</strong>
             )}
-            <button className="btn primary" onClick={reset}>{phase === 'over' ? 'Rejouer' : 'Jouer'}</button>
+            <button className="btn primary" onClick={reset}>{phase === 'over' ? tx('Rejouer', 'Play again') : tx('Jouer', 'Play')}</button>
           </div>
         )}
       </div>
@@ -328,9 +331,9 @@ function Firewall() {
   return (
     <div className="ar-game">
       <div className="ar-hud mono small">
-        <span>bloquées <b className="g">{score}</b></span>
-        <span>serveur {'♥'.repeat(Math.max(0, lives))}<span className="mute">{'♥'.repeat(3 - Math.max(0, lives))}</span></span>
-        <span>record <b>{Math.max(best, score)}</b></span>
+        <span>{tx('bloquées', 'blocked')} <b className="g">{score}</b></span>
+        <span>{tx('serveur', 'server')} {'♥'.repeat(Math.max(0, lives))}<span className="mute">{'♥'.repeat(3 - Math.max(0, lives))}</span></span>
+        <span>{tx('record', 'best')} <b>{Math.max(best, score)}</b></span>
       </div>
       <div className={`ar-stage fw ${flash || ''}`} onClick={() => input.current?.focus()}>
         {items.map((i) => (
@@ -343,13 +346,13 @@ function Firewall() {
           <div className="ar-over">
             {phase === 'over' ? (
               <>
-                <strong className="mono">SERVEUR COMPROMIS</strong>
-                <span className="mono">{score} pts{rank === 0 ? ' · nouveau record !' : rank > 0 ? ` · ${rank + 1}e au classement` : ''}</span>
+                <strong className="mono">{tx('SERVEUR COMPROMIS', 'SERVER COMPROMISED')}</strong>
+                <span className="mono">{score} pts{rankLabel(rank)}</span>
               </>
             ) : (
               <strong className="mono">FIREWALL</strong>
             )}
-            <button className="btn primary" onClick={start}>{phase === 'over' ? 'Rejouer' : 'Lancer la défense'}</button>
+            <button className="btn primary" onClick={start}>{phase === 'over' ? tx('Rejouer', 'Play again') : tx('Lancer la défense', 'Start defending')}</button>
           </div>
         )}
       </div>
@@ -362,8 +365,8 @@ function Firewall() {
           e.stopPropagation()
           if (e.key === 'Enter' && phase !== 'run') start()
         }}
-        placeholder={phase === 'run' ? 'tape l’attaque…' : 'Entrée pour commencer'}
-        aria-label="Tape le nom de l'attaque pour la bloquer"
+        placeholder={phase === 'run' ? tx('tape l’attaque…', 'type the attack…') : tx('Entrée pour commencer', 'Enter to start')}
+        aria-label={tx("Tape le nom de l'attaque pour la bloquer", 'Type the attack name to block it')}
         spellCheck="false"
         autoComplete="off"
         autoCapitalize="off"
@@ -383,7 +386,7 @@ function Board() {
   const cols = [
     { id: 'snake', label: 'Packet Snake', f: (v) => `${v} pts` },
     { id: 'firewall', label: 'Firewall', f: (v) => `${v} pts` },
-    { id: 'breach', label: 'Breach (3 flags)', f: (v) => fmtTime(v) },
+    { id: 'breach', label: tx('Breach (3 flags)', 'Breach (3 flags)'), f: (v) => fmtTime(v) },
   ]
   return (
     <div className="ar-board">
@@ -401,12 +404,12 @@ function Board() {
                 ))}
               </ol>
             ) : (
-              <p className="small mute">Aucun score pour l’instant.</p>
+              <p className="small mute">{tx('Aucun score pour l’instant.', 'No scores yet.')}</p>
             )}
           </section>
         )
       })}
-      <p className="small mute ar-note">Classement stocké uniquement dans ton navigateur : rien n’est envoyé.</p>
+      <p className="small mute ar-note">{tx('Classement stocké uniquement dans ton navigateur : rien n’est envoyé.', 'Leaderboard stored only in your browser: nothing is sent.')}</p>
     </div>
   )
 }
