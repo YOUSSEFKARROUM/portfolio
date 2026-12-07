@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { projects, wings } from '../data/content'
+import { caseStudies } from '../data/visuals'
 import { useOS } from './OS'
 
 /* ============================================================
@@ -271,6 +272,60 @@ function Decrypt({ text, speed = 1 }) {
 
 const LINK_LABELS = { github: 'Code GitHub', video: 'Vidéo démo', demo: 'Démo en ligne', page: 'Page officielle' }
 
+// Étude de cas : pipeline animé → résultats chiffrés (+ média si fourni).
+function CaseStudy({ p, color }) {
+  const cs = caseStudies[p.id]
+  if (!cs) return null
+  const metrics = p.points.map((pt) => {
+    const m = pt.match(/^([−\-+<>≈~]?\s?[\d][\d\s,./]*\s?(?:%|s|ms|km|\/\d+)?)\s*(.*)$/)
+    return m && m[2] ? { big: m[1].trim(), label: m[2].replace(/^[·:/\-]\s*/, '') } : { big: null, label: pt }
+  })
+  const media = cs.media && /^(media\/|https:\/\/)/.test(cs.media.src || '') ? cs.media : null
+  return (
+    <section className="case" style={{ '--c': color }}>
+      <h3 className="mono">// ÉTUDE DE CAS</h3>
+      {media && (
+        <figure className="case-media">
+          {media.type === 'video' ? (
+            <video src={media.src} poster={media.poster} controls muted playsInline preload="metadata" aria-label={media.alt} />
+          ) : (
+            <img src={media.src} alt={media.alt || p.title} loading="lazy" />
+          )}
+        </figure>
+      )}
+      <div className="case-step">
+        <span className="case-n mono">01</span>
+        <div>
+          <strong>Le pipeline</strong>
+          <ol className="flow">
+            {cs.flow.map((f, i) => (
+              <li key={f} className="mono small" style={{ '--i': i }}>
+                {f}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      {metrics.length > 0 && (
+        <div className="case-step">
+          <span className="case-n mono">02</span>
+          <div>
+            <strong>Les résultats</strong>
+            <div className="metrics">
+              {metrics.map((m, i) => (
+                <div key={i} className={`metric ${m.big ? '' : 'plain'}`}>
+                  {m.big && <b>{m.big}</b>}
+                  <span className="small">{m.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  )
+}
+
 function Dossier({ id, onOpen, onBack }) {
   const p = projects.find((x) => x.id === id)
   const scroller = useRef(null)
@@ -319,6 +374,7 @@ function Dossier({ id, onOpen, onBack }) {
           <h3 className="mono">// RAPPORT</h3>
           <p className="d-report"><Decrypt text={p.desc} /></p>
         </section>
+        <CaseStudy p={p} color={color} />
         {links.length > 0 && (
           <section>
             <h3 className="mono">// PIÈCES À CONVICTION</h3>
