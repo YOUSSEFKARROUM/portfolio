@@ -5,6 +5,7 @@ import Projects from './projects'
 import { QuestLog, Scoreboard, SkillTree } from './showcase'
 import { sfx } from './sound'
 import { Breach, SECRET_B64, submitFlag } from './breach'
+import { Arcade } from './arcade'
 import { visitorScan } from './visitor'
 import { CV } from './cv'
 
@@ -146,6 +147,9 @@ function Terminal({ run: runReq, n: runN }) {
           ['cv', 'mon CV en PDF'],
           ['scan', 'et toi, qui es-tu ?'],
           ['hack', 'pirate ce portfolio (mini-CTF)'],
+          ['snake', 'mini-jeu Packet Snake'],
+          ['firewall', 'mini-jeu : bloque les attaques'],
+          ['scores', 'classement des mini-jeux'],
           ['clear', "efface l'écran"],
         ].map(([a, b]) => ({ t: `  ${a.padEnd(14)} ${b}`, c: 'text' })),
       ],
@@ -228,6 +232,10 @@ function Terminal({ run: runReq, n: runN }) {
       scan: () => visitorScan(),
       nmap: () => visitorScan(),
       matrix: () => (window.dispatchEvent(new Event('yk-matrix')), [{ t: 'Suivez le lapin blanc…', c: 'green' }]),
+      snake: () => (open('arcade', { game: 'snake' }), [{ t: '[*] Chargement de Packet Snake… flèches pour diriger.', c: 'green' }]),
+      firewall: () => (open('arcade', { game: 'firewall' }), [{ t: '[*] Pare-feu armé. Tape les attaques avant l’impact.', c: 'green' }]),
+      arcade: () => (open('arcade'), [{ t: '[*] Salle d’arcade ouverte.', c: 'green' }]),
+      scores: () => (open('arcade', { game: 'board' }), [{ t: '[*] Classement local ouvert.', c: 'green' }]),
       hack: () => (open('breach'), [{ t: '[*] Lancement de breach… 3 flags cachés. Bonne chasse.', c: 'green' }]),
       rm: (arg = '') => {
         if (/-\w*r\w*f?\w*\s+\/(\*|\s|$)/.test(arg + ' ')) {
@@ -323,6 +331,7 @@ export const ICONS = {
   terminal: I(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M12.5 15H17" /></>),
   cv: I(<><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 15h5M10 18h3" /></>),
   breach: I(<><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z" /><path d="m9.5 12 2 2 3.5-4" /></>),
+  arcade: I(<><rect x="2.5" y="7" width="19" height="11" rx="4" /><path d="M7 11v3M5.5 12.5h3" /><circle cx="15.5" cy="11.5" r=".9" /><circle cx="17.5" cy="13.8" r=".9" /></>),
   yakbot: I(<><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5" /><circle cx="12" cy="3.5" r="1" /></>),
 }
 
@@ -336,7 +345,8 @@ export const APPS = {
   terminal: { label: 'Terminal', title: 'recon@atlas — youssef.aitkarroum', glyph: '>_', color: '#5BE3A9', Comp: Terminal, x: 420, y: 300, w: 530, h: 380 },
   cv: { label: 'CV', title: 'cv_youssef.pdf', glyph: '▤', color: '#E8C48A', Comp: CV, x: 260, y: 40, w: 640, h: 700 },
   breach: { label: 'Breach', title: 'breach — pirate ce portfolio', glyph: '⛨', color: '#FF6B8B', Comp: Breach, x: 160, y: 60, w: 760, h: 640 },
+  arcade: { label: 'Arcade', title: 'arcade — mini-jeux & classement', glyph: '◈', color: '#5BE3A9', Comp: Arcade, x: 190, y: 50, w: 640, h: 600 },
   yakbot: { label: 'YAK-bot', glyph: '◎', color: '#E8C48A', action: openChat },
 }
 
-export const DESKTOP_ORDER = ['about', 'projects', 'ctf', 'path', 'skills', 'contact', 'terminal', 'breach', 'yakbot']
+export const DESKTOP_ORDER = ['about', 'projects', 'ctf', 'path', 'skills', 'contact', 'terminal', 'breach', 'arcade', 'yakbot']

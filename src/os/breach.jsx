@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { profile } from '../data/content'
 import { storage } from '../store'
 import { sfx } from './sound'
+import { addScore, topScores, fmtTime } from './scores'
 
 // Mini-CTF caché dans le portfolio : 3 flags à trouver.
 // On ne stocke que les empreintes SHA-256 des flags dans le bundle.
@@ -56,7 +57,11 @@ export async function submitFlag(raw) {
     if (!storage.get('yk-breach-start')) storage.set('yk-breach-start', String(Date.now()))
     list.push(f.id)
     storage.set(KEY, JSON.stringify(list))
-    if (list.length === FLAGS.length && !storage.get('yk-breach-end')) storage.set('yk-breach-end', String(Date.now()))
+    if (list.length === FLAGS.length && !storage.get('yk-breach-end')) {
+      const end = Date.now()
+      storage.set('yk-breach-end', String(end))
+      addScore('breach', end - Number(storage.get('yk-breach-start') || end), true)
+    }
     window.dispatchEvent(new CustomEvent('yk-flag', { detail: f.id }))
     sfx(list.length === FLAGS.length ? 'boot' : 'ping')
   }
@@ -87,6 +92,14 @@ export function Breach() {
   const done = list.length === FLAGS.length
   const start = Number(storage.get('yk-breach-start') || Date.now())
   const end = Number(storage.get('yk-breach-end') || 0)
+  // Chrono en direct tant que les 3 flags ne sont pas capturés.
+  const [now, setNow] = useState(Date.now())
+  useEffect(() => {
+    if (done) return
+    const t = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [done])
+  const best = topScores('breach')[0]
 
   const submit = async (e) => {
     e.preventDefault()
@@ -107,8 +120,14 @@ export function Breach() {
               : '3 flags au format YK{...} sont cachés dans ce site. Trouve-les, soumets-les ici ou avec `submit` dans le terminal.'}
           </p>
         </div>
-        <div className="br-count mono">
-          <span className="big">{list.length}</span>/{FLAGS.length}
+        <div className="br-side mono">
+          <div className="br-count">
+            <span className="big">{list.length}</span>/{FLAGS.length}
+          </div>
+          <div className={`br-timer small ${done ? 'g' : ''}`} title="Chrono depuis l'ouverture de Breach">
+            ⏱ {fmtTime((done ? end : now) - start)}
+          </div>
+          {best && <div className="small mute">record : {fmtTime(best.v)}</div>}
         </div>
       </header>
 
