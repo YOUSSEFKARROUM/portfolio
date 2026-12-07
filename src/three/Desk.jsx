@@ -249,11 +249,11 @@ function Room({ high }) {
         </group>
       ))}
       <Sparkles count={high ? 70 : 30} scale={[8, 3.5, 5]} position={[0, 1.9, -0.5]} size={1.6} speed={0.25} opacity={0.5} color="#b9b4ff" />
-      <Text font={DISPLAY} fontSize={0.16} color="#6C63FF" position={[-2.45, 2.05, -2.6]} anchorX="right" letterSpacing={0.02}>
+      <Text font={DISPLAY} fontSize={0.16} color="#6C63FF" position={[-3.22, 2.05, -2.6]} anchorX="left" letterSpacing={0.02}>
         youssef@atlas
         <meshBasicMaterial color="#8B84FF" toneMapped={false} />
       </Text>
-      <Text font={MONO} fontSize={0.085} color="#5BE3A9" position={[-2.45, 1.88, -2.6]} anchorX="right">
+      <Text font={MONO} fontSize={0.085} color="#5BE3A9" position={[-3.2, 1.88, -2.6]} anchorX="left">
         {'// build | break'}
         <meshBasicMaterial color="#5BE3A9" toneMapped={false} />
       </Text>
