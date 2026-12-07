@@ -268,7 +268,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
                   {soundOn ? <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /> : <path d="m16 9.5 5 5M21 9.5l-5 5" />}
                 </svg>
               </button>
-              <button className="status spot-btn" onClick={() => setSpot(true)} title={tx('Rechercher (Ctrl K)', 'Search (Ctrl K)')} aria-label={tx('Rechercher', 'Search')}>
+              <button className="status spot-btn" onClick={() => setSpot(true)} title={tx('Rechercher (Ctrl K)', 'Search (Ctrl K)')} aria-label={tx('Rechercher (Ctrl K)', 'Search (Ctrl K)')}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
                 {!narrow && <kbd>Ctrl K</kbd>}
               </button>
@@ -288,7 +288,7 @@ export default function OS({ mode = 'embedded', interactive = true, onEnter }) {
                   </div>
                 )}
               </div>
-              <button className="status spot-btn lang-btn mono" onClick={() => setLang(lang === 'en' ? 'fr' : 'en')} title={tx('Switch to English', 'Passer en français')} aria-label={tx('Switch to English', 'Passer en français')}>
+              <button className="status spot-btn lang-btn mono" onClick={() => setLang(lang === 'en' ? 'fr' : 'en')} title={tx('Switch to English', 'Passer en français')} aria-label={tx('EN · Switch to English', 'FR · Passer en français')}>
                 {lang === 'en' ? 'FR' : 'EN'}
               </button>
               {!narrow && <span className="status">{today}</span>}

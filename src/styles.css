@@ -747,3 +747,6 @@ button.widget:hover { transform: translateY(-2px); border-color: color-mix(in sr
   .os-narrow .dock-item .glyph { width: 31px; height: 31px; border-radius: 10px; }
   .os-narrow .dock-item .glyph svg { width: 17px; height: 17px; }
 }
+/* Zones tactiles d'au moins 24 px pour les pastilles de fenêtre sur mobile (le point reste à 12 px). */
+.os-narrow .dots { gap: 0; }
+.os-narrow .dots .d { width: 26px; height: 26px; padding: 7px; background-clip: content-box; box-shadow: none; }
