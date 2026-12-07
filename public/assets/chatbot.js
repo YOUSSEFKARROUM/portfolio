@@ -1,18 +1,18 @@
 /* ============================================================
    YAK-BOT — chatbot terminal du portfolio de Youssef Ait Karroum
-   Zéro dépendance. La clé API n'est JAMAIS dans le code source :
-   - soit configurée par le propriétaire (assets/chatbot-config.js)
-   - soit servie par un proxy (window.YAK_CHATBOT_CONFIG.proxyUrl)
-   - soit saisie dans le chat (stockée en localStorage)
+   Zéro dépendance. Aucune clé ni fournisseur dans le code client :
+   tout passe par le proxy (window.YAK_CHATBOT_CONFIG.proxyUrl), qui
+   garde la clé, le modèle et les limites côté serveur (voir worker/).
    ============================================================ */
 (function () {
   'use strict';
 
   var CFG = window.YAK_CHATBOT_CONFIG || {};
-  var API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-  var MODEL = CFG.model || 'llama-3.3-70b-versatile';
-  var KEY_STORAGE = 'yak_bot_access_key';
-  var MAX_HISTORY = 16;
+  var MAX_HISTORY = 12;
+  var MAX_INPUT = 500;          // doit rester <= à la limite du proxy
+  var MAX_REPLY = 6000;         // coupe une réponse anormalement longue
+  // Nettoyage de l'ancien mode « clé dans le navigateur » (supprimé).
+  try { localStorage.removeItem('yak_bot_access_key'); } catch (e) {}
 
   var SYSTEM_PROMPT = [
     'Tu es YAK-bot, l\'assistant IA du portfolio de Youssef Ait Karroum, affiché dans une fenêtre de terminal.',
@@ -21,57 +21,63 @@
     'Réponses courtes : 2 à 6 phrases ou une petite liste. Pas de pavés.',
     '',
     '=== PROFIL ===',
-    'Youssef Ait Karroum — élève-ingénieur en 2ème année cycle ingénieur Cybersécurité & IA (IACS), ENSA Béni Mellal (Université Sultan Moulay Slimane). Basé à Casablanca, disponible en remote.',
-    'Profil hybride : sécurité offensive (pentesting Active Directory, CTF, exploitation web) × ingénierie IA de bout en bout (NLP, transformers, RAG, computer vision), soudé par du full-stack et des systèmes.',
+    'Youssef Ait Karroum — élève-ingénieur en 3e et dernière année du cycle ingénieur Cybersécurité & IA (IACS), ENSA Béni Mellal (Université Sultan Moulay Slimane). Basé à Casablanca.',
+    'Recherche un stage PFE de 5 à 6 mois à partir de février 2027, au Maroc ou en France, en IA ou en cybersécurité.',
+    'Profil hybride : sécurité (pentesting Active Directory, CTF, audit, GRC) × ingénierie IA de bout en bout (vision, NLP, RAG, agents), soudé par du full-stack mis en production.',
     'Signature : « Je construis des systèmes IA de bout en bout — et je les attaque pour les rendre plus solides. »',
-    'Intérêts sécurité IA : prompt injection, sécurité MCP, IA offensive.',
+    'Intérêts sécurité IA : attaques adversariales, prompt injection, sécurité MCP et des agents, IA offensive.',
     '',
     '=== PROJETS PHARES ===',
-    '- PicLearn (PFA, soutenu mai 2026) : app mobile qui transforme des photos de cours en résumés, quiz et flashcards. OCR PaddleOCR, RAG ChromaDB, LLM, révision espacée SM-2, auth JWT. Stack : React Native, FastAPI, MongoDB.',
-    '- PhotoEvent-AI (stage BEYONDCOM juil-août 2025, en production) : plateforme de reconnaissance faciale pour la photo événementielle (MICE). Double stack IA : face-api.js/SSD MobileNet (vitesse, 128D) + YOLOv8/ArcFace R100 (précision, 512D). MERN + microservice Python. 93,2% précision moyenne (97,5% optimal), <3s/photo, SUS 84/100. AES-256 biométrie, RGPD, Cloudinary.',
-    '- NAJDA : plateforme sécurisée de gestion de crise humanitaire. IAM complet (SSO Keycloak, RBAC, JWT inter-services, TLS + AES-256, 100% actions non-répudiées) + moteur d\'optimisation AHP→TOPSIS→VRP (OR-Tools), 35 douars couverts (Béni Mellal-Khénifra), +62% vs baseline.',
-    '- CV Maker (SaaS en production) : création de CV, React 18 + Vite + Supabase, 8 fonctionnalités IA, paiement par virement bancaire marocain, dashboard admin.',
+    '- NAJDA (2025-2026, binôme avec Azddine Elhamdaoui, encadré par Pr. Mohammed Ennahbaoui, présenté à la Moroccan TSP Competition 2026) : plateforme web et mobile sécurisée de distribution humanitaire (Béni Mellal-Khénifra). Pipeline AHP → TOPSIS → VRP multi-dépôts (OR-Tools, Guided Local Search) : −16,5 % de coût de tournée (268 km vs 312 km), référentiel de 2 485 douars, cycle de décision < 4 min. NestJS, PostgreSQL avec audit immuable, React + Leaflet, app terrain React Native offline-first avec biométrie, Keycloak SSO, TLS 1.3, AES-256, PKI.',
+    '- PicLearn (PFA soutenu le 22 mai 2026, binôme avec Azddine Elhamdaoui, encadré par Pr. Ayoub Esswidi) : app mobile qui transforme une photo de cours en résumés, quiz adaptatifs et flashcards. OpenCV → PaddleOCR → GPT-4o mini, RAG ChromaDB, SM-2, FastAPI, MongoDB, JWT ; évaluation WER, ROUGE, Precision@k, tests de charge Locust.',
+    '- PhotoEvent-AI (stage BEYONDCOM juil-août 2025, en production) : reconnaissance faciale pour la photo événementielle. face-api.js (vitesse) + YOLOv8/ArcFace R100 (précision), MERN + microservice Python. 93,2 % de précision moyenne, < 3 s/photo, SUS 84/100. Biométrie chiffrée AES-256, RGPD.',
+    '- CampusFund (2026) : financement participatif décentralisé de projets étudiants. Fonds débloqués par tranches sur vote des contributeurs (ERC20Votes), DAO, multisig 2 sur 3, scanner IA de fraude (Isolation Forest). 159 tests Foundry, 100 % des lignes couvertes, audit Slither, attaques The DAO et Beanstalk rejouées puis bloquées. Solidity, Next.js 14, ethers, MetaMask.',
+    '- Plateforme de maturité cyber pour PME (stage PFA CMRPI 2026) : 25 questions, 5 domaines, score en ~10 min et recommandations priorisées ; guide CMRPI/AUSIM, ISO/IEC 27001:2022, NIST CSF 2.0, loi 09-08 ; Python, Streamlit, SQLite, ReportLab ; 52 tests, 90 % de couverture, CI GitHub Actions. Travail repris dans un article de recherche.',
+    '- Ayyur (NASA Space Apps Challenge 2026, Global Nominee) : équipe de 5 élèves-ingénieurs (avec Imad El Ades, Salah Atmane, Haytame El Atraoui, Othmane Karim), top 3 de l\'étape locale de Béni Mellal puis Global Nominee. Défi « Abandoned but not Forgotten » : application interactive pour enfants sur les machines laissées par la NASA sur la Lune, Mars et dans l\'espace lointain (Spirit, Opportunity, Ingenuity, Voyager 1) : globe 3D, 13 histoires, chronologies, quiz, mini-jeux, cartes à collectionner. Finalistes mondiaux annoncés le 17 décembre 2026.',
+    '- CV Maker (SaaS en production) : React 18 + Vite + Supabase, 8 fonctionnalités IA (Claude API), paiement par virement bancaire marocain, dashboard admin.',
     '',
-    '=== AUTRES PROJETS IA/ML ===',
-    '- Classification BERT sur RACE : fine-tuning BERT compréhension de lecture QCM, 27k passages / 100k questions, 71,2% accuracy (hasard 25%). PyTorch + Hugging Face.',
-    '- ELMA : assistant IA génératif de campus, edge-first (exécution locale), FastAPI, Keycloak, architecture Edge/Fog/Cloud, latence <200ms, mode dégradé hors-ligne.',
-    '- Langue des signes → Audio : traduction temps réel, MediaPipe landmarks, CNN/CNN-LSTM/Transformers, gTTS, Streamlit + TensorFlow Lite.',
+    '=== AUTRES PROJETS IA ===',
+    '- SOC multi-agents (PFE, en cours) : agents IA pour la détection, l\'investigation et la réponse à incident.',
+    '- Attaques adversariales FGSM / PGD : ResNet-18 sur CIFAR-10, précision de 87,6 % à 0 % sous PGD (ε = 8/255), attaque ciblée 100 %, analyse critique d\'une évaluation publiée.',
+    '- Agent « computer-use » (en cours, binôme avec Saad Eddine Eljarida) : automatisation sûre de tâches back-office sur interfaces web.',
+    '- Fine-tuning BERT sur RACE (QCM) : 71,2 % d\'accuracy. PyTorch + Hugging Face.',
+    '- ELMA : assistant IA génératif de campus, edge-first (Gemma/Ollama), architecture Edge/Fog/Cloud, mode dégradé hors-ligne.',
+    '- Langue des signes → audio : MediaPipe, CNN/CNN-LSTM/Transformers, gTTS, TensorFlow Lite.',
     '',
     '=== PROJETS CYBER ===',
-    '- Honeypot de détection d\'intrusions : services vulnérables dockerisés (Telnet, FTP, HTTP), capture <200ms, 100% sessions loggées, exports SIEM. Python, Flask, Wireshark.',
-    '- Extracteur intelligent de factures : pipeline no-code d\'extraction automatique (LLM + OCR) → Google Sheets + Telegram, structuration <30s.',
-    '- Détection de compromission Linux (DFIR) : hardening, auditd, bruteforce SSH Hydra, analyse IOC, chronologie, éradication de persistance.',
-    '- Système IA conforme RGPD / AI Act : AIPD, classification AI Act (UE 2024/1689), matrice RACI, audit fairness, prototype Flask, droit marocain (loi 09-08, CNDP).',
-    '- LEXI : chatbot Telegram du Code du Travail marocain (loi 65-99), 30+ articles encodés, réponses structurées, FR/AR/darija.',
-    '- NAS mobile sur Android : Flask sous Termux, tunnel Ngrok, sans root.',
+    '- Audit de risques AltoroJ : 11 actifs classés DIC, 11 risques cotés (OWASP Top 10), scan OpenVAS (41 résultats analysés), reclassement selon le contexte bancaire.',
+    '- Détection de compromission Linux (DFIR) : hardening, auditd, bruteforce SSH Hydra, IOC, chronologie, réponse PICERL.',
+    '- Système IA conforme RGPD / AI Act : AIPD, classification AI Act, RACI, prototype Flask, loi 09-08.',
+    '- Honeypot de détection d\'intrusions (Docker, exports SIEM), extracteur de factures (n8n + LLM + OCR), LEXI (chatbot du Code du Travail marocain), NAS Android (Flask, Termux, Ngrok).',
+    '- Billetterie du Gala QUARK : inscription, paiement, billet QR code, scan à l\'entrée.',
     '',
-    '=== PALMARÈS CTF ===',
-    '- CSIA CTF\'26 : 1ère place individuelle (12 450 pts), équipe L3ALAMIYA 2ème ex-aequo (2026).',
-    '- MACC 2026 (DGSSI) : qualifié — AD multi-forêt, IA offensive, DFIR/Splunk.',
-    '- Moroccan TSP Competition 2026 : 3e catégorie Communes (1 503 communes, LKH-3, OR-Tools).',
-    '- HeroCTF 2025 : top 8,5% (89e/1052 équipes).',
-    '- Jeanne d\'Hack CTF 2025 : 74e/384, 49e division étudiante.',
-    '- AKASEC CTF 2025, CTF Faculté des Sciences Tétouan 2026 (7e, équipe L3ALAMIYA).',
+    '=== DISTINCTIONS ===',
+    '- NASA Space Apps Challenge 2026 : Global Nominee (équipe Ayyur).',
+    '- CSIA CTF\'26 : 1re place individuelle (12 450 pts), équipe L3ALAMIYA 2e ex-aequo.',
+    '- MACC 2026 (DGSSI × SecDojo) : 88e/1071 équipes, 47e/193 établissements, équipe CHIL4, 1 173 pts.',
+    '- Moroccan TSP Competition 2026 : 3e place (optimisation).',
+    '- HeroCTF : 89e/1052 équipes. Jeanne d\'Hack CTF : 74e/384 (49e/270 étudiants). AKASEC CTF, CTF FS Tétouan (7e).',
     '',
     '=== EXPÉRIENCE ===',
-    '- Juil-Sept 2026 : Stagiaire Cybersécurité — CMRPI (remote).',
-    '- Juil-Août 2025 : Stagiaire IA & Dev Web — BEYONDCOM, Casablanca (PhotoEvent-AI).',
+    '- Juil-août 2026 : Stagiaire PFA Cybersécurité — CMRPI / Espace Maroc Cyberconfiance (hybride).',
+    '- Juil-août 2025 : Stagiaire Ingénieur IA & Dev Web — BEYONDCOM, Casablanca (PhotoEvent-AI).',
     '- Août 2024 : Stagiaire — Barid Bank, Casablanca.',
+    '- Oct 2026 : hackathon Casablanca AI Lab (DaiL × UIC), MVP de rapprochement bons de livraison / factures avec un agent IA.',
     '',
     '=== ENGAGEMENT ===',
-    '- Président du Club QUARK (ENSA Béni Mellal, 50+ membres) : Beyond The Horizon (astronomie à Oukaïmden), Microsoft Tech Day (5 éditions), Open Air Cinema, formations CTF, Quark Astro-Fest.',
-    '- Co-fondateur No Internet : voyages nature de déconnexion digitale dans le Haut Atlas (3 éditions, Imsefrane–Zaouiat Ahansal).',
-    '- Fondateur l\'FunGame : 50+ étudiants & pros par mois.',
-    '- Volontaire hôpital public (Motatawi3, juil 2024).',
+    '- Club QUARK (ENSA Béni Mellal) : responsable créativité (2022), secrétaire général (2023-2025), président depuis oct. 2025. Microsoft Tech Day (4 éditions), Beyond The Horizon, Open Air Cinema, formations CTF, Quark Astro-Fest, gala.',
+    '- Motatawi3 : volontaire puis encadrant d\'équipe (club Anfa).',
+    '- Co-fondateur No Internet (voyages de déconnexion dans le Haut Atlas) ; fondateur l\'FunGame.',
     '',
-    '=== FORMATION ===',
-    'ENSA Béni Mellal : cycle préparatoire intégré (2022-2024) puis cycle ingénieur IACS (2024-présent). Bac scientifique BIOF, Lycée Chawki Casablanca (2022).',
+    '=== FORMATION & CERTIFICATIONS ===',
+    'ENSA Béni Mellal : cycle préparatoire intégré (2022-2024) puis cycle ingénieur IACS (2024-présent, 3e année). Bac scientifique BIOF, Lycée Chawki, Casablanca (2022).',
+    'Certifications : CCNA ; formations certifiantes Machine Learning et Deep Learning.',
     '',
     '=== COMPÉTENCES ===',
-    'Offensive : pentesting AD (RBCD, S4U2Proxy, trusts), web/Burp Suite, Nmap, Wireshark, DFIR/Splunk, sécurité IA, hardening Linux, IAM (Keycloak, JWT, RBAC), honeypot/SIEM.',
-    'IA & Data : NLP/transformers (BERT, Hugging Face), RAG (ChromaDB), LLM, CV (YOLOv8, ArcFace, OpenCV, OCR), optimisation (OR-Tools, LKH-3, AHP/TOPSIS, VRP), PyTorch, TensorFlow, R.',
-    'Full-stack & systèmes : React/React Native, MERN, Vite, FastAPI, Flask, Express, MongoDB, Supabase, Linux, Docker, CI/CD, n8n, Redis, Cloudinary, LaTeX.',
-    'Langues : arabe (natif), français (courant), anglais (technique).',
+    'Sécurité : pentest AD, Burp Suite, Nmap, Wireshark, DFIR/Splunk, OpenVAS, sécurité IA (FGSM/PGD, prompt injection, MCP), GRC (ISO 27001, NIST CSF 2.0, ISO 19011, loi 09-08, loi 05-20), IAM (Keycloak, JWT, RBAC), Solidity/Slither.',
+    'IA & data : PyTorch, TensorFlow, Hugging Face, BERT, RAG, LangChain, agents, YOLOv8, ArcFace, OpenCV, PaddleOCR, OR-Tools, Spark, Hadoop, Kafka.',
+    'Full-stack : React/React Native, Next.js, FastAPI, Flask, Streamlit, NestJS, Express, MongoDB, PostgreSQL, Supabase, Docker, CI/CD.',
+    'Langues : arabe (langue maternelle), français (courant), anglais (intermédiaire).',
     '',
     '=== CONTACT ===',
     'Email : youssefaitkarroum.pro@gmail.com · GitHub : github.com/YOUSSEFKARROUM · LinkedIn : ma.linkedin.com/in/youssef-ait-karroum-579304268',
@@ -146,6 +152,8 @@
   var fab = el('button', null);
   fab.id = 'yak-fab';
   fab.setAttribute('aria-label', 'Ouvrir le chat YAK-bot');
+  fab.setAttribute('aria-expanded', 'false');
+  fab.setAttribute('aria-controls', 'yak-panel');
   fab.innerHTML = '<span class="yak-fab-in">&gt;_</span><span class="yak-dot"></span>';
 
   var panel = el('div');
@@ -165,7 +173,7 @@
     '<div class="yak-chips" id="yak-chips"></div>' +
     '<form class="yak-inrow" id="yak-form">' +
       '<span class="p">$</span>' +
-      '<input id="yak-input" autocomplete="off" placeholder="Pose une question…" aria-label="Message">' +
+      '<input id="yak-input" autocomplete="off" maxlength="' + MAX_INPUT + '" placeholder="Pose une question…" aria-label="Message">' +
       '<button id="yak-send" type="submit">run</button>' +
     '</form>' +
     '<div id="yak-sr-announce" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;"></div>';
@@ -182,16 +190,38 @@
 
   /* ---------- helpers ---------- */
   function escapeHtml(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
-  // markdown-lite : **gras**, `code`, liens
+  // Seuls les liens vers ces domaines deviennent cliquables : une réponse du modèle
+  // manipulée par prompt injection ne peut pas glisser un lien de phishing.
+  var LINK_HOSTS = /^(?:[a-z0-9-]+\.)*(?:github\.com|linkedin\.com|github\.io)$/i;
+  function safeLink(raw) {
+    try {
+      var u = new URL(raw);
+      if (u.protocol !== 'https:' || !LINK_HOSTS.test(u.hostname)) return null;
+      return u.href;
+    } catch (e) { return null; }
+  }
+  // markdown-lite : **gras**, `code`, liens. Le texte est échappé AVANT toute mise en forme,
+  // et chaque attribut construit ici est ré-échappé : aucun HTML issu du modèle n'est interprété.
   function render(s) {
-    var h = escapeHtml(s);
+    var tokens = [];
+    var src = String(s).replace(/\u0000/g, "").replace(/https:\/\/[^\s<>"'`)]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}/g, function (m) {
+      var html;
+      if (m.indexOf('https://') === 0) {
+        var href = safeLink(m);
+        html = href ? '<a href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(m) + '</a>' : escapeHtml(m);
+      } else {
+        html = '<a href="mailto:' + escapeHtml(m) + '">' + escapeHtml(m) + '</a>';
+      }
+      tokens.push(html);
+      return '\u0000' + (tokens.length - 1) + '\u0000';
+    });
+    var h = escapeHtml(src);
     h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
-    h = h.replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-    h = h.replace(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,})/g, '<a href="mailto:$1">$1</a>');
-    return h;
+    return h.replace(/\u0000(\d+)\u0000/g, function (_, i) { return tokens[+i]; });
   }
   function scrollLog() { log.scrollTop = log.scrollHeight; }
   function addMsg(role, text) {
@@ -204,33 +234,12 @@
     return m;
   }
 
-  function getKey() {
-    if (CFG.apiKey) return CFG.apiKey; // clé configurée par le propriétaire (chatbot-config.js)
-    try { return localStorage.getItem(KEY_STORAGE) || ''; } catch (e) { return ''; }
-  }
-  function setKey(k) { try { localStorage.setItem(KEY_STORAGE, k); } catch (e) {} }
-  function clearKey() { try { localStorage.removeItem(KEY_STORAGE); } catch (e) {} }
-  function hasProxy() { return !!CFG.proxyUrl; }
-  function isConfigured() { return hasProxy() || !!getKey(); }
-
-  // Garde-fou : une apiKey en clair servie à un domaine public fuit au premier "Voir le code source".
-  (function warnIfPublicKeyExposure() {
-    var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
-    if (CFG.apiKey && !hasProxy() && !isLocal) {
-      console.warn(
-        '[YAK-bot] apiKey en clair détectée sur un domaine public (' + location.hostname + '). ' +
-        'Cette clé est visible par tout visiteur via "Afficher le code source" ou l\'onglet Réseau. ' +
-        'Avant un déploiement public : videz apiKey dans assets/chatbot-config.js et utilisez proxyUrl, ' +
-        'ou laissez apiKey vide pour que chaque visiteur saisisse sa propre clé.'
-      );
-    }
-  })();
+  function isConfigured() { return /^https:\/\//.test(CFG.proxyUrl || ''); }
 
   /* ---------- état ---------- */
   var history = [];       // {role, content}
   var busy = false;
   var booted = false;
-  var awaitingKey = false;
 
   function showChips() {
     chipsBox.innerHTML = '';
@@ -248,9 +257,9 @@
     booted = true;
     addMsg('sys', '┌─[yak-bot v1.0]\n└─ session ouverte — /clear pour vider');
     if (!isConfigured()) {
-      awaitingKey = true;
-      addMsg('bot', 'Salut ! Je suis **YAK-bot**, l\'assistant du portfolio. Pour m\'activer, colle la clé d\'accès (format `gsk_…`). Elle reste **uniquement dans ce navigateur** (localStorage), jamais dans le code.');
-      input.placeholder = 'gsk_… (clé d\'accès)';
+      addMsg('err', 'YAK-bot est hors ligne pour le moment. Écris directement à youssefaitkarroum.pro@gmail.com.');
+      input.disabled = true;
+      sendBtn.disabled = true;
     } else {
       addMsg('bot', 'Salut ! Je suis **YAK-bot** \u{1F44B} — pose-moi une question sur Youssef : projets, CTF, compétences, contact…');
       showChips();
@@ -259,19 +268,16 @@
 
   /* ---------- appel API (streaming SSE) ---------- */
   function callApi(messages, onDelta) {
-    var url = hasProxy() ? CFG.proxyUrl : API_URL;
-    var headers = { 'Content-Type': 'application/json' };
-    if (!hasProxy()) headers['Authorization'] = 'Bearer ' + getKey();
-    return fetch(url, {
+    // Modèle, température et max_tokens sont fixés par le proxy. Le prompt système n'est
+    // envoyé que tant que le proxy durci (worker/) n'est pas déployé : passer
+    // serverPrompt à true dans chatbot-config.public.js une fois que c'est fait.
+    var payload = CFG.serverPrompt ? messages : [{ role: 'system', content: SYSTEM_PROMPT }].concat(messages);
+    return fetch(CFG.proxyUrl, {
       method: 'POST',
-      headers: headers,
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [{ role: 'system', content: SYSTEM_PROMPT }].concat(messages),
-        temperature: 0.5,
-        max_tokens: 600,
-        stream: true
-      })
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit',
+      referrerPolicy: 'strict-origin',
+      body: JSON.stringify({ messages: payload, stream: true })
     }).then(function (res) {
       if (!res.ok) {
         return res.text().then(function (t) {
@@ -303,7 +309,7 @@
             if (data === '[DONE]') return;
             try {
               var delta = JSON.parse(data).choices[0].delta.content;
-              if (delta) onDelta(delta);
+              if (typeof delta === 'string' && delta) onDelta(delta);
             } catch (e) { /* fragment incomplet, ignoré */ }
           });
           return pump();
@@ -332,6 +338,7 @@
     var acc = '';
 
     callApi(history, function (delta) {
+      if (acc.length >= MAX_REPLY) return;
       acc += delta;
       tSpan.innerHTML = render(acc);
       scrollLog();
@@ -344,15 +351,8 @@
       cursor.remove();
       m.remove();
       history.pop();
-      if (err.status === 401) {
-        if (CFG.apiKey) {
-          addMsg('err', '[401] la clé configurée dans assets/chatbot-config.js est invalide ou révoquée — mets-la à jour.');
-        } else {
-          clearKey();
-          awaitingKey = true;
-          input.placeholder = 'gsk_… (clé d\'accès)';
-          addMsg('err', '[401] clé invalide ou révoquée. Colle une nouvelle clé d\'accès pour continuer.');
-        }
+      if (err.status === 401 || err.status === 403) {
+        addMsg('err', '[' + err.status + '] YAK-bot est indisponible pour le moment — écris à youssefaitkarroum.pro@gmail.com.');
       } else if (err.status === 429) {
         addMsg('err', '[429] trop de requêtes — patiente quelques secondes puis réessaie.');
       } else if (err.unsupported) {
@@ -383,35 +383,9 @@
       boot();
       return;
     }
-    if (text === '/key') {
-      if (CFG.apiKey || hasProxy()) {
-        addMsg('sys', 'la clé est gérée par le propriétaire — rien à faire ici.');
-        return;
-      }
-      clearKey();
-      awaitingKey = true;
-      input.placeholder = 'gsk_… (clé d\'accès)';
-      addMsg('sys', 'clé effacée — colle la nouvelle clé d\'accès.');
-      return;
-    }
+    if (text.length > MAX_INPUT) text = text.slice(0, MAX_INPUT);
 
-    if (awaitingKey) {
-      if (/^gsk_[A-Za-z0-9_-]{10,}$/.test(text)) {
-        setKey(text);
-        awaitingKey = false;
-        input.placeholder = 'Pose une question…';
-        addMsg('sys', 'clé enregistrée dans ce navigateur ✓');
-        addMsg('bot', 'Prêt ! Pose-moi une question sur Youssef — projets, CTF, compétences, contact…');
-        showChips();
-      } else {
-        addMsg('err', 'format inattendu — la clé d\'accès commence par `gsk_`.');
-      }
-      return;
-    }
-
-    // Cooldown : freine le spam de requêtes vers l'API (script kiddie occasionnel). N'arrête pas
-    // un attaquant déterminé qui appellerait l'API directement avec une clé extraite — la vraie
-    // protection reste de ne jamais exposer de clé en clair sur un déploiement public.
+    // Cooldown : confort UX seulement. La vraie limite de débit est appliquée par le proxy.
     var now = Date.now();
     if (now - lastSendAt < COOLDOWN_MS) {
       addMsg('sys', 'doucement — patiente ' + Math.ceil((COOLDOWN_MS - (now - lastSendAt)) / 1000) + 's avant le prochain message.');

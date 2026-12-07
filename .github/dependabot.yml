@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      three-stack:
+        patterns: ["three", "@react-three/*", "troika-*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
