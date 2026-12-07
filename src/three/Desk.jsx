@@ -165,6 +165,7 @@ function Monitor() {
         position={[center.x, center.y, center.z - 0.005]}
         scale={OS_SCALE}
         className="screen-html"
+        wrapperClass="screen-wrap"
         zIndexRange={[20, 0]}
       >
         <OS mode="embedded" interactive={view === 'screen'} onEnter={() => uiStore.set({ view: 'screen' })} />

@@ -63,6 +63,10 @@ export default function Rig() {
     camera.position.lerp(v.pos, k)
     v.curLook.lerp(v.look, k)
     camera.lookAt(v.curLook)
+    // Caméra arrivée face à l'écran : l'OS passe en 2D net (plus de flou CSS 3D).
+    const flat = uiStore.get().flat
+    if (view === 'screen' && !flat && camera.position.distanceTo(v.pos) < 0.004 && v.curLook.distanceTo(v.look) < 0.004) uiStore.set({ flat: true })
+    else if (view !== 'screen' && flat) uiStore.set({ flat: false })
   })
   return null
 }

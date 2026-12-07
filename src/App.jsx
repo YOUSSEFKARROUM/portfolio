@@ -49,9 +49,22 @@ export default function App() {
     }
   }, [])
 
+  const flat = useUI((s) => s.flat)
   useEffect(() => {
     document.body.classList.toggle('in-screen', view === 'screen' && !lite)
-  }, [view, lite])
+    document.body.classList.toggle('flat', view === 'screen' && flat && !lite)
+  }, [view, lite, flat])
+
+  // Échelle de l'OS en mode 2D : même cadrage que la caméra (dalle 1280×800, marge 4 %).
+  useEffect(() => {
+    const fit = () => {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 800) / 1.04
+      document.body.style.setProperty('--flat-s', s.toFixed(4))
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [])
 
   if (lite) return <OS mode="full" />
 

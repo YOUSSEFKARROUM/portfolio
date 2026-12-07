@@ -9,7 +9,7 @@
   --gold: #e8c48a;
   --text: #e6e6f5;
   --soft: #c7c7e0;
-  --mute: #8a8ab0;
+  --mute: #9696bd;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --display: 'Space Grotesk', system-ui, sans-serif;
   --body: 'Inter', system-ui, sans-serif;
@@ -59,6 +59,10 @@ kbd { font-family: var(--mono); font-size: 0.8em; border: 1px solid var(--line);
 
 /* ---------- AtlasOS ---------- */
 .screen-html { pointer-events: auto; }
+/* Mode 2D net : on neutralise les matrices CSS 3D de drei une fois la caméra arrivée. */
+body.flat .screen-wrap { transform: none !important; position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; perspective: none !important; z-index: 20 !important; overflow: hidden; }
+body.flat .screen-wrap > div, body.flat .screen-wrap > div > div { transform: none !important; position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+body.flat .screen-wrap .screen-html { position: absolute; left: 50%; top: 50%; width: 1280px !important; height: 800px !important; transform: translate(-50%, -50%) scale(var(--flat-s, 1)) !important; }
 .os { position: relative; overflow: hidden; background: #0a0a1c; color: var(--text); font-family: var(--body); font-size: 15px; user-select: none; isolation: isolate; }
 .os-embedded { width: 1280px; height: 800px; }
 .os-full { position: fixed; inset: 0; }
