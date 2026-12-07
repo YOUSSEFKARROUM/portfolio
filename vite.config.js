@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite'
+import path from 'node:path'
 import react from '@vitejs/plugin-react'
 
 const PROXY = 'https://yak-bot-proxy.yak-bot-yk.workers.dev'
@@ -43,10 +44,22 @@ const noChatbot = () => ({
   },
 })
 
+// @react-three/fiber 9 crée encore un THREE.Clock (déprécié depuis three r183, avertissement
+// en console) : au build, on le remplace par une horloge compatible (src/three/clock.js).
+const compatClock = () => ({
+  name: 'compat-clock',
+  enforce: 'pre',
+  transform(code, id) {
+    if (!/@react-three[\\/]fiber[\\/]dist[\\/].*\.js$/.test(id) || !code.includes('new THREE.Clock()')) return null
+    const clock = path.resolve(import.meta.dirname, 'src/three/clock.js').replace(/\\/g, '/')
+    return `import { CompatClock as __CompatClock } from ${JSON.stringify(clock)};\n` + code.replaceAll('new THREE.Clock()', 'new __CompatClock()')
+  },
+})
+
 // base relative : le site est servi sous /portfolio/ sur GitHub Pages.
 export default defineConfig({
   base: './',
-  plugins: [react(), securityMeta(), noChatbot()],
+  plugins: [react(), securityMeta(), noChatbot(), compatClock()],
   build: {
     chunkSizeWarningLimit: 1200,
     sourcemap: false,
