@@ -30,6 +30,8 @@ kbd { font-family: var(--mono); font-size: 0.8em; border: 1px solid var(--line);
 /* ---------- chrome autour de la scène ---------- */
 .chrome { position: fixed; z-index: 30; transition: opacity 0.5s, transform 0.5s; }
 .chrome.hide { opacity: 0; pointer-events: none; transform: translateY(-6px); }
+/* Bandeau masqué : ses boutons invisibles ne doivent pas voler les clics (ex. « bureau 3D » de l'OS). */
+.chrome.hide, .chrome.hide * { pointer-events: none !important; }
 .chrome.top { top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(20px, 4vw, 48px); pointer-events: none; }
 .chrome.top > * { pointer-events: auto; }
 .brand { display: flex; gap: 12px; align-items: center; }
@@ -750,3 +752,16 @@ button.widget:hover { transform: translateY(-2px); border-color: color-mix(in sr
 /* Zones tactiles d'au moins 24 px pour les pastilles de fenêtre sur mobile (le point reste à 12 px). */
 .os-narrow .dots { gap: 0; }
 .os-narrow .dots .d { width: 26px; height: 26px; padding: 7px; background-clip: content-box; box-shadow: none; }
+/* Mobile : le bouton flottant de YAK-bot ne doit jamais masquer le bas d'une fenêtre. */
+.os-narrow .win-body { padding-bottom: 76px; scroll-padding-bottom: 76px; }
+
+/* ---------- Thèmes : couleurs cohérentes partout ---------- */
+.btn.primary { background: linear-gradient(135deg, var(--violet2), var(--violet)); }
+.btn.primary:hover { filter: brightness(1.1); }
+.os.theme-matrix .btn.primary, .os.theme-amber .btn.primary { color: #0b0b0b; }
+.widget.clock .big { background-image: linear-gradient(180deg, #fff, color-mix(in srgb, var(--violet2) 70%, #fff)); }
+.ar-stage { background: rgba(0, 0, 0, 0.28); }
+.ar-stage.fw { background: radial-gradient(120% 80% at 50% 110%, color-mix(in srgb, var(--green) 12%, transparent), transparent 60%), rgba(0, 0, 0, 0.28); }
+.os.theme-matrix .widget { background-image: linear-gradient(160deg, rgba(20, 90, 45, 0.35), rgba(2, 18, 8, 0.6)); }
+.os.theme-amber .widget { background-image: linear-gradient(160deg, rgba(120, 70, 15, 0.35), rgba(20, 10, 3, 0.6)); }
+.ar-over { background: rgba(0, 0, 0, 0.55); }
