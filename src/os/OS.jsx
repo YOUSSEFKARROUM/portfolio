@@ -24,6 +24,7 @@ let zTop = 10
 
 export const THEMES = [
   { id: 'atlas', label: tx('Atelier (défaut)', 'Workshop (default)'), sw: ['#e2a64b', '#8db59b'] },
+  { id: 'neon', label: tx('Néon violet (v1)', 'Violet neon (v1)'), sw: ['#6c63ff', '#5be3a9'] },
   { id: 'matrix', label: 'Matrix', sw: ['#1fbf5f', '#a6ff4d'] },
   { id: 'amber', label: tx('Ambre rétro', 'Retro amber'), sw: ['#ffb347', '#d98a1f'] },
 ]

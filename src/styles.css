@@ -806,3 +806,43 @@ h1, h2, h3, .widget.profile strong, .toast-body strong { letter-spacing: -0.012e
 .win-in { animation: winIn 0.22s ease-out; }
 .graph .pnode .ring { animation: none; }
 .graph .pnode .float { animation-duration: 9s; }
+
+/* ================= Thème « Néon violet » : la palette d'origine, en option ================= */
+.os.theme-neon { --bg: #08081a; --bg2: #0e0e22; --panel: #13122c; --line: rgba(108, 99, 255, 0.22); --violet: #6c63ff; --violet2: #8b84ff; --green: #5be3a9; --gold: #e8c48a; --red: #ff6b8b; --text: #e6e6f5; --soft: #c7c7e0; --mute: #9696bd; --display: 'Space Grotesk', system-ui, sans-serif; background: #0a0a1c; }
+.os.theme-neon [style*="#A9A7D6" i] { --c: #8b84ff !important; }
+.os.theme-neon [style*="#8DB59B" i] { --c: #5be3a9 !important; }
+.os.theme-neon [style*="#E2A64B" i] { --c: #e8c48a !important; }
+.os.theme-neon [style*="#D7735F" i] { --c: #ff6b8b !important; }
+.os.theme-neon .os-wallpaper { background: linear-gradient(color-mix(in srgb, var(--violet2) 4.5%, transparent) 1px, transparent 1px) 0 0 / 48px 48px, linear-gradient(90deg, color-mix(in srgb, var(--violet2) 4.5%, transparent) 1px, transparent 1px) 0 0 / 48px 48px, radial-gradient(140% 100% at 50% 0%, #16133a 0%, #0a0a1c 60%); }
+.os.theme-neon .aurora { display: block; }
+.os.theme-neon .aurora.a1 { background: #4b3fd6; }
+.os.theme-neon .aurora.a2 { background: #0f8f6a; }
+.os.theme-neon .aurora.a3 { background: #7a3fb8; }
+.os.theme-neon .os-logo { opacity: 0.22; animation: spin 90s linear infinite; }
+.os.theme-neon .os-logo rect:first-child { stroke: #8b84ff; }
+.os.theme-neon .os-logo rect:last-child { stroke: #5be3a9; }
+.os.theme-neon .win { background: rgba(16, 16, 40, 0.86); backdrop-filter: blur(22px) saturate(1.4); border-color: color-mix(in srgb, var(--violet) 22%, transparent); box-shadow: 0 34px 80px rgba(0, 0, 0, 0.6), 0 0 60px color-mix(in srgb, var(--violet) 14%, transparent); }
+.os.theme-neon .widget { background: linear-gradient(160deg, rgba(40, 36, 90, 0.55), rgba(14, 14, 34, 0.55)); backdrop-filter: blur(18px) saturate(1.3); }
+.os.theme-neon .widget.clock .big { background: linear-gradient(180deg, #fff, #b9b4ff); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+.os.theme-neon .widget.profile img { box-shadow: 0 0 0 2px color-mix(in srgb, var(--violet2) 60%, transparent), 0 0 24px color-mix(in srgb, var(--violet) 40%, transparent); }
+.os.theme-neon .os-menubar { background: rgba(10, 10, 28, 0.6); backdrop-filter: blur(20px) saturate(1.4); }
+.os.theme-neon .os-dock { background: rgba(20, 20, 46, 0.55); backdrop-filter: blur(24px) saturate(1.5); border-radius: 22px; }
+.os.theme-neon .spot, .os.theme-neon .toast, .os.theme-neon .theme-pop, .os.theme-neon .tour { background: rgba(16, 16, 40, 0.95); }
+.os.theme-neon .dock-item .glyph { color: var(--c); border-radius: 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 26%, #1a1840), #0f0e26 85%); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 14px rgba(0, 0, 0, 0.35); }
+.os.theme-neon .dock-item:hover .glyph { transform: translateY(-8px) scale(1.14); }
+.os.theme-neon .dock-item.running::after { background: var(--soft); }
+.os.theme-neon .btn.primary { background: linear-gradient(135deg, #7a71ff, #5a50f0); color: #fff; box-shadow: 0 8px 24px color-mix(in srgb, var(--violet) 35%, transparent); }
+.os.theme-neon .btn.primary:hover { background: linear-gradient(135deg, var(--violet2), var(--violet)); }
+.os.theme-neon .grad { background: linear-gradient(90deg, var(--violet2), var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.os.theme-neon .contact h2 { background: linear-gradient(90deg, #fff, #c9c4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.os.theme-neon .badge { color: #17122e; background: linear-gradient(135deg, #f3d9a8, var(--gold)); border: 0; }
+.os.theme-neon .card { background: linear-gradient(170deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01)); }
+.os.theme-neon .card::before { background: linear-gradient(90deg, var(--c), transparent); height: 2px; opacity: 0.8; }
+.os.theme-neon .card:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 0 30px color-mix(in srgb, var(--c) 14%, transparent); }
+.os.theme-neon .module { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 14%, transparent), transparent); border-color: color-mix(in srgb, var(--c) 30%, transparent); }
+.os.theme-neon .skills section { background: linear-gradient(170deg, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%); border-color: color-mix(in srgb, var(--c) 28%, transparent); }
+.os.theme-neon .about blockquote { background: linear-gradient(90deg, color-mix(in srgb, var(--green) 10%, transparent), transparent); color: var(--gold); border-left-color: var(--green); }
+.os.theme-neon .board .bar span { background: linear-gradient(90deg, var(--green), var(--violet2)); box-shadow: 0 0 10px var(--green); }
+.os.theme-neon .xpbar span { background: linear-gradient(90deg, var(--gold), #ffdca8); box-shadow: 0 0 12px var(--gold); }
+.os.theme-neon .graph .pnode .ring { animation: spin 14s linear infinite; }
+.os.theme-neon .graph .pnode .float { animation-duration: 5.5s; }
