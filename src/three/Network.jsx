@@ -26,7 +26,7 @@ export default function Network({ count = 220, radius = [3.2, 8], center = [0, 0
         }
       }
     }
-    const pal = [new THREE.Color('#8B84FF'), new THREE.Color('#5BE3A9'), new THREE.Color('#6C63FF')]
+    const pal = [new THREE.Color('#8a877f'), new THREE.Color('#6f6c66'), new THREE.Color('#E2A64B')]
     const col = new Float32Array(pts.length * 3)
     pts.forEach((_, i) => pal[i % 3].toArray(col, i * 3))
     const pg = new THREE.BufferGeometry().setFromPoints(pts)
@@ -46,7 +46,7 @@ export default function Network({ count = 220, radius = [3.2, 8], center = [0, 0
         <pointsMaterial size={0.07} vertexColors sizeAttenuation toneMapped={false} />
       </points>
       <lineSegments geometry={lines}>
-        <lineBasicMaterial color="#6C63FF" transparent opacity={0.18} toneMapped={false} />
+        <lineBasicMaterial color="#A9A7D6" transparent opacity={0.07} toneMapped={false} />
       </lineSegments>
     </group>
   )

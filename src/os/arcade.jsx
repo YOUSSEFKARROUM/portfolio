@@ -139,13 +139,13 @@ function Snake() {
     const x = c.getContext('2d')
     // Couleurs prises dans le thème actif (Violet, Matrix ou Ambre).
     const cs = getComputedStyle(c)
-    const green = cs.getPropertyValue('--green').trim() || '#5BE3A9'
-    const gold = cs.getPropertyValue('--gold').trim() || '#E8C48A'
+    const green = cs.getPropertyValue('--green').trim() || '#8DB59B'
+    const gold = cs.getPropertyValue('--gold').trim() || '#E2A64B'
     x.clearRect(0, 0, c.width, c.height)
     x.strokeStyle = 'rgba(255,255,255,0.05)'
     for (let i = 1; i < COLS; i++) x.strokeRect(i * CELL, 0, 0, c.height)
     for (let j = 1; j < ROWS; j++) x.strokeRect(0, j * CELL, c.width, 0)
-    x.fillStyle = '#FF6B8B'
+    x.fillStyle = '#D7735F'
     s.walls.forEach((w) => x.fillRect(w.x * CELL + 3, w.y * CELL + 3, CELL - 6, CELL - 6))
     // paquet
     x.fillStyle = gold
@@ -156,7 +156,7 @@ function Snake() {
     s.body.forEach((b, i) => {
       const k = 1 - i / (s.body.length + 4)
       x.globalAlpha = over ? k : i === 0 ? 1 : 0.35 + 0.55 * k
-      x.fillStyle = over ? '#FF6B8B' : green
+      x.fillStyle = over ? '#D7735F' : green
       x.fillRect(b.x * CELL + 2, b.y * CELL + 2, CELL - 4, CELL - 4)
     })
     x.globalAlpha = 1

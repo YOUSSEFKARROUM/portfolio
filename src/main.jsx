@@ -32,6 +32,6 @@ createRoot(document.getElementById('root')).render(
 // Clin d'œil aux curieux qui ouvrent la console.
 console.log(
   t('%c⛨ AtlasOS %c Tu inspectes le code ? Bon réflexe. 3 flags YK{...} sont cachés ici : tape `hack` dans le terminal.', '%c⛨ AtlasOS %c Inspecting the code? Good instinct. 3 YK{...} flags are hidden here: type `hack` in the terminal.'),
-  'background:#ff6b8b;color:#0b0b1d;font-weight:700;padding:3px 6px;border-radius:4px',
-  'color:#5be3a9',
+  'background:#D7735F;color:#0b0b1d;font-weight:700;padding:3px 6px;border-radius:4px',
+  'color:#8DB59B',
 )

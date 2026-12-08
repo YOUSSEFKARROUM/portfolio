@@ -91,7 +91,7 @@ function Contact() {
 }
 
 /* ---------------- Terminal ---------------- */
-const COLORS = { mute: '#6E6E92', green: '#5BE3A9', text: '#C7C7E0', gold: '#E8C48A', violet: '#8B84FF', red: '#FF6B8B' }
+const COLORS = { mute: '#6E6E92', green: '#8DB59B', text: '#C7C7E0', gold: '#E2A64B', violet: '#A9A7D6', red: '#D7735F' }
 
 function Terminal({ run: runReq, n: runN }) {
   const { open } = useOS()
@@ -344,17 +344,17 @@ export const ICONS = {
 }
 
 export const APPS = {
-  about: { label: t('À propos', 'About'), title: '~/about — Youssef Ait Karroum', glyph: '◆', color: '#8B84FF', Comp: About, x: 40, y: 52, w: 600, h: 560 },
-  projects: { label: t('Projets', 'Projects'), title: t('~/projects — graphe de connaissances', '~/projects — knowledge graph'), glyph: '▦', color: '#6C63FF', Comp: Projects, x: 40, y: 46, w: 920, h: 650 },
-  ctf: { label: 'CTF', title: t('scoreboard — Palmarès CTF', 'scoreboard — CTF results'), glyph: '⚑', color: '#5BE3A9', Comp: Scoreboard, x: 110, y: 50, w: 720, h: 640 },
-  path: { label: t('Parcours', 'Journey'), title: t('~/parcours — journal de quêtes', '~/journey — quest log'), glyph: '↝', color: '#E8C48A', Comp: QuestLog, x: 90, y: 56, w: 880, h: 620 },
-  skills: { label: t('Compétences', 'Skills'), title: t('~/skills — arbre de talents', '~/skills — talent tree'), glyph: '✦', color: '#8B84FF', Comp: SkillTree, x: 30, y: 46, w: 1100, h: 660 },
-  contact: { label: 'Contact', title: './contact.sh', glyph: '@', color: '#5BE3A9', Comp: Contact, x: 200, y: 120, w: 580, h: 440 },
-  terminal: { label: 'Terminal', title: 'recon@atlas — youssef.aitkarroum', glyph: '>_', color: '#5BE3A9', Comp: Terminal, x: 420, y: 300, w: 530, h: 380 },
-  cv: { label: t('CV', 'Résumé'), title: 'cv_youssef.pdf', glyph: '▤', color: '#E8C48A', Comp: CV, x: 260, y: 40, w: 640, h: 700 },
-  breach: { label: 'Breach', title: t('breach — pirate ce portfolio', 'breach — hack this portfolio'), glyph: '⛨', color: '#FF6B8B', Comp: Breach, x: 160, y: 60, w: 760, h: 640 },
-  arcade: { label: 'Arcade', title: t('arcade — mini-jeux & classement', 'arcade — mini-games & leaderboard'), glyph: '◈', color: '#5BE3A9', Comp: Arcade, x: 190, y: 50, w: 640, h: 600 },
-  yakbot: { label: 'YAK-bot', glyph: '◎', color: '#E8C48A', action: openChat },
+  about: { label: t('À propos', 'About'), title: '~/about — Youssef Ait Karroum', glyph: '◆', color: '#A9A7D6', Comp: About, x: 40, y: 52, w: 600, h: 560 },
+  projects: { label: t('Projets', 'Projects'), title: t('~/projects — graphe de connaissances', '~/projects — knowledge graph'), glyph: '▦', color: '#A9A7D6', Comp: Projects, x: 40, y: 46, w: 920, h: 650 },
+  ctf: { label: 'CTF', title: t('scoreboard — Palmarès CTF', 'scoreboard — CTF results'), glyph: '⚑', color: '#8DB59B', Comp: Scoreboard, x: 110, y: 50, w: 720, h: 640 },
+  path: { label: t('Parcours', 'Journey'), title: t('~/parcours — journal de quêtes', '~/journey — quest log'), glyph: '↝', color: '#E2A64B', Comp: QuestLog, x: 90, y: 56, w: 880, h: 620 },
+  skills: { label: t('Compétences', 'Skills'), title: t('~/skills — arbre de talents', '~/skills — talent tree'), glyph: '✦', color: '#A9A7D6', Comp: SkillTree, x: 30, y: 46, w: 1100, h: 660 },
+  contact: { label: 'Contact', title: './contact.sh', glyph: '@', color: '#8DB59B', Comp: Contact, x: 200, y: 120, w: 580, h: 440 },
+  terminal: { label: 'Terminal', title: 'recon@atlas — youssef.aitkarroum', glyph: '>_', color: '#8DB59B', Comp: Terminal, x: 420, y: 300, w: 530, h: 380 },
+  cv: { label: t('CV', 'Résumé'), title: 'cv_youssef.pdf', glyph: '▤', color: '#E2A64B', Comp: CV, x: 260, y: 40, w: 640, h: 700 },
+  breach: { label: 'Breach', title: t('breach — pirate ce portfolio', 'breach — hack this portfolio'), glyph: '⛨', color: '#D7735F', Comp: Breach, x: 160, y: 60, w: 760, h: 640 },
+  arcade: { label: 'Arcade', title: t('arcade — mini-jeux & classement', 'arcade — mini-games & leaderboard'), glyph: '◈', color: '#8DB59B', Comp: Arcade, x: 190, y: 50, w: 640, h: 600 },
+  yakbot: { label: 'YAK-bot', glyph: '◎', color: '#E2A64B', action: openChat },
 }
 
 export const DESKTOP_ORDER = ['about', 'projects', 'ctf', 'path', 'skills', 'contact', 'terminal', 'breach', 'arcade', 'yakbot']
