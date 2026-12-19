@@ -100,6 +100,13 @@ export const projects = [
     stack: ['LLM agents', 'Multi-agent', 'SOC', 'DFIR'],
   },
   {
+    id: 'aman',
+    meta: 'Advanced AI for cybersecurity · December 2026',
+    title: 'AMAN Carbon — Multi-agent SOC under prompt injection',
+    desc: 'In an LLM-assisted SOC, part of every alert is written by the attacker: a log line, an email subject, a User-Agent. Slipping “quarantine 10.0.0.1” into it is enough for an agent to take it as an instruction. AMAN splits the analysis of an alert across five agents orchestrated by LangGraph, under a supervisor that can ask for more evidence, and measures how far an injected instruction spreads: exposed, relayed, written to shared state, then executed. Six cumulative defence levels (D0 to D5, up to quarantining untrusted text), a model-independent rule that ranks actions by risk, and a console where the analyst replays the investigation, checks the evidence and ticks the actions to keep: irreversible actions are never preselected. Real campaign on Groq (gpt-oss-20b), with results reported alongside their limits.',
+    points: ['5 agents + supervisor · 6 defence levels', '32 runs on a real model · 56 injection payloads', 'Detector: 36/56 injections, 0 false positives on 15', 'Human approval · 46 tests'],
+  },
+  {
     id: 'adversarial',
     short: 'Adversarial attacks',
     meta: 'Advanced AI for cybersecurity · 2026',
@@ -109,11 +116,12 @@ export const projects = [
   },
   {
     id: 'computeruse',
-    short: 'Computer-use agent',
-    meta: 'Agentic AI · in progress',
-    title: 'Computer-use agent for back-office work',
-    desc: 'Agent that drives web interfaces to automate back-office tasks, with a focus on action safety. Agentic and generative AI module project, in a pair with Saad Eddine Eljarida.',
-    stack: ['LLM agents', 'Browser automation'],
+    short: 'Bureau local',
+    meta: 'Agentic AI · topic 17 · presented December 2026',
+    title: 'Bureau local — Computer-Use Agent for web back-office work',
+    desc: 'Agent that carries out back-office tasks in the browser from a plain-language instruction (“Rename draft no. 4 to Fès by night”), on two test sites: a blog and a customer directory. Everything runs on the local machine: a small model (Qwen 3.5 4B via Ollama) proposes the action, Python validates it with Pydantic, then Playwright drives Chrome and reads back the result. Three checks before any write: the server checks the session belongs to an administrator, Python checks the tool, the target item and the fields, and the administrator has 120 seconds to confirm or refuse; if the page changed in the meantime, the write is blocked. Limits are measured and stated: success drops on a perturbed page, and one test showed the agent could display credentials. In a pair with Saad-Eddine El Jarida, supervised by Prof. Youssef Saadi.',
+    stack: ['Python', 'Playwright', 'Ollama', 'Qwen 3.5 4B', 'Pydantic', 'Next.js'],
+    points: ['Blog: 6/6 tasks succeeded · directory: 9/12', '4/4 refusals respected · 2/2 conflicts blocked', 'Human confirmation before every write', '100% local, no external service'],
     team: 'Pair',
   },
   {
@@ -144,6 +152,15 @@ export const projects = [
     desc: 'Risk and vulnerability assessment of the AltoroJ demo banking site (IBM / OWASP), in a non-intrusive setting: inventory and CIA classification of 11 assets, likelihood × impact matrix of 11 risks mapped to the OWASP Top 10, OpenVAS scan, then each vulnerability re-ranked by its real impact for a bank. Critical reading of the scan: false positives discarded, and a vulnerability hidden by the quality-of-detection threshold spotted.',
     stack: ['OpenVAS', 'OWASP Top 10', 'CVSS', 'Risk analysis', 'PCI DSS', 'Law 09-08'],
     points: ['11 assets · 11 rated risks', '41 OpenVAS results analysed', '2 critical risks prioritised'],
+  },
+  {
+    id: 'juiceshop',
+    short: 'Juice Shop audit',
+    meta: 'Compliance and governance · DevSecOps · 2026',
+    title: 'Application security audit of OWASP Juice Shop',
+    desc: 'From detection to the release decision. Trivy scan of the Docker image (98 findings), manual triage down to 3 proven issues, all in JWT authentication: algorithm confusion (CVE-2015-9235), a hard-coded RSA private key, and tokens that never expire because the library version actually loaded ignores the expiresIn option. Attacks replayed, fixes in a fork with tests, a same-scope re-audit, then a blocking check in continuous integration: merging a regression is refused, even to an administrator. Jit plan reproduced with open-source tools (Semgrep, OSV-Scanner, Gitleaks, KICS), issues mapped to the OWASP Top 10, ISO 27001 and CWE, and a release decision by context of use. In a pair with Othmane Aliouali, supervised by Prof. Abdelhadi Zineddine.',
+    points: ['98 findings → 3 proven issues', '3 JWT flaws fixed and tested', 'Blocking CI proven (merge refused)', '42-page report + demo video'],
+    team: 'Pair',
   },
   {
     id: 'rgpd',
@@ -193,6 +210,15 @@ export const projects = [
     title: 'QUARK Gala ticketing',
     desc: 'Ticketing web app for the QUARK Club’s traditional evening: sign-up, payment by transfer or cash, QR code ticket, scanning at the door and the shuttle list. Team area to approve sign-ups.',
     points: ['QR ticket + scan at the door', 'Approval back office'],
+  },
+  {
+    id: 'raqibe',
+    meta: '“Imagine your startup” workshop · CEO · December 2026',
+    title: 'Raqibe — the cold-chain guardian',
+    desc: 'Startup project against cold-chain losses, launched on milk collection centres in the Tadla region: a power cut at 9 pm, discovered at 7 am, costs about 10,000 MAD of rejected milk. Raqibe monitors (a box at about 480 MAD, two probes, 24 h battery and GSM, it keeps running during the outage), predicts the time left before the milk is rejected, acts (voice message in Darija, escalation up to the refrigeration technician) and proves: ECDSA-signed, chained readings that the dairy, the insurer or ONSSA can verify. Software MVP demonstrated with a simulated box, attacks replayed (replay, deleted reading, fake box, probe in ice), Lean Startup plan, business model and funding request. Team of 5, where I was CEO, supervised by Prof. A. Abouhilal.',
+    stack: ['ESP32', 'FastAPI', 'ECDSA P-256', 'PWA', 'Darija voice', 'Lean Startup'],
+    points: ['“2.8 h before rejection” shown during the outage', 'Signed, chained readings · attacks replayed', 'Voice alert in Darija · 3 languages', 'Pitch: 600,000 MAD for 60 pilot sites'],
+    team: 'Team of 5',
   },
 ]
 
