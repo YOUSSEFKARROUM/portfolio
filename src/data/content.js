@@ -116,16 +116,6 @@ export const projects = [
     points: [],
   },
   {
-    id: 'soc', wing: 'ai', short: 'SOC multi-agents',
-    tags: ['LLM', 'Sécurité IA', 'Détection', 'DFIR'],
-    meta: 'PFE · en cours',
-    title: 'SOC multi-agents — détection, investigation, réponse',
-    desc: "Projet de fin d'études : un centre opérationnel de sécurité où plusieurs agents IA se répartissent le travail d'un analyste, de la détection d'une alerte à l'investigation puis à la réponse à incident.",
-    stack: ['Agents LLM', 'Multi-agents', 'SOC', 'DFIR'],
-    points: [],
-    year: '2026–2027', status: 'en cours',
-  },
-  {
     id: 'aman', wing: 'ai', flagship: true, short: 'AMAN Carbon',
     tags: ['LLM', 'Sécurité IA', 'Détection', 'API Python'],
     meta: 'IA avancée en cybersécurité · décembre 2026',

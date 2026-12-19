@@ -92,14 +92,6 @@ export const projects = [
     desc: 'Real-time translation of sign language into speech: MediaPipe landmarks, CNN / CNN-LSTM / Transformer architectures, gTTS speech synthesis, Streamlit + TensorFlow Lite deployment.',
   },
   {
-    id: 'soc',
-    short: 'Multi-agent SOC',
-    meta: 'Final-year project · in progress',
-    title: 'Multi-agent SOC — detection, investigation, response',
-    desc: 'Final-year project: a security operations centre where several AI agents share an analyst’s work, from detecting an alert to investigating it and responding to the incident.',
-    stack: ['LLM agents', 'Multi-agent', 'SOC', 'DFIR'],
-  },
-  {
     id: 'aman',
     meta: 'Advanced AI for cybersecurity · December 2026',
     title: 'AMAN Carbon — Multi-agent SOC under prompt injection',
