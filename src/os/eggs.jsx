@@ -76,7 +76,7 @@ export function Panic({ onDone }) {
   }, [onDone])
   const L = [
     tx('rm: suppression de « / » en cours…', 'rm: removing “/”…'),
-    tx('rm: /home/youssef/projets : 21 projets supprimés', 'rm: /home/youssef/projects: 21 projects deleted'),
+    tx('rm: /home/youssef/projets : 24 projets supprimés', 'rm: /home/youssef/projects: 24 projects deleted'),
     tx('rm: /home/youssef/ctf : 8 distinctions supprimées', 'rm: /home/youssef/ctf: 8 awards deleted'),
     'Kernel panic - not syncing: Attempted to kill init!',
     tx('CPU: 0 PID: 1 Comm: atlas Tainted: G   recruteur trop curieux', 'CPU: 0 PID: 1 Comm: atlas Tainted: G   recruiter too curious'),

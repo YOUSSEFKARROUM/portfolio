@@ -20,17 +20,20 @@ Intérêts sécurité IA : attaques adversariales, prompt injection, sécurité 
 - Plateforme de maturité cyber pour PME (stage PFA CMRPI 2026) : 25 questions, 5 domaines, score en ~10 min et recommandations priorisées ; guide CMRPI/AUSIM, ISO/IEC 27001:2022, NIST CSF 2.0, loi 09-08 ; Python, Streamlit, SQLite, ReportLab ; 52 tests, 90 % de couverture, CI GitHub Actions. Travail repris dans un article de recherche.
 - Ayyur (NASA Space Apps Challenge 2026, Global Nominee) : équipe de 5 élèves-ingénieurs (avec Imad El Ades, Salah Atmane, Haytame El Atraoui, Othmane Karim), top 3 de l'étape locale de Béni Mellal puis Global Nominee. Défi « Abandoned but not Forgotten » : application interactive pour enfants sur les machines laissées par la NASA sur la Lune, Mars et dans l'espace lointain (Spirit, Opportunity, Ingenuity, Voyager 1) : globe 3D, 13 histoires, chronologies, quiz, mini-jeux, cartes à collectionner. Finalistes mondiaux annoncés le 17 décembre 2026.
 - CV Maker (SaaS en production) : React 18 + Vite + Supabase, 8 fonctionnalités IA (Claude API), paiement par virement bancaire marocain, dashboard admin.
+- Raqibe (déc. 2026, atelier « Imaginez votre startup », CEO d'une équipe de 5) : startup contre les pertes de la chaîne du froid, lancée sur les centres de collecte de lait du Tadla. Boîtier ~480 DH sur batterie + GSM, prédiction du temps avant refus du lait, alerte vocale en darija avec escalade au frigoriste, relevés signés ECDSA et chaînés. MVP logiciel démontré, plan Lean Startup, demande de 600 000 DH pour 60 sites.
 
 === AUTRES PROJETS IA ===
 - SOC multi-agents (PFE, en cours) : agents IA pour la détection, l'investigation et la réponse à incident.
 - Attaques adversariales FGSM / PGD : ResNet-18 sur CIFAR-10, précision de 87,6 % à 0 % sous PGD (ε = 8/255), attaque ciblée 100 %, analyse critique d'une évaluation publiée.
-- Agent « computer-use » (en cours, binôme avec Saad Eddine Eljarida) : automatisation sûre de tâches back-office sur interfaces web.
+- AMAN Carbon (déc. 2026, module IA avancée en cybersécurité, encadré par M. Abdelhadi Zineddine) : SOC multi-agents (5 agents LangGraph + superviseur) étudié sous injection de consigne. Mesure la propagation d'une consigne injectée dans un champ de journal (exposée, relayée, écrite, exécutée), 6 niveaux de défense D0-D5, classement des actions par risque, console de rejeu avec validation humaine. Campagne réelle sur Groq gpt-oss-20b : 32 essais ; détecteur à règles 36/56 injections, 0 faux positif ; 46 tests.
+- Bureau local, Computer-Use Agent (déc. 2026, binôme avec Saad-Eddine El Jarida, encadré par Pr. Youssef Saadi) : agent local qui exécute des tâches de back-office web à partir d'une consigne en langage naturel. Qwen 3.5 4B via Ollama, validation Pydantic, Playwright, interface Next.js. Trois contrôles avant écriture (session admin, validation de l'action, accord de l'admin sous 120 s). Blog 6/6, répertoire 9/12, 4/4 refus respectés, 2/2 conflits bloqués.
 - Fine-tuning BERT sur RACE (QCM) : 71,2 % d'accuracy. PyTorch + Hugging Face.
 - ELMA : assistant IA génératif de campus, edge-first (Gemma/Ollama), architecture Edge/Fog/Cloud, mode dégradé hors-ligne.
 - Langue des signes → audio : MediaPipe, CNN/CNN-LSTM/Transformers, gTTS, TensorFlow Lite.
 
 === PROJETS CYBER ===
 - Audit de risques AltoroJ : 11 actifs classés DIC, 11 risques cotés (OWASP Top 10), scan OpenVAS (41 résultats analysés), reclassement selon le contexte bancaire.
+- Audit de sécurité d'OWASP Juice Shop (2026, binôme avec Othmane Aliouali, encadré par Pr. Abdelhadi Zineddine) : scan Trivy (98 détections) trié jusqu'à 3 constats JWT démontrés (confusion d'algorithme CVE-2015-9235, clé privée codée en dur, jetons sans expiration), corrections testées, contre-audit, CI GitHub Actions bloquante prouvée, plan Jit reproduit avec Semgrep, OSV-Scanner, Gitleaks et KICS, décision de livraison.
 - Détection de compromission Linux (DFIR) : hardening, auditd, bruteforce SSH Hydra, IOC, chronologie, réponse PICERL.
 - Système IA conforme RGPD / AI Act : AIPD, classification AI Act, RACI, prototype Flask, loi 09-08.
 - Honeypot de détection d'intrusions (Docker, exports SIEM), extracteur de factures (n8n + LLM + OCR), LEXI (chatbot du Code du Travail marocain), NAS Android (Flask, Termux, Ngrok).
